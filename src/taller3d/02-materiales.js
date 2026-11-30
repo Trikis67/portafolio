@@ -4,10 +4,10 @@ import { MAXA, T, TAU } from './01-escena.js';
 const rnd=(a,b)=>a+Math.random()*(b-a),ease=x=>1-Math.pow(1-x,3),texs=[];let MICRO=null;
 const MICRO_DRAW=(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);for(let i=0;i<9000;i++){const v=110+Math.random()*40|0;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*2,1+Math.random()*2)}};
 function tex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),t=new T.CanvasTexture(c);
- t.encoding=T.sRGBEncoding;t.anisotropy=MAXA;if(rep){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rep[0],rep[1])}
+ t.colorSpace=T.SRGBColorSpace;t.anisotropy=MAXA;if(rep){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rep[0],rep[1])}
  t.redraw=()=>{g.clearRect(0,0,w,h);draw(g,w,h);t.needsUpdate=true};t.redraw();texs.push(t);return t}
 if(document.fonts)document.fonts.ready.then(()=>texs.forEach(t=>t.redraw()));
-MICRO=tex(256,256,MICRO_DRAW,[6,6]);MICRO.encoding=T.LinearEncoding;   /* repinta cuando cargan las fuentes */
+MICRO=tex(256,256,MICRO_DRAW,[6,6]);MICRO.colorSpace=T.NoColorSpace;   /* repinta cuando cargan las fuentes */
 function noise(g,w,h,n,a){for(let i=0;i<n;i++){g.fillStyle=Math.random()<.5?`rgba(0,0,0,${Math.random()*a})`:`rgba(255,255,255,${Math.random()*a})`;g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*2,1+Math.random()*2)}}
 function paper(w,h,base,draw){return tex(w,h,(g,W,Hh)=>{g.fillStyle=base;g.fillRect(0,0,W,Hh);noise(g,W,Hh,W*Hh/70,.05);draw(g,W,Hh)})}
 function wrap(g,txt,x,y,maxW,lh){let line='';for(const w of txt.split(' ')){const t=line?line+' '+w:w;if(g.measureText(t).width>maxW&&line){g.fillText(line,x,y);line=w;y+=lh}else line=t}g.fillText(line,x,y);return y+lh}

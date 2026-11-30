@@ -1,5 +1,5 @@
 /* La mesa de trabajo y las luces */
-import { S, T, TAU, lite } from './01-escena.js';
+import { S, T, TAU, lite, luzLegada } from './01-escena.js';
 import { M, noise, rnd, tex } from './02-materiales.js';
 /* ---------- la mesa ---------- */
 const deskTex=tex(1024,1024,(g,w,h)=>{g.fillStyle='#efe1c8';g.fillRect(0,0,w,h);
@@ -13,9 +13,10 @@ const deskMat=M(0xd8c29d,.86,0,{map:deskTex,envMapIntensity:.25});
 const desk=new T.Mesh(new T.PlaneGeometry(300,200),deskMat);desk.rotation.x=-Math.PI/2;desk.position.set(55,0,0);desk.receiveShadow=true;S.add(desk);
 
 /* ---------- luces ---------- */
-const hemi=new T.HemisphereLight(0xfff4e6,0x6b4a2a,.5);S.add(hemi);
-const fill=new T.DirectionalLight(0xfff6ea,.26);fill.position.set(-6,10,6);S.add(fill);
-const rim=new T.DirectionalLight(0xffd9a8,.3);rim.position.set(4,7,-12);S.add(rim);
-const lamp=new T.SpotLight(0xfff6ea,3.1,44,.4,.32,1.1);lamp.castShadow=true;
+const hemi=luzLegada(new T.HemisphereLight(0xfff4e6,0x6b4a2a,.5));S.add(hemi);
+const fill=luzLegada(new T.DirectionalLight(0xfff6ea,.26));fill.position.set(-6,10,6);S.add(fill);
+const rim=luzLegada(new T.DirectionalLight(0xffd9a8,.3));rim.position.set(4,7,-12);S.add(rim);
+/* lámpara: con unidades físicas la caída es 1/d^decay; decay .4 y ×6 reproducen la caída de r128 (decay 1.1, distancia 44) a la altura de la mesa */
+const lamp=luzLegada(new T.SpotLight(0xfff6ea,3.1,44,.4,.32,.4),6);lamp.castShadow=true;
 lamp.shadow.mapSize.set(lite?512:1024,lite?512:1024);lamp.shadow.camera.near=2;lamp.shadow.camera.far=32;lamp.shadow.bias=-.0005;S.add(lamp,lamp.target);
 export { desk, deskMat, deskTex, hemi, lamp, rim };

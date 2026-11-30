@@ -1,6 +1,6 @@
 /* El guardián (mascota 3D) y su armario */
 import { G } from './estado.js';
-import { C, S, T, TAU, still } from './01-escena.js';
+import { C, S, T, TAU, luzLegada, still } from './01-escena.js';
 import { F, M, MICRO, noise, rnd, tex } from './02-materiales.js';
 import { HEROES, cluster, put, rbox, sheet, sheriffStar, shot, world } from './04-objetos.js';
 import { CHAP, DECO, VAR, lbl } from './05-mundos.js';
@@ -61,7 +61,7 @@ const ears=[-1,1].map(s=>{const g=new T.Group();g.position.set(s*.25,.55,-.08);
  const i=new T.Mesh(new T.ConeGeometry(.14,.6,24),tan);i.position.set(0,.33,.03);i.scale.z=.3;g.add(e,i);g.rotation.z=-s*.18;g.rotation.y=s*.3;g.rotation.x=-.1;headG.add(g);return g});
 /* collar con la placa del logo */
 const collar=fm(new T.TorusGeometry(.4,.055,8,22),M(0x8e2a1a,.5),0,1.28,.22);collar.rotation.x=Math.PI/2-.3;mBody.add(collar);
-{const lt=new T.TextureLoader().load('logo-160.png');lt.encoding=T.sRGBEncoding;const tag=new T.Mesh(new T.CircleGeometry(.14,24),new T.MeshStandardMaterial({map:lt,roughness:.4,metalness:.3}));tag.position.set(0,1.1,.6);tag.rotation.x=-.35;mBody.add(tag)}
+{const lt=new T.TextureLoader().load('logo-160.png');lt.colorSpace=T.SRGBColorSpace;const tag=new T.Mesh(new T.CircleGeometry(.14,24),new T.MeshStandardMaterial({map:lt,roughness:.4,metalness:.3}));tag.position.set(0,1.1,.6);tag.rotation.x=-.35;mBody.add(tag)}
 /* la ropa: cabeza, cuello y ojos. Cada mundo tiene su conjunto y el visitante puede vestirlo a su gusto (armario junto a la terminal) */
 const WEAR={head:{},face:{},eyes:{},neck:{},body:{}};
 const wg=(slot,id,parent,build)=>{const g=new T.Group();build(g);g.visible=false;g.userData.wear=slot+':'+id;g.traverse(m=>{if(m.isMesh&&!m.userData.ns){m.castShadow=true;m.receiveShadow=true}});parent.add(g);WEAR[slot][id]=g};
@@ -89,7 +89,7 @@ const WMS=(c,r=.6)=>WM(c,r,0,{side:T.DoubleSide});
 const wm=(geo,mat,x,y,z)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);return m};
 /* capa frontal de esfera: sirve para máscaras que se curvan con la cara */
 const cap=(r,pl,tl,ts=.5)=>new T.SphereGeometry(r,32,24,Math.PI/2-pl/2,pl,ts,tl);
-const paint=(w,h,f)=>{const x=tex(w,h,f);x.encoding=T.sRGBEncoding;return x};
+const paint=(w,h,f)=>{const x=tex(w,h,f);x.colorSpace=T.SRGBColorSpace;return x};
 /* cabeza */
 wg('head','vaquero',headG,g=>{const pr=[[.08,0],[.62,0],[.74,.05],[.8,.12],[.79,.14],[.72,.08],[.6,.035],[.08,.035]].map(([x,y])=>new T.Vector2(x,y));const br=wm(new T.LatheGeometry(pr,40),WMS(0x7a4a24,.75),0,.6,-.02);br.rotation.x=-.08;
  const cr=wm(new T.CylinderGeometry(.3,.37,.42,28),WM(0x7a4a24,.75),0,.83,-.02);const dent=wm(new T.SphereGeometry(.3,24,10,0,TAU,0,Math.PI/2),WM(0x6a3e1c,.75),0,1.0,-.02);dent.scale.set(1,.35,1);
@@ -149,7 +149,7 @@ wg('body','chaleco',mBody,g=>{const m=WM(0xff6a1a,.6);garment(g,m);const rf=WM(0
  [.6,.9].forEach(y=>{const b=wm(new T.CylinderGeometry(.66-.12*(y-.6),.66-.12*(y-.6),.07,36,1,true),rf,0,y,-.06);b.rotation.x=.34;b.scale.set(1.03,1,.92);b.material.side=T.DoubleSide;g.add(b)})});
 wg('body','chamarra',mBody,g=>{const m=WM(0x3a2418,.38,.1);garment(g,m,{sleeves:1});const zp=wm(new T.BoxGeometry(.02,.6,.02),WM(0xc9ced6,.25,.9),.04,.98,.58);zp.rotation.x=-.32;
  [-1,1].forEach(s=>{const c=wm(new T.BoxGeometry(.2,.26,.04),WM(0x2e1c12,.4,.1),s*.18,1.3,.42);c.rotation.set(-.6,0,s*.5);g.add(c)});g.add(zp)});
-wg('body','camiseta',mBody,g=>{const lt=new T.TextureLoader().load('logo-160.png');lt.encoding=T.sRGBEncoding;const m=WM(0xf2efe6,.85);garment(g,m,{sleeves:1});
+wg('body','camiseta',mBody,g=>{const lt=new T.TextureLoader().load('logo-160.png');lt.colorSpace=T.SRGBColorSpace;const m=WM(0xf2efe6,.85);garment(g,m,{sleeves:1});
  const lg=wm(new T.CircleGeometry(.16,28),WM(0xffffff,.6,0,{map:lt}),0,.98,.585);lg.rotation.x=-.3;g.add(lg)});
 wg('body','sheriff',mBody,g=>{const m=WM(0x6a3e20,.55);garment(g,m);const st=sheriffStar(.13);st.rotation.x=Math.PI/2-.3;st.position.set(.2,1.04,.6);g.add(st);
  [-1,1].forEach(s=>{const fr=wm(new T.CylinderGeometry(.012,.012,.2,6),WM(0x4a2a14,.7),s*.5,.62,.2);g.add(fr)})});
@@ -161,8 +161,8 @@ function wearNow(){const o=ward.mode==='auto'?WDEF[G.worldName]||WDEF.kraft:ward
 /* vista previa del armario: un probador 3D pequeño con una copia del guardián que gira */
 let pv=null;
 function syncPV(o){if(!pv)return;o=o||(ward.mode==='auto'?WDEF[G.worldName]||WDEF.kraft:ward);pv.dog.traverse(x=>{if(x.userData.wear){const [sl,id]=x.userData.wear.split(':');x.visible=o[sl]===id}});pv.hop=performance.now()}
-window.gsWardPreview=cv=>{if(!pv){const r=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;
-  const sc=new T.Scene();sc.environment=S.environment;sc.add(new T.HemisphereLight(0xfff4e6,0x3a2a1a,.9));const dl=new T.DirectionalLight(0xffffff,1.1);dl.position.set(2.5,4,3.5);sc.add(dl);
+window.gsWardPreview=cv=>{if(!pv){const r=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;
+  const sc=new T.Scene();sc.environment=S.environment;sc.add(luzLegada(new T.HemisphereLight(0xfff4e6,0x3a2a1a,.9)));const dl=luzLegada(new T.DirectionalLight(0xffffff,1.1));dl.position.set(2.5,4,3.5);sc.add(dl);
   const cam=new T.PerspectiveCamera(30,1,.1,50);cam.position.set(0,1.75,6.6);cam.lookAt(0,1.2,0);
   const dog=mBody.clone(true);dog.position.set(0,0,0);dog.rotation.set(0,0,0);const base=new T.Mesh(new T.CylinderGeometry(1.1,1.2,.12,40),new T.MeshStandardMaterial({color:0x2a2622,roughness:.6}));base.position.y=-.06;
   sc.add(dog,base);pv={r,sc,cam,dog,on:false,hop:0,cv,w:0,h:0}}

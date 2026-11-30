@@ -18,7 +18,7 @@ if(!touch&&!still)loadJS('https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.m
  G.lenis=new Lenis({autoRaf:false,lerp:.1,wheelMultiplier:1,anchors:true,allowNestedScroll:true,
   virtualScroll:e=>!(e.event&&e.event.ctrlKey)&&!H.classList.contains('bb')&&!document.body.classList.contains('doomon')});   /* durante el Big Bang y el Doom, scroll nativo */
  matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change',e=>{if(e.matches&&G.lenis){G.lenis.destroy();G.lenis=null}})}).catch(()=>{});
-if(!touch&&!lite&&R.capabilities.isWebGL2){
+if(!touch&&!lite&&R.capabilities.isWebGL2!==false){
  /* los pases de r128 como módulos (antes se cargaban de un CDN sobre el THREE global); solo se descargan aquí */
  (async()=>{try{const [{EffectComposer},{RenderPass},{ShaderPass},{UnrealBloomPass}]=await Promise.all([
    import('three/examples/jsm/postprocessing/EffectComposer.js'),import('three/examples/jsm/postprocessing/RenderPass.js'),
@@ -26,7 +26,7 @@ if(!touch&&!lite&&R.capabilities.isWebGL2){
   const P={EffectComposer,RenderPass,ShaderPass,UnrealBloomPass};const W=innerWidth,Hh=innerHeight,rt=T.WebGLMultisampleRenderTarget?new T.WebGLMultisampleRenderTarget(W,Hh,{type:T.HalfFloatType,format:T.RGBAFormat}):new T.WebGLRenderTarget(W,Hh,{type:T.HalfFloatType,format:T.RGBAFormat});if(rt.samples!==undefined)rt.samples=4;
   lamp.shadow.mapSize.set(2048,2048);if(lamp.shadow.map){lamp.shadow.map.dispose();lamp.shadow.map=null}
   const comp=new P.EffectComposer(R,rt);comp.setPixelRatio(R.getPixelRatio());comp.setSize(W,Hh);comp.addPass(new P.RenderPass(S,C));
-  const bloom=new P.UnrealBloomPass(new T.Vector2(W,Hh),.2,.35,1.35);comp.addPass(bloom);
+  const bloom=new P.UnrealBloomPass(new T.Vector2(W,Hh),.2,.35,2)/* umbral 2 (antes 1.35): el bloom de three 0.187 difumina más; así iguala a r128 */;comp.addPass(bloom);
   const fin=new P.ShaderPass({uniforms:{tDiffuse:{value:null},uTime:{value:0},uMode:{value:0},uRes:{value:new T.Vector2(W,Hh)},uExp:{value:.94}},
    vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
    fragmentShader:`uniform sampler2D tDiffuse;uniform float uTime;uniform int uMode;uniform vec2 uRes;uniform float uExp;varying vec2 vUv;
