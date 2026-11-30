@@ -9,7 +9,7 @@
   pc:'<div class="pc-scr"><pre class="in-txt"></pre><div class="pc-boot"><img class="in-logo" src="logo-160.png" alt=""><b>Gabriel<span>Solís</span></b><small>Portafolio · edición 2000</small><i><u></u></i></div></div>',
   hacker:'<div class="hk-scr"><pre class="in-txt"></pre></div>',
   oeste:'<div class="ow-sky"></div><div class="ow-mesa"></div><div class="ow-d l"></div><div class="ow-d r"></div><div class="ow-sg"><img class="in-logo" src="logo-160.png" alt=""><small>SALOON</small><b>Gabriel Solís</b><small>BIENVENIDO, FORASTERO</small></div><i class="ow-tw"></i>'};
- var LINES={pc:['GS BIOS 2000   (C) 2026 Gabriel Solís','','Procesador: Estudiante de Ingeniería USAC ...... OK','Memoria: 6 lenguajes ............................ OK','Unidad C: 7 proyectos ........................... OK','','C:\\> PORTAFOLIO.EXE_'],
+ var LINES={pc:['GS BIOS 2000   (C) 2026 Gabriel Solís','','Procesador: Ingeniería en Ciencias y Sistemas ...... OK','Memoria: 6 lenguajes ............................ OK','Unidad C: 7 proyectos ........................... OK','','C:\\> PORTAFOLIO.EXE_'],
   hacker:['$ ssh gabriel@trikis.nl','> conectando al taller............ ok','> descifrando portafolio  [██████████] 100%','> acceso concedido. bienvenido._']};
  var worldOf=function(n){return n==='cine'||n==='pc'||n==='hacker'||n==='oeste'?n:'kraft'};
  var busy=false,skip=false,timers=[];

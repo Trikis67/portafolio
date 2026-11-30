@@ -19,12 +19,15 @@ if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(
  if(low||matchMedia('(prefers-reduced-motion:reduce)').matches||(seen&&!q.has('intro'))){H.classList.remove('bb');H.classList.add('noi')}})();
 </script>
 <meta name="theme-color" content="#d8c29d"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gabriel Solis — Portafolio</title>
-<link rel="icon" type="image/png" href="logo.png">
+<title>Gabriel Solís — Desarrollador web · Portafolio</title>
+<link rel="icon" type="image/png" sizes="160x160" href="logo-160.png">
+<link rel="apple-touch-icon" href="logo-160.png">
 <link rel="canonical" href="https://trikis.nl/">
-<meta name="description" content="Portafolio de Gabriel Solis, estudiante de Ingeniería en Sistemas en la USAC. Sitios web, tiendas con carrito por WhatsApp, panel de administrador con Supabase y apps de escritorio con Tauri y Rust.">
-<meta property="og:type" content="website"><meta property="og:locale" content="es_GT"><meta property="og:title" content="Gabriel Solis — Portafolio">
-<meta property="og:description" content="Portafolio de Gabriel Solis, estudiante de Ingeniería en Sistemas en la USAC.">
+<meta name="description" content="Portafolio de Gabriel Solís, desarrollador web y estudiante de Ingeniería en Ciencias y Sistemas en la USAC (Guatemala): tiendas en línea con pedidos por WhatsApp, herramientas con IA y apps de escritorio.">
+<meta name="author" content="Gabriel Solís">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_GT"><meta property="og:site_name" content="Gabriel Solís · trikis.nl"><meta property="og:title" content="Gabriel Solís — Desarrollador web">
+<meta property="og:description" content="Tiendas en línea, herramientas con IA y apps de escritorio, presentadas en un taller 3D. Estudiante de Ingeniería en Ciencias y Sistemas en la USAC.">
+<meta name="twitter:title" content="Gabriel Solís — Desarrollador web"><meta name="twitter:description" content="Tiendas en línea, herramientas con IA y apps de escritorio, presentadas en un taller 3D.">
 <meta property="og:image" content="https://trikis.nl/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Portada de La Gaceta: Gabriel Solís, desarrollador web · trikis.nl"><meta property="og:url" content="https://trikis.nl/">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://trikis.nl/og-image.png"><meta name="twitter:image:alt" content="Portada de La Gaceta: Gabriel Solís, desarrollador web · trikis.nl">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Luis Gabriel Solís García","alternateName":"Gabriel Solís","url":"https://trikis.nl/","email":"mailto:gabrielsolis8002@icloud.com","jobTitle":"Estudiante de Ingeniería en Ciencias y Sistemas","alumniOf":{"@type":"CollegeOrUniversity","name":"Universidad de San Carlos de Guatemala"},"sameAs":["https://github.com/Trikis67"]}</script>
@@ -32,11 +35,18 @@ if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alfa+Slab+One&family=Rye&family=Sancreek&family=Special+Elite&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/src/styles/index.css">
 <script type="module" src="/src/main.js"></script>
+<!-- Sin JavaScript: el texto y los proyectos se leen igual (el 3D, la intro y la terminal son una capa encima) -->
+<noscript><style>
+html.bb{overflow:auto}html.bb body{background:var(--bg)}html.bb .shade{opacity:1}
+html.bb header,html.bb section,html.bb footer{opacity:1!important;pointer-events:auto!important}
+.reveal{opacity:1!important;transform:none!important}
+#intro,#term,.fl,#pop,#cd,#cr,#galeria,#bg{display:none!important}
+</style></noscript>
 </head>
 <body>
 <script>try{var s=localStorage.getItem("gsTheme");document.body.className=["night","retro","cyber","kraft","cine","pc","hacker","oeste"].indexOf(s)>-1?"theme-"+s:s==="default"?"":"theme-kraft"}catch(e){document.body.className="theme-kraft"}</script>
 <a class="skip" href="#about">Saltar al contenido</a>
-<noscript><div style="position:relative;z-index:99;padding:90px 24px;text-align:center;font:16px sans-serif;color:#fff;background:#1a1916">Este portafolio necesita JavaScript. Gabriel Solís — Estudiante de Ingeniería en Sistemas (USAC) · <a href="https://github.com/Trikis67" style="color:#d19a3c">github.com/Trikis67</a> · gabrielsolis8002@icloud.com</div></noscript>
+<noscript><div style="position:relative;z-index:99;margin-top:72px;padding:14px 24px;text-align:center;font:15px sans-serif;color:#fff;background:#1a1916">Estás viendo la versión sin JavaScript: todo el contenido está aquí; el taller 3D, la terminal y los juegos necesitan JavaScript.</div></noscript>
 <!-- @include src/partials/sprites.html -->
 <!-- @include src/partials/capas.html -->
 <!-- @include src/partials/cabecera.html -->

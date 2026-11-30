@@ -5,7 +5,7 @@ function toast(t){let d=$('#toast');if(!d){d=document.createElement('div');d.id=
 
 const FL=$('#flash'),CAP=$('#cap'),cap=t=>{if(CAP.textContent!==t)CAP.textContent=t};
 /* Typing */
-const roles=["Desarrollador web","Tiendas y catálogos con WhatsApp","Estudiante de Ingeniería USAC"];let ri=0,ci=0,del=false;const tEl=$('#typing');
+const roles=["Desarrollador web","Tiendas y catálogos con WhatsApp","Estudiante de Ingeniería en Ciencias y Sistemas"];let ri=0,ci=0,del=false;const tEl=$('#typing');
 (function type(){const r=roles[ri];tEl.textContent=r.slice(0,del?--ci:++ci);let s=del?40:80;
  if(!del&&ci===r.length){s=1800;del=true}else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;s=400}setTimeout(type,s)})();
 
@@ -18,7 +18,7 @@ const MD={olorosos:['Olorosos · perfumes originales y decants','Tienda de perfu
  admin:['Panel de administración','Zona privada de Olorosos para dar de alta y editar perfumes: fotos, marca, precio, mililitros y colores; familias olfativas copiadas desde Fragrantica con un marcador del navegador; destacados con cuenta regresiva y la lista de correos de "Avísame cuando llegue". Todo vive en Supabase con reglas de seguridad, así que la tienda se actualiza sin tocar código.',['Supabase','JavaScript','Storage de fotos','Fragrantica']]};
 function openModal(k){const d=MD[k];$('#mt').textContent=d[0];$('#md').textContent=d[1];$('#mg').innerHTML=d[2].map(t=>`<span class="tg">${t}</span>`).join('');$('#pm').classList.add('open')}
 function openCv(){const f=$('#cvf'),ok=!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&navigator.pdfViewerEnabled!==false;
- $('#cvm').classList.add('open');f.style.display=ok?'block':'none';$('#cvn').style.display=ok?'none':'block';if(ok&&!f.src.includes('.pdf'))f.src='CV-Luis-Gabriel-Solis-Garcia.pdf'}
+ $('#cvm').classList.add('open');f.style.display=ok?'block':'none';$('#cvn').style.display=ok?'none':'block';if(ok&&!f.src.includes('.pdf'))f.src='Gabriel-Solis-CV.pdf'}
 function closeAll(){$$('.mo').forEach(m=>m.classList.remove('open'))}
 $$('.mo').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeAll()}));
 $$('[data-cv]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openCv()}));
@@ -88,9 +88,9 @@ term.addEventListener('wheel',e=>{e.preventDefault();tb.scrollTop+=e.deltaY},{pa
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!document.body.classList.contains('doomon')){e.preventDefault();openTerm()}});
 const add=(h,c='tr')=>{const p=document.createElement('p');p.className=c;p.innerHTML=h;out.append(p);while(out.children.length>80)out.firstChild.remove();tb.scrollTop=tb.scrollHeight};
 const CMD={help:`Comandos: ${['about','doom','intro','bigbang','matrix','theme','status','github','cv','clear'].map(c=>`<span class="tc">${c}</span>`).join(', ')}`,
- about:'Luis Gabriel Solís García — Estudiante de Ingeniería en Sistemas en USAC.',
+ about:'Luis Gabriel Solís García — Estudiante de Ingeniería en Ciencias y Sistemas en USAC.',
  github:'<a href="https://github.com/Trikis67" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline">github.com/Trikis67</a>',
- cv:'<a href="#" data-cv2 style="color:var(--accent);text-decoration:underline">Ver CV-Luis-Gabriel-Solis-Garcia.pdf</a>',
+ cv:'<a href="#" data-cv2 style="color:var(--accent);text-decoration:underline">Ver Gabriel-Solis-CV.pdf</a>',
  status:'Panel en la sección <span class="tc">#status</span> y en el botón flotante ⚡.'};
 ti.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const raw=ti.value.trim(),v=raw.toLowerCase();if(!v)return;
  add(`<span class="tu">guest@gabrielsolis:~$</span> ${raw.replace(/</g,'&lt;')}`,'');const [c,a]=v.split(/\s+/);
