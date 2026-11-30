@@ -12,7 +12,9 @@ if(!cv||typeof THREE==='undefined'){H.classList.remove('bb');return}
 try{
 const T=THREE,TAU=Math.PI*2,touch=!!window.TOUCH,lite=!!window.LITE||touch,still=typeof reduced!=='undefined'&&reduced;
 const R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:!lite,powerPreference:'high-performance'});
-R.setPixelRatio(Math.min(devicePixelRatio,touch?1.25:lite?1:1.5));R.setSize(innerWidth,innerHeight);
+/* nitidez: hasta 2× en escritorio y 1.75× en táctil; si el equipo no da, baja por pasos (2 → 1.5 → 1.25) y se recupera sola */
+const DPR_MAX=Math.min(devicePixelRatio||1,touch?1.75:lite?1:2),DPR_STEPS=[DPR_MAX].concat([1.5,1.25].filter(p=>p<DPR_MAX));
+R.setPixelRatio(DPR_STEPS[0]);R.setSize(innerWidth,innerHeight);
 R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.08;
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
 H.classList.add('has3d');
@@ -854,7 +856,7 @@ const core=new T.Mesh(new T.SphereGeometry(.25,24,24),new T.MeshBasicMaterial({c
 const wave=new T.Mesh(new T.SphereGeometry(1,32,16),new T.MeshBasicMaterial({color:0xc4573a,wireframe:true,transparent:true,opacity:0}));
 const bang0=grp(bpts,core,wave);bang0.position.set(0,2.5,0);bang0.visible=false;S.add(bang0);
 let bt=-1,skip=false;const FLs=typeof FL!=='undefined'?FL:null,capf=typeof cap==='function'?cap:()=>{};
-window.bigBang=()=>{scrollTo({top:0,behavior:'instant'});skip=false;bt=performance.now();H.classList.add('bb');bang0.visible=core.visible=wave.visible=true;world.visible=desk.visible=dust.visible=false;core.scale.setScalar(.4);bm.opacity=0;capf('t = 0 · singularidad — clic para saltar')};
+window.bigBang=()=>{if(lenis)lenis.scrollTo(0,{immediate:true,force:true});else scrollTo({top:0,behavior:'instant'});skip=false;bt=performance.now();H.classList.add('bb');bang0.visible=core.visible=wave.visible=true;world.visible=desk.visible=dust.visible=false;core.scale.setScalar(.4);bm.opacity=0;capf('t = 0 · singularidad — clic para saltar')};
 function bang(now){let e=(now-bt)/1000;if(skip)e=Math.max(e,5.4);const u=e-1.8;
  if(e<1.8){const k=e/1.8;core.scale.setScalar(.4+k*.6+Math.sin(e*40)*.06*k);C.position.x+=(Math.random()-.5)*.1*k;C.position.y+=(Math.random()-.5)*.1*k;if(FLs)FLs.style.opacity=k>.9?(k-.9)*10:0;return}
  core.visible=u<.5;core.scale.setScalar(1+u*12);if(FLs)FLs.style.opacity=Math.max(0,1-u*1.4);
@@ -888,13 +890,10 @@ frame();layout();addEventListener('load',layout);if(document.fonts)document.font
 {let lw=innerWidth,lh=innerHeight,tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(innerWidth===lw&&Math.abs(innerHeight-lh)<150)return;lw=innerWidth;lh=innerHeight;C.aspect=lw/lh;R.setSize(lw,lh);if(fx){fx.comp.setSize(lw,lh);fx.fin.uniforms.uRes.value.set(lw,lh)}frame();layout()},120)})}
 target(scrollY);cur.f.copy(tgt.f);cur.az=tgt.az;cur.el=tgt.el;cur.d=tgt.d;cur.cen=tgt.cen||0;applyOff(cur.cen);
 
-/* ---------- scroll suave con la rueda (solo ratón) ---------- */
-let sTo=scrollY,sCur=scrollY,sOn=false;
-const canScroll=el=>{for(;el&&el!==document.body&&el!==H;el=el.parentElement){const o=getComputedStyle(el).overflowY;if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+2)return true}return false};
-if(!touch&&!still){addEventListener('wheel',e=>{if(e.ctrlKey||H.classList.contains('bb')||document.body.classList.contains('doomon')||canScroll(e.target))return;
-  e.preventDefault();if(!sOn)sTo=sCur=scrollY;const d=e.deltaMode===1?e.deltaY*40:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;sTo=Math.max(0,Math.min(H.scrollHeight-innerHeight,sTo+d));sOn=true},{passive:false});
- addEventListener('keydown',()=>{sOn=false},true);addEventListener('pointerdown',()=>{sOn=false},true)}
-function smooth(raw){if(!sOn)return;sCur+=(sTo-sCur)*(1-Math.exp(-raw*10));if(Math.abs(sTo-sCur)<.6){sCur=sTo;sOn=false}window.scrollTo({top:sCur,behavior:'instant'})}
+/* ---------- scroll suave con inercia (Lenis, se carga más abajo) ----------
+   Lenis avanza dentro del mismo bucle que mueve la cámara, así scroll y toma van en el mismo cuadro.
+   Solo con ratón/trackpad (el dedo ya tiene su inercia) y nunca con prefers-reduced-motion. */
+let lenis=null;
 
 /* ---------- la lámpara responde al contenido: al pasar por una tarjeta alumbra su objeto ---------- */
 let focus=null;const fpos=new T.Vector3();
@@ -928,7 +927,7 @@ function buildMap(){mapEls.forEach(m=>m.el.remove());mapEls.length=0;const seen=
  routeCurve=new T.CatmullRomCurve3(pts);const g=new T.BufferGeometry().setFromPoints(routeCurve.getPoints(pts.length*24));
  route=new T.Line(g,new T.LineDashedMaterial({color:ROUTE_COL.kraft,dashSize:.9,gapSize:.55,transparent:true,opacity:0}));route.computeLineDistances();S.add(route);
  if(!routePulse){routePulse=new T.Mesh(new T.SphereGeometry(.45,16,12),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}));S.add(routePulse)}}
-function goMap(m){document.body.classList.remove('finale');window.scrollTo({top:Math.max(0,m.k+2),behavior:'smooth'})}
+function goMap(m){document.body.classList.remove('finale');const top=Math.max(0,m.k+2);if(lenis)lenis.scrollTo(top,{duration:1.6});else window.scrollTo({top,behavior:'smooth'})}
 /* clic sobre la mesa: se lanza un rayo y se va al capítulo del objeto tocado */
 const visibleUp=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
 function pickMap(cx,cy){ndc.set(cx/innerWidth*2-1,-(cy/innerHeight*2-1));ray.setFromCamera(ndc,C);const hits=ray.intersectObjects(world.children,true);
@@ -944,16 +943,48 @@ function mapFrame(now,vis){const w=worldName;if(route){route.material.color.set(
  if(vis<.01)return;mapEls.forEach(m=>{m.cl.getWorldPosition(tmp);tmp.y=2.2;toScreen(tmp,sp);m.el.style.transform=`translate(${sp.x.toFixed(1)}px,${sp.y.toFixed(1)}px)`;m.el.classList.toggle('on',mapHover===m)});
  if(mapHover&&!focus){const mm=VMAIN[worldName]&&VMAIN[worldName].get(mapHover.cl)||mapHover.cl.userData.base&&mapHover.cl.userData.base.find(o=>tools.includes(o));if(mm){mm.getWorldPosition(fpos);fpos.y=0;lampT.lerp(fpos,.12)}}}
 let mapKeys=null;
+/* ---------- FXAA ligero: suaviza los bordes donde el lienzo no tiene antialias (táctil y lite) ----------
+   La escena se dibuja en una textura (ya con tono ACES y sRGB) y un pase de pantalla completa la suaviza.
+   En escritorio el lienzo ya trae MSAA y los efectos tienen el suyo, así que ahí no hace falta. */
+let aa=null;
+if(!(R.getContext().getContextAttributes()||{}).antialias){try{
+ const rt=new T.WebGLRenderTarget(1,1,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,format:T.RGBAFormat,stencilBuffer:false});rt.texture.encoding=T.sRGBEncoding;rt.texture.generateMipmaps=false;
+ const mat=new T.ShaderMaterial({uniforms:{tDiffuse:{value:rt.texture},uTx:{value:new T.Vector2(1,1)}},depthTest:false,depthWrite:false,toneMapped:false,
+  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 uTx;varying vec2 vUv;
+   void main(){vec4 cM=texture2D(tDiffuse,vUv);const vec3 L=vec3(.299,.587,.114);
+    float nw=dot(texture2D(tDiffuse,vUv+vec2(-1.,1.)*uTx).rgb,L),ne=dot(texture2D(tDiffuse,vUv+vec2(1.,1.)*uTx).rgb,L),
+          sw=dot(texture2D(tDiffuse,vUv+vec2(-1.,-1.)*uTx).rgb,L),se=dot(texture2D(tDiffuse,vUv+vec2(1.,-1.)*uTx).rgb,L),m=dot(cM.rgb,L);
+    float lo=min(m,min(min(nw,ne),min(sw,se))),hi=max(m,max(max(nw,ne),max(sw,se)));
+    if(hi-lo<max(.0312,hi*.125)){gl_FragColor=cM;return;}   /* sin borde: se deja igual (más barato y no suaviza las texturas) */
+    vec2 d=vec2(-((nw+ne)-(sw+se)),(nw+sw)-(ne+se));float r=max((nw+ne+sw+se)*.03125,1./128.);
+    d=clamp(d/(min(abs(d.x),abs(d.y))+r),-8.,8.)*uTx;
+    vec3 a=.5*(texture2D(tDiffuse,vUv+d*(1./3.-.5)).rgb+texture2D(tDiffuse,vUv+d*(2./3.-.5)).rgb);
+    vec3 b=a*.5+.25*(texture2D(tDiffuse,vUv-d*.5).rgb+texture2D(tDiffuse,vUv+d*.5).rgb);float lb=dot(b,L);
+    gl_FragColor=vec4((lb<lo||lb>hi)?a:b,cM.a);}`});
+ const q=new T.Mesh(new T.PlaneGeometry(2,2),mat);q.frustumCulled=false;const qs=new T.Scene();qs.add(q);
+ aa={rt,mat,qs,qc:new T.OrthographicCamera(-1,1,1,-1,0,1),sz:new T.Vector2()}}catch(e){aa=null}}
+function draw(){if(!aa){R.render(S,C);return}
+ R.getDrawingBufferSize(aa.sz);if(aa.rt.width!==aa.sz.x||aa.rt.height!==aa.sz.y){aa.rt.setSize(aa.sz.x,aa.sz.y);aa.mat.uniforms.uTx.value.set(1/aa.sz.x,1/aa.sz.y)}
+ R.setRenderTarget(aa.rt);R.render(S,C);R.setRenderTarget(null);R.render(aa.qs,aa.qc)}
 /* ---------- bucle ---------- */
 const lampT=new T.Vector3(2,0,-1),wp=new T.Vector3(),tmp=new T.Vector3();let relayout=false;new ResizeObserver(()=>{relayout=true}).observe(document.body);
-let ft=0,fc=0,dprCut=false;
+let ft=0,fc=0;
+/* calidad adaptativa: cada 90 cuadros mide el promedio contra lo esperado (lite va a 30 fps a propósito);
+   si va lento baja un paso de resolución; si va fluido varias mediciones seguidas, sube uno.
+   Si al subir vuelve a ir lento enseguida, espera el doble antes de intentarlo otra vez (no parpadea). */
+const FT=lite?1/30:1/60,dsz=new T.Vector2();let dprI=0,dprGood=0,dprNeed=2,dprUpT=-1e9;
+function setDPR(i){dprI=i;const p=DPR_STEPS[i];R.getSize(dsz);R.setPixelRatio(p);R.setSize(dsz.x,dsz.y,false);if(fx)fx.comp.setPixelRatio(p)}
+function dprTune(av,now){
+ if(av>FT*1.4){dprGood=0;if(dprI<DPR_STEPS.length-1){if(now-dprUpT<8000)dprNeed=Math.min(16,dprNeed*2);setDPR(dprI+1)}}
+ else if(av<FT*1.1&&dprI>0){if(++dprGood>=dprNeed){dprGood=0;dprUpT=now;setDPR(dprI-1)}}
+ else dprGood=0}
 let lastY=scrollY,vel=0,raf=0,f=0,lastR=0,lt=performance.now(),spin=0,activeSec='';
-function loop(){raf=requestAnimationFrame(loop);const now=performance.now();if(lite&&now-lastR<32)return;lastR=now;
+function loop(){raf=requestAnimationFrame(loop);const now=performance.now();if(lenis)lenis.raf(now);if(lite&&now-lastR<32)return;lastR=now;
  const os=document.getElementById('os');if(os&&os.classList.contains('on'))return;
  const raw=Math.min(1,(now-lt)/1e3),dt=Math.min(.05,raw),kf=r=>1-Math.exp(-raw*r);lt=now;
- ft+=raw;if(++fc===90){const av=ft/fc;if(fx&&fx.on&&now-fx.t0>4000&&!document.hidden){fx.bad=av>.022?fx.bad+1:0;if(fx.bad>=2)fxOff()}if(fx&&fx.on){}else if(!dprCut&&av>.024&&R.getPixelRatio()>1){dprCut=true;R.setPixelRatio(1);R.setSize(innerWidth,innerHeight);if(fx)fx.comp.setPixelRatio(1)}ft=fc=0}
- smooth(raw);
- const y=scrollY;vel+=((y-lastY)/Math.max(dt,.001)/2000-vel)*.1;lastY=y;
+ ft+=raw;if(++fc===90){const av=ft/fc;if(fx&&fx.on&&now-fx.t0>4000&&!document.hidden){fx.bad=av>.022?fx.bad+1:0;if(fx.bad>=2)fxOff()}if(!(fx&&fx.on)&&!document.hidden)dprTune(av,now);ft=fc=0}
+ const y=lenis&&lenis.isScrolling==='smooth'?lenis.scroll:scrollY;   /* con Lenis, la posición exacta (sin redondeo) para que la cámara no tiemble */vel+=((y-lastY)/Math.max(dt,.001)/2000-vel)*.1;lastY=y;
  /* cámara: persigue la toma del capítulo con suavidad */
  target(y);const k=kf(still?40:3.6);cur.f.lerp(tgt.f,k);cur.az+=(tgt.az-cur.az)*k;cur.el+=(tgt.el-cur.el)*k;cur.d+=(tgt.d-cur.d)*k;cur.cen+=((tgt.cen||0)-cur.cen)*k;
  if(Math.abs(cur.cen-offC)>.004)applyOff(cur.cen);
@@ -996,7 +1027,7 @@ function loop(){raf=requestAnimationFrame(loop);const now=performance.now();if(l
   const sid=ck.sec?ck.sec.id:'';if(sid!==activeSec){activeSec=sid;idx.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.sec===sid))}}
  hint.classList.toggle('off',y>40);
  if(++f%45===0&&relayout){relayout=false;layout()}
- if(bt>=0)bang(now);if(fx&&fx.on){fx.fin.uniforms.uTime.value=now/1e3;fx.comp.render()}else R.render(S,C)}
+ if(bt>=0)bang(now);if(fx&&fx.on){fx.fin.uniforms.uTime.value=now/1e3;fx.comp.render()}else draw()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!raf){lt=performance.now();loop()}});
 /* sombras de contacto: una mancha suave bajo cada objeto, que se aclara cuando el objeto se levanta */
 const blobTex=tex(128,128,(g,w)=>{const gr=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);gr.addColorStop(0,'rgba(0,0,0,.6)');gr.addColorStop(.55,'rgba(0,0,0,.22)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,w,w)});
@@ -1020,6 +1051,11 @@ const FXB={kraft:.12,cine:.42,pc:.1,hacker:.5,oeste:.2},FXM={kraft:0,cine:1,pc:2
 function fxWorld(w){if(!fx)return;fx.fin.uniforms.uMode.value=FXM[w]||0;fx.bloom.strength=FXB[w]||.2}
 function fxOff(){if(!fx)return;fx.on=false;R.toneMapping=T.ACESFilmicToneMapping;console.info('Taller 3D: efectos apagados para mantener la fluidez')}
 const loadJS=u=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=ko;document.head.append(s)});
+/* Lenis: rueda/trackpad con inercia; se apaga si el sistema pide menos movimiento. Si no carga, queda el scroll nativo */
+if(!touch&&!still)loadJS('https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js').then(()=>{if(typeof Lenis==='undefined')return;
+ lenis=new Lenis({autoRaf:false,lerp:.1,wheelMultiplier:1,anchors:true,allowNestedScroll:true,
+  virtualScroll:e=>!(e.event&&e.event.ctrlKey)&&!H.classList.contains('bb')&&!document.body.classList.contains('doomon')});   /* durante el Big Bang y el Doom, scroll nativo */
+ matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change',e=>{if(e.matches&&lenis){lenis.destroy();lenis=null}})}).catch(()=>{});
 if(!touch&&!lite&&R.capabilities.isWebGL2){const B='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/';
  (async()=>{try{for(const f of['shaders/CopyShader.js','shaders/LuminosityHighPassShader.js','postprocessing/EffectComposer.js','postprocessing/RenderPass.js','postprocessing/ShaderPass.js','postprocessing/UnrealBloomPass.js'])await loadJS(B+f);
   if(!T.EffectComposer)return;const W=innerWidth,Hh=innerHeight,rt=T.WebGLMultisampleRenderTarget?new T.WebGLMultisampleRenderTarget(W,Hh,{type:T.HalfFloatType,format:T.RGBAFormat}):new T.WebGLRenderTarget(W,Hh,{type:T.HalfFloatType,format:T.RGBAFormat});if(rt.samples!==undefined)rt.samples=4;
