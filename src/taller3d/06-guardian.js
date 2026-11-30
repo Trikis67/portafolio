@@ -5,7 +5,7 @@ import { F, M, MICRO, noise, rnd, tex } from './02-materiales.js';
 import { HEROES, cluster, put, rbox, sheet, sheriffStar, shot, world } from './04-objetos.js';
 import { CHAP, DECO, VAR, lbl } from './05-mundos.js';
 /* ---------- EL GUARDIÁN DEL TALLER: el perro del logo en 3D. Sigue el cursor, acompaña cada capítulo y se viste según el mundo ---------- */
-G.mBlob=null;const MH=cluster(46,-12);
+G.mBlob=null;const MH=cluster(60,-11);
 const RUGS={kraft:tex(256,256,(g,w)=>{g.fillStyle='#8e2a1a';g.fillRect(0,0,w,w);g.strokeStyle='#e6c38a';g.lineWidth=8;g.strokeRect(14,14,w-28,w-28);for(let i=0;i<w;i+=16){g.fillStyle=(i/16)%2?'#6e1e12':'#a8392a';g.fillRect(28,i,w-56,8)}noise(g,w,w,3000,.1)}),
  cine:tex(256,256,(g,w)=>{g.fillStyle='#7a0f18';g.fillRect(0,0,w,w);g.strokeStyle='#e6b450';g.lineWidth=6;g.strokeRect(10,10,w-20,w-20);noise(g,w,w,4000,.12)}),
  pc:tex(256,256,(g,w)=>{g.fillStyle='#2b4f8a';g.fillRect(0,0,w,w);g.fillStyle='#fff';g.font='bold 26px Tahoma';g.textAlign='center';g.fillText('MOUSE PAD',w/2,w-24);noise(g,w,w,2000,.06)}),

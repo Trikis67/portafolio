@@ -47,7 +47,7 @@ gh();setInterval(gh,3e5);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');e.target.querySelectorAll('[data-f]').forEach(b=>b.style.width=b.dataset.f+'%');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
 $$('.reveal').forEach(el=>io.observe(el));
 /* Scrollspy (modo scroll normal) */
-const links=$$('#links a'),spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+const links=$$('#links a'),spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.hash==='#'+(e.target.dataset.cap||e.target.id)))}),{rootMargin:'-40% 0px -55% 0px'});
 $$('section[id]').forEach(s=>spy.observe(s));
 
 {let tv=false;addEventListener('scroll',()=>{const v=scrollY>400;if(v!==tv){tv=v;$('#top').classList.toggle('v',v)}},{passive:true})}
@@ -69,7 +69,8 @@ const m0=document.querySelector('meta[name=theme-color]');if(m0)m0.content=getCo
  document.addEventListener('click',()=>pk.classList.remove('on'));addEventListener('keydown',e=>{if(e.key==='Escape')pk.classList.remove('on')})}
 /* "te amo": abre nuestro universo (amor.js se carga solo en ese momento); si no carga, queda el modo romántico de antes */
 function love(){if(window.loveOpen)return loveOpen();const s=document.createElement('script');s.src='amor.js?v=4';s.onload=()=>window.loveOpen?loveOpen():loveOld();s.onerror=loveOld;document.head.append(s)}
-function loveOld(){const o=$('#lo');o.classList.add('on');setTimeout(()=>{setTheme('love');setTimeout(()=>o.classList.remove('on'),600);
+function loveOld(){import('./amor-seccion.js').then(m=>{m.ponerSeccionAmor();loveOn()}).catch(()=>{})}
+function loveOn(){const o=$('#lo');o.classList.add('on');setTimeout(()=>{setTheme('love');setTimeout(()=>o.classList.remove('on'),600);
  const nh=LITE?14:30;for(let i=0;i<nh;i++)setTimeout(()=>{const h=document.createElement('div');h.className='hp';h.textContent='❤️';h.style.left=Math.random()*100+'vw';h.style.animationDuration=3+Math.random()*2+'s';document.body.append(h);setTimeout(()=>h.remove(),5e3)},i*150)},1000)}
 
 /* Formulario de contacto */

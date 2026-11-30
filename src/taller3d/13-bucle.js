@@ -67,7 +67,7 @@ function loop(){raf=requestAnimationFrame(loop);const now=performance.now();if(G
  if(heroVis>0){const pts=[];anchors.forEach(a=>{a.o.getWorldPosition(G.tmp).add(a.off);toScreen(G.tmp,sp);a.el.style.transform=`translate(${sp.x.toFixed(1)}px,${sp.y.toFixed(1)}px)`;pts.push(sp.x.toFixed(1)+','+sp.y.toFixed(1))});hudLine.setAttribute('points',pts.join(' '))}
  const ck=keys[curKey];if(ck){if(ck.s.obj&&curKey>0){ck.s.obj.getWorldPosition(G.tmp);G.tmp.y+=ck.s.fy+.9;toScreen(G.tmp,sp);tag.style.transform=`translate(${sp.x.toFixed(1)}px,${sp.y.toFixed(1)}px)`;
    if(tagT.textContent!==ck.lab)tagT.textContent=ck.lab;tag.style.opacity=ck.lab?(Math.max(0,hold*1.6-.6)).toFixed(3):0}else tag.style.opacity=0;
-  const sid=ck.sec?ck.sec.id:'';if(sid!==activeSec){activeSec=sid;idx.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.sec===sid))}}
+  const sid=ck.sec?(ck.sec.dataset.cap||ck.sec.id):'';if(sid!==activeSec){activeSec=sid;idx.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.sec===sid))}}
  hint.classList.toggle('off',y>40);
  if(++f%45===0&&relayout){relayout=false;layout()}
  if(bt>=0)bang(now);if(G.fx&&G.fx.on){G.fx.fin.uniforms.uTime.value=now/1e3;G.fx.comp.render()}else draw()}

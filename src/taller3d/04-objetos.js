@@ -242,17 +242,17 @@ function worldFromBody(){const m=(document.body.className.match(/theme-(\w+)/)||
 
 
 /* --- 01 · Proyectos: cada tarjeta tiene su objeto --- */
-const PR=cluster(13,-5);
+const PR=cluster(28,-5);
 const phone=put(PR,grp(box(1.7,.16,3.3,dark),topPlane(1.5,3.05,shopTex,.165,true)),0,0,-.25);phone.userData.key='rack';
 put(PR,sheet(1.35,2.5,receiptTex,.05),2.1,.6,.3);
-shot('#projects',phone,{az:.5,el:.95,d:6.2});
-const PO=cluster(20,2);
+shot('#projects .pc.shopc',phone,{az:.5,el:.95,d:6.2});
+const PO=cluster(18,1);
 const chip=grp(box(1.6,.2,1.6,dark),topPlane(1.2,1.2,tex(128,128,(g,w)=>{g.fillStyle='#24211d';g.fillRect(0,0,w,w);g.fillStyle='#d9cfa8';g.font=`20px ${F.m}`;g.textAlign='center';g.fillText('RUST',w/2,54);g.fillText('OPT v0.3',w/2,84)}),.205));
 for(let i=0;i<7;i++)[[-.86,1],[.86,1],[-.86,0],[.86,0]].forEach(([o,ax])=>{const p=box(ax?.18:.08,.05,ax?.08:.18,brass,.06);p.position[ax?'x':'z']=o;p.position[ax?'z':'x']=-.6+i*.2;chip.add(p)});
 put(PO,chip,0,0,.35).userData.key='opt';put(PO,nut(.3),1.6,.9,.5);put(PO,gear(.7,10),-1.5,-.6);
 shot('#projects .pc.opt',chip,{az:-.45,el:.9,d:5.4});
 /* agenda de citas: un calendario de mesa de hojas arrancables y un celular con el chat del bot */
-const PG=cluster(23,-11);
+const PG=cluster(36,-11);
 const calTex=tex(256,300,(g,w,h)=>{g.fillStyle='#fbf7ee';g.fillRect(0,0,w,h);g.fillStyle='#b3261e';g.fillRect(0,0,w,70);g.fillStyle='#fff';g.font=`700 34px ${F.d}`;g.textAlign='center';g.fillText('JUEVES',w/2,48);
  g.fillStyle='#1d1a17';g.font=`700 130px ${F.h}`;g.fillText('12',w/2,200);g.font=`24px ${F.m}`;g.fillStyle='#0f766e';g.fillText('10:30 · CITA',w/2,250);g.fillStyle='#8a8170';g.font=`18px ${F.m}`;g.fillText('NOVIEMBRE',w/2,282)});
 const waTex=tex(256,480,(g,w,h)=>{g.fillStyle='#efeae2';g.fillRect(0,0,w,h);g.fillStyle='#0f766e';g.fillRect(0,0,w,64);g.fillStyle='#5eead4';g.beginPath();g.arc(34,32,18,0,TAU);g.fill();g.fillStyle='#fff';g.font=`600 20px ${F.d}`;g.fillText('Mi Negocio',62,30);g.font=`14px ${F.d}`;g.fillStyle='#ccfbf1';g.fillText('bot de citas',62,50);
@@ -270,7 +270,7 @@ const waPh=grp(box(1.15,.12,2.2,dark),topPlane(1.0,1.95,waTex,.125,true));put(PG
 put(PG,pencil(0xb3261e,2.2),-1.8,1.1,.9);
 shot('#projects .pc.agd',calBlk,{az:.4,el:.78,d:6.2,fy:.7});
 /* Tk Play: un tocadiscos vintage con su disco girando y unos audífonos */
-const PTK=cluster(29,12);
+const PTK=cluster(23,10);
 const tkCyl=(rt,rb,h,mat,y=h/2,seg=24)=>{const m=new T.Mesh(new T.CylinderGeometry(rt,rb,h,seg),mat);m.position.y=y;return m};
 const tkLbl=tex(128,128,(g,w)=>{g.fillStyle='#e0644a';g.beginPath();g.arc(64,64,62,0,TAU);g.fill();g.fillStyle='#fbf1e2';g.font=`22px ${F.h}`;g.textAlign='center';g.fillText('TK',64,58);g.font=`14px ${F.m}`;g.fillText('PLAY',64,80);g.fillStyle='#111';g.beginPath();g.arc(64,64,5,0,TAU);g.fill()});
 const tt=new T.Group();
@@ -288,7 +288,7 @@ put(PTK,tt,0,0,.25).userData.key='tk';spinners.push([tt,2.2]);
  [-.7,.7].forEach(x=>{const c=tkCyl(.3,.3,.24,M(0xe0644a,.45),.12,24);c.position.x=x;hp.add(c);const pd=tkCyl(.24,.24,.06,M(0x2a1a10,.8),.27,24);pd.position.x=x;hp.add(pd)});put(PTK,hp,2.6,1.4,-.6)}
 shot('#projects .pc.tk',tt,{az:.45,el:.82,d:6.4,fy:.4});
 /* Triki Radar: una pantalla de radar con su barrido y las bases de una licitación bajo la lupa */
-const PRD=cluster(15,9);
+const PRD=cluster(13,8);
 const scopeTex=tex(256,256,(g,w)=>{g.fillStyle='#04160d';g.fillRect(0,0,w,w);g.strokeStyle='rgba(80,255,160,.45)';g.lineWidth=2;[38,76,114].forEach(r=>{g.beginPath();g.arc(w/2,w/2,r,0,TAU);g.stroke()});
  g.strokeStyle='rgba(80,255,160,.25)';g.beginPath();g.moveTo(w/2,6);g.lineTo(w/2,w-6);g.moveTo(6,w/2);g.lineTo(w-6,w/2);g.stroke();
  [[172,88,6],[98,150,5],[152,188,4],[78,72,4],[190,150,3]].forEach(([x,y,r])=>{g.fillStyle='rgba(157,255,200,.35)';g.beginPath();g.arc(x,y,r*2.4,0,TAU);g.fill();g.fillStyle='#b8ffd8';g.beginPath();g.arc(x,y,r,0,TAU);g.fill()})});
@@ -305,8 +305,8 @@ put(PRD,radar,0,0,.2).userData.key='radar';spinners.push([radar,1.4]);
 put(PRD,sheet(1.9,2.6,basesTex,.06,.03),2.4,.5,-.3);
 {const lp=new T.Group(),rm=new T.Mesh(new T.TorusGeometry(.42,.06,12,32),M(0x2a2622,.4,.4));rm.rotation.x=Math.PI/2;rm.position.y=.12;const gl=new T.Mesh(new T.CircleGeometry(.4,28),M(0xdff4ff,.05,0,{transparent:true,opacity:.25}));gl.rotation.x=-Math.PI/2;gl.position.y=.12;gl.userData.ns=true;
  const hd=new T.Mesh(new T.CylinderGeometry(.07,.08,.8,12),M(0x6b4224,.6));hd.rotation.z=Math.PI/2;hd.position.set(.82,.1,0);lp.add(rm,gl,hd);put(PRD,lp,2.3,.1,.6)}
-shot('#projects .pc.rad',radar,{az:-.4,el:.85,d:6.2,fy:.5});
-const PA=cluster(27,-4);
+shot('#projects',radar,{az:-.4,el:.85,d:6.2,fy:.5});shot('#projects .pc.rad',radar,{az:-.4,el:.85,d:6.2,fy:.5});
+const PA=cluster(32,-3);
 const adminTex=tex(512,320,(g,w,h)=>{g.fillStyle='#f6f5f2';g.fillRect(0,0,w,h);g.fillStyle='#1d1a17';g.fillRect(0,0,120,h);g.fillStyle='#d9cfa8';g.font=`20px ${F.m}`;['Productos','Fotos','Marcas','Pedidos'].forEach((t,i)=>g.fillText(t,14,48+i*40));
  g.fillStyle='#111';g.font=`700 24px ${F.d}`;g.fillText('Panel de administración',140,40);
  for(let r=0;r<5;r++){g.fillStyle=r%2?'#ecebe7':'#fff';g.fillRect(140,64+r*46,w-160,42);g.fillStyle='#bbb';g.fillRect(150,72+r*46,26,26);g.fillStyle='#333';g.font=`17px ${F.d}`;g.fillText(['Nautica · XL','Polo · M','Nike · L','Puma · S','Adidas · M'][r],188,92+r*46);g.fillStyle='#25a35a';g.fillText('Q '+[85,90,95,80,88][r],w-90,92+r*46)}});
@@ -314,8 +314,8 @@ const laptop=new T.Group(),lb=box(3.2,.14,2.2,M(0xb9bec4,.32,.6));laptop.add(lb)
 const lid=new T.Group();lid.position.set(0,.14,-1.08);lid.rotation.x=1.22;const lidB=box(3.2,.08,2.1,M(0xb9bec4,.32,.6),.04);lidB.position.z=-1.05;lid.add(lidB);
 const scr=new T.Mesh(new T.PlaneGeometry(2.9,1.8),M(0xffffff,.4,0,{map:adminTex,emissive:0xffffff,emissiveMap:adminTex,emissiveIntensity:.8}));scr.rotation.x=-Math.PI/2;scr.position.set(0,.09,-1.05);lid.add(scr);laptop.add(lid);
 put(PA,laptop,0,0,.25).userData.key='admin';
-shot('#projects .pj .card:first-child',laptop,{az:.35,el:.62,d:6.8,fy:.8});
-const PB=cluster(34,3);
+shot('#projects .pc.shopc .adm',laptop,{az:.35,el:.62,d:6.8,fy:.8});
+const PB=cluster(40,3);
 const mini=new T.Group(),blk=M(0x2a2622,.4,.3);
 {const base=new T.Mesh(new T.CylinderGeometry(.75,.85,.18,32),blk);base.position.y=.09;mini.add(base);
  const a1=new T.Mesh(new T.CylinderGeometry(.06,.06,1.9,12),brass);a1.position.set(.25,1.0,0);a1.rotation.z=-.3;mini.add(a1);
@@ -327,47 +327,47 @@ put(PB,mini,0,0,.4).userData.key='site';put(PB,sheet(2.4,1.7,gacetaTex,.06,.03),
 shot('#projects .pj .card:last-child',mini,{az:-.35,el:.55,d:6.6,fy:1.2});
 
 /* --- 02 · Servicios: notas adhesivas --- */
-const SV=cluster(42,-3);
+const SV=cluster(46,-3);
 [['#f7e27a','Web','landing'],['#f6a5b8','WhatsApp','pedidos'],['#a8e0c2','Panel','admin']].forEach(([c,t,u],i)=>put(SV,sheet(1.9,1.9,sticky(c,t,u),.04),-1.9+i*1.9,(i%2)*.8-.4,rnd(-.25,.25)));
 put(SV,pencil(0x3f6f8f,3.4),.2,1.9,-.15);
 shot('#servicios',SV,{az:.25,el:1.0,d:7.4,fy:0});
 /* --- 03 · Sobre mí: café y lápiz --- */
-const AB=cluster(50,3);
+const AB=cluster(57,3);
 put(AB,mug(),0,0);put(AB,pencil(0x3f6f8f,3.4),-2.3,.8,-.5);put(AB,sheet(2.2,2.9,gacetaTex,.08,.03),1.9,-.5,-.3);
 shot('#about',AB,{az:-.4,el:.75,d:6.4,fy:.7});
 /* --- 04 · Stack: teclas --- */
-const SK=cluster(58,-3);
+const SK=cluster(65,-3);
 ['JS','RS','PY','JV','</>','CSS'].forEach((t,i)=>{const k=grp(box(.95,.42,.95,M(0xe8e1d2,.5)));k.add(topPlane(.8,.8,keyTex(t),.425));put(SK,k,-1.4+(i%3)*1.35,-.7+(i/3|0)*1.4+(i%2)*.2,rnd(-.3,.3))});
 shot('#skills',SK,{az:.35,el:.85,d:6.6,fy:.2});
 /* --- 05 · Trayectoria: llave y tuercas --- */
-const EX=cluster(66,3);
+const EX=cluster(71,3);
 put(EX,wrench(),0,0,.5);put(EX,nut(),-2.1,1,.2);put(EX,nut(.3),2.3,1.1,.9);put(EX,gear(1.1,12),1.6,-1.4);
 shot('#experiencia',EX,{az:-.3,el:.9,d:7.2,fy:0});
 /* --- 06 · Formación: libreta USAC, certificado y sello de cera --- */
-const FO=cluster(74,-3);
+const FO=cluster(77,-3);
 put(FO,grp(box(3.0,.22,3.9,M(0x1f3a5f,.6)),topPlane(3.0,3.9,noteTex,.225)),-1.2,0,-.12);
 put(FO,sheet(3.8,2.75,certTex,.06),2.3,.6,.18);const seal=grp(new T.Mesh(new T.CylinderGeometry(.42,.45,.12,28),M(0x9e1b1b,.38)));seal.children[0].position.y=.08;put(FO,seal,3.4,1.4);
 shot('#formacion',FO,{az:.3,el:.95,d:8,fy:0});
 /* --- 07 · Orden de trabajo: sello de goma --- */
-const OR=cluster(82,3);
+const OR=cluster(51,3);
 {const st=new T.Group(),wood=M(0x8a5a2b,.55),ink=M(0x9e1b1b,.5);const knob=new T.Mesh(new T.SphereGeometry(.42,24,16),wood),neck=new T.Mesh(new T.CylinderGeometry(.16,.22,.75,18),wood);
  neck.position.y=.9;knob.position.y=1.48;knob.scale.y=.85;st.add(box(1.5,.32,1.0,wood,.36),box(1.4,.12,.9,ink,.08),neck,knob);put(OR,st,.6,-.3,.4)}
 put(OR,grp(box(2.0,.16,1.3,dark),topPlane(1.8,1.1,tex(64,64,(g,w)=>{g.fillStyle='#6e1712';g.fillRect(0,0,w,w);noise(g,w,w,600,.2)}),.165)),1.9,-1.7,-.2);
 put(OR,sheet(1.35,2.5,receiptTex,.05),2.7,1.1,-.2);
 shot('#orden',OR,{az:-.35,el:.8,d:6.6,fy:.5});
 /* --- ★ Extras: GS-OS (monitor), Galería (disquete), Estado (placa) --- */
-const XO=cluster(92,-3);
+const XO=cluster(85,-3);
 const cardTex=tex(512,292,(g,w,h)=>{g.fillStyle='#efe4cc';g.fillRect(0,0,w,h);noise(g,w,h,4000,.05);g.fillStyle='#2a1c0f';g.font=`44px ${F.h}`;g.fillText('Gabriel Solís',34,150);
  g.font=`20px ${F.d}`;g.fillStyle='#5a4530';g.fillText('Desarrollador web · USAC',36,188);g.strokeStyle='#9c4a1a';g.lineWidth=5;g.beginPath();g.arc(w-70,64,38,0,TAU);g.stroke();g.fillStyle='#9c4a1a';g.font=`28px ${F.h}`;g.textAlign='center';g.fillText('GS',w-70,74)});
 {const st=grp(box(3.0,.2,1.72,M(0xe9ddc3,.85),.1),topPlane(3.0,1.72,cardTex,.205));put(XO,st,0,0,.1)}
 put(XO,sheet(3.0,1.72,cardTex,.02,.03),2.6,1.6,-.5);
 shot('#tarjeta',XO,{az:.25,el:.95,d:6.4,fy:0});
-const XS=cluster(100,-3);
+const XS=cluster(93,-3);
 {const b=grp(box(3.2,.1,2.2,M(0x1d5a3a,.5)),topPlane(3.2,2.2,pcbTex,.105));[[-.7,.1],[.6,-.4]].forEach(([x,z])=>{const c=box(.7,.14,.5,dark,.17);c.position.x=x;c.position.z=z;b.add(c)});
  const led=new T.Mesh(new T.SphereGeometry(.13,16,12),M(0xff3b2f,.3,0,{emissive:0xff2a1a,emissiveIntensity:1}));led.position.set(1.2,.2,.6);b.add(led);leds.push(led);put(XS,b,0,0,-.15)}
 shot('#status',XS,{az:.3,el:.9,d:6,fy:0});
 /* --- Contacto: el sobre --- */
-const CT=cluster(108,3);
+const CT=cluster(102,3);
 put(CT,sheet(3.6,2.4,envTex,.03),0,0,-.12);put(CT,pencil(),-.6,1.7,.4);
 shot('#contact',CT,{az:-.2,el:1.0,d:6.4,fy:0});
 /* --- Final: la cámara se aleja y se ve todo el taller --- */

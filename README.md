@@ -12,7 +12,7 @@ Portafolio personal en una sola página, construido con [Vite](https://vite.dev)
 | Ruta | Para qué sirve |
 |---|---|
 | `index.html` | Esqueleto: `<head>`, scripts críticos en línea (detección LITE/táctil y mundo guardado) y un `@include` por capítulo |
-| `src/partials/` | El HTML de cada capítulo (`01-hero.html` … `16-final.html`) y las capas comunes (cabecera, pie, terminal, modales) |
+| `src/partials/` | El HTML por capítulo: `01-portada`, `02-proyectos`, `03a-servicios` + `03b-orden`, `04a-sobre-mi` + `04b-mascota` + `04c-stack`, `05a-trayectoria` + `05b-formacion`, `06a-tarjeta` + `06b-juego` + `06c-status`, `07-contacto` + `08-final`, y las capas comunes (cabecera, pie, terminal, modales). Cada `<section>` lleva `data-cap` con el capítulo al que pertenece |
 | `src/styles/` | El CSS por sección; `index.css` los importa en el orden de la cascada |
 | `src/main.js` | Punto de entrada: carga los módulos de `src/app/` y, si el equipo lo permite, el taller 3D |
 | `src/app/` | Intro, página principal (modales, menú, mundos, terminal…), juego, títulos, guardián, armario, sonido y galería de prensa |

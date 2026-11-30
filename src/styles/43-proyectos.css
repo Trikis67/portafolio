@@ -1,0 +1,5 @@
+/* Proyectos: el panel de administración de Olorosos va dentro de su tarjeta, como una nota al pie */
+.pc .adm{margin-top:22px;padding:14px 16px 16px;border:2px dashed var(--border);border-radius:6px;background:color-mix(in srgb,var(--panel2) 70%,#0000)}
+.pc .adm h4{font:400 16px var(--h);margin:0 0 6px}
+.pc .adm p{font-size:14px;color:var(--muted);margin:0 0 12px}
+.pc .adm .btn{font-size:12px}

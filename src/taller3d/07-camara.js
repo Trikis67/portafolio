@@ -32,7 +32,10 @@ const stats=[...document.querySelectorAll('.stats > div')].map(d=>({n:(d.querySe
 let anchors=[];function buildAnchors(w){anchors.forEach(a=>a.el.remove());anchors=HEROES[w].anc.slice(0,stats.length).map(([o,x,y,z],i)=>{const el=document.createElement('div');el.className='hud-lb';
  el.innerHTML=`<i></i><b>${String(stats[i].n).padStart(2,'0')}</b><span>${stats[i].t}</span>`;hud.append(el);return {o,off:new T.Vector3(x,y,z),el}})}
 const idx=document.createElement('div');idx.id='chap';idx.setAttribute('role','navigation');idx.setAttribute('aria-label','Capítulos');document.body.append(idx);
-function buildIndex(){const seen=new Set();idx.replaceChildren();keys.forEach((k,i)=>{if(!k.sec||seen.has(k.sec)||k.sec.id==='final')return;seen.add(k.sec);
- const a=document.createElement('a');a.href='#'+k.sec.id;const eb=k.sec.querySelector('.eyebrow i');a.innerHTML=`<b>${eb?eb.textContent:k.sec.id==='contact'?'✉':'00'}</b><span>${k.sec.id==='hero'?'Inicio':k.lab.replace(/^.*?—\s*/,'')}</span>`;a.dataset.sec=k.sec.id;idx.append(a)})}
+/* índice por capítulo: varias secciones pueden formar un capítulo (data-cap = id de su primera sección) */
+const CAPS={hero:['01','Portada'],projects:['02','Proyectos'],servicios:['03','Servicios'],about:['04','Sobre mí'],experiencia:['05','Trayectoria'],tarjeta:['06','Extras'],contact:['07','Contacto']};
+const capOf=sec=>sec?(sec.dataset.cap||sec.id):'';
+function buildIndex(){const seen=new Set();idx.replaceChildren();keys.forEach((k,i)=>{const c=capOf(k.sec);if(!c||seen.has(c)||c==='final')return;seen.add(c);
+ const a=document.createElement('a');a.href='#'+c;const [n,t]=CAPS[c]||[(k.sec.querySelector('.eyebrow i')||{}).textContent||'·',k.lab.replace(/^.*?—\s*/,'')];a.innerHTML=`<b>${n}</b><span>${t}</span>`;a.dataset.sec=c;idx.append(a)})}
 const vp=new T.Vector3(),toScreen=(v,o)=>{vp.copy(v).project(C);o.x=(vp.x*.5+.5)*innerWidth;o.y=(-vp.y*.5+.5)*innerHeight;o.z=vp.z;return o},sp={};
 export { anchors, applyOff, buildAnchors, curKey, finY0, finY1, frame, hint, hold, hud, hudLine, idx, keys, layout, offC, sp, tag, tagT, target, tgt, toScreen };
