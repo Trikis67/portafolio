@@ -22,6 +22,7 @@ export default defineConfig({
   base: '/',
   plugins: [incluirPartes()],
   build: { outDir: 'dist', target: 'es2020', assetsInlineLimit: 0, chunkSizeWarningLimit: 900 },
-  server: { host: true, port: 5173 },
-  preview: { host: true, port: 4173 },
+  /* .trycloudflare.com: enlace temporal para ver el sitio desde fuera (cloudflared tunnel --url http://localhost:4173) */
+  server: { host: true, port: 5173, allowedHosts: ['.trycloudflare.com'] },
+  preview: { host: true, port: 4173, allowedHosts: ['.trycloudflare.com'] },
 });
