@@ -118,13 +118,18 @@ const matTex=tex(1024,780,(g,w,h)=>{g.fillStyle='#2f5b4d';g.fillRect(0,0,w,h);no
  for(let y=0;y<=h;y+=32){g.strokeStyle=y%160===0?'rgba(235,240,220,.42)':'rgba(235,240,220,.16)';g.lineWidth=y%160===0?2:1;g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
  g.strokeStyle='rgba(235,240,220,.3)';g.lineWidth=2;g.beginPath();g.moveTo(0,h);g.lineTo(h,0);g.stroke();g.beginPath();g.arc(w-170,170,120,0,TAU);g.stroke();
  g.fillStyle='rgba(235,240,220,.55)';g.font=`18px ${F.m}`;for(let x=32;x<w;x+=160)g.fillText(String(x/32|0),x+4,22)});
-const shopTex=tex(360,720,(g,w,h)=>{g.fillStyle='#ffffff';g.fillRect(0,0,w,h);g.fillStyle='#111';g.font=`700 26px ${F.d}`;g.fillText('El Rack de las',22,62);g.fillText('Playeras',22,92);
- ['Todas','Nautica','XL','M'].forEach((t,i)=>{const x=22+i*80;g.lineWidth=2;g.strokeStyle='#111';g.fillStyle=i?'#fff':'#111';g.beginPath();g.roundRect?g.roundRect(x,112,70,30,15):g.rect(x,112,70,30);g.fill();g.stroke();g.fillStyle=i?'#111':'#fff';g.font=`15px ${F.d}`;g.fillText(t,x+12,133)});
- for(let i=0;i<4;i++){const x=22+(i%2)*162,y=162+(i/2|0)*232;g.fillStyle='#ecebe7';g.fillRect(x,y,152,170);g.font='70px sans-serif';g.fillText('👕',x+38,y+112);g.fillStyle='#111';g.font=`700 18px ${F.d}`;g.fillText(['Nautica','Polo','Nike','Puma'][i],x+2,y+196);g.fillStyle='#777';g.font=`15px ${F.d}`;g.fillText('Q 85',x+2,y+216)}
+/* pantalla del celular: la tienda Olorosos (catálogo de perfumes con filtros) */
+const shopTex=tex(360,720,(g,w,h)=>{g.fillStyle='#ffffff';g.fillRect(0,0,w,h);g.fillStyle='#0d0d0d';g.fillRect(0,0,w,26);g.fillStyle='#e9dfcf';g.font=`10px ${F.d}`;g.textAlign='center';g.fillText('PERFUMES 100% ORIGINALES',w/2,17);
+ g.fillStyle='#efe7da';g.fillRect(0,26,w,58);g.fillStyle='#111';g.font=`32px ${F.s}`;g.fillText('Olorosos',w/2,66);g.textAlign='left';
+ ['Decant','Marca','Aroma','Precio'].forEach((t,i)=>{const x=16+i*84;g.lineWidth=1.5;g.strokeStyle='#bbb';g.fillStyle='#fff';g.fillRect(x,100,76,28);g.strokeRect(x,100,76,28);g.fillStyle='#222';g.font=`14px ${F.d}`;g.fillText(t+' ▾',x+8,119)});
+ const B=[['French Avenue','Liquid Brun','39.99','#8a3a1f','#c9a25a'],['Rabbane','1 Million Black','64.99','#151515','#c9a14a'],['Lattafa','Khamrah Qahwa','34.99','#b8862e','#e8e4dc'],['Afnan','Supremacy C.E','39.99','#c9c9c6','#1a1a1a']];
+ B.forEach(([br,nm,pr,c1,c2],i)=>{const x=16+(i%2)*168,y=144+(i/2|0)*246;g.fillStyle='#efe9df';g.fillRect(x,y,160,180);
+  const bx=x+56,by=y+50;g.fillStyle=c2;g.fillRect(bx+14,by-22,20,22);g.fillStyle=c1;g.fillRect(bx,by,48,96);g.fillStyle='rgba(255,255,255,.25)';g.fillRect(bx+6,by+6,6,84);   /* frasco simple */
+  g.textAlign='center';g.fillStyle='#777';g.font=`10px ${F.d}`;g.fillText(br.toUpperCase(),x+80,y+198);g.fillStyle='#111';g.font=`italic 17px ${F.s}`;g.fillText(nm,x+80,y+218);g.fillStyle='#555';g.font=`12px ${F.d}`;g.fillText('desde Q'+pr,x+80,y+236);g.textAlign='left'});
  g.fillStyle='#25d366';g.fillRect(22,h-82,w-44,52);g.fillStyle='#06361a';g.font=`700 20px ${F.d}`;g.textAlign='center';g.fillText('Pedir por WhatsApp',w/2,h-49)});
 const receiptTex=paper(300,560,'#fbfaf6',(g,w,h)=>{g.fillStyle='#2b2b2b';g.textAlign='center';g.font=`26px ${F.m}`;g.fillText('PEDIDO',w/2,52);g.font=`18px ${F.m}`;g.fillText('#00167',w/2,80);
- g.textAlign='left';[['Playera Nautica XL','85'],['Polo M','90'],['Envío a domicilio','25']].forEach(([a,b],i)=>{g.fillText(a,20,140+i*38);g.textAlign='right';g.fillText(b,w-20,140+i*38);g.textAlign='left'});
- g.fillRect(20,262,w-40,2);g.font=`24px ${F.m}`;g.fillText('TOTAL',20,300);g.textAlign='right';g.fillText('Q 200',w-20,300);g.textAlign='center';g.font=`17px ${F.m}`;g.fillText('Enviado por WhatsApp',w/2,360);
+ g.textAlign='left';[['Khamrah Qahwa 10ml','34.99'],['Liquid Brun 5ml','39.99'],['Envío','25.00']].forEach(([a,b],i)=>{g.fillText(a,20,140+i*38);g.textAlign='right';g.fillText(b,w-20,140+i*38);g.textAlign='left'});
+ g.fillRect(20,262,w-40,2);g.font=`24px ${F.m}`;g.fillText('TOTAL',20,300);g.textAlign='right';g.fillText('Q 99.98',w-20,300);g.textAlign='center';g.font=`17px ${F.m}`;g.fillText('Enviado por WhatsApp',w/2,360);
  for(let x=24;x<w-24;x+=6)g.fillRect(x,400,Math.random()<.5?2:4,70)});
 const sticky=(col,txt,sub)=>paper(256,256,col,(g,w)=>{g.fillStyle='rgba(0,0,0,.06)';g.fillRect(0,0,w,34);g.fillStyle='#2a2116';g.textAlign='center';g.font=`44px ${F.m}`;g.fillText(txt,w/2,128);g.font=`22px ${F.m}`;g.fillText(sub,w/2,178)});
 const keyTex=t=>tex(128,128,(g,w)=>{g.fillStyle='#efe9dd';g.fillRect(0,0,w,w);g.fillStyle='#2a2116';g.font=`${t.length>2?34:46}px ${F.h}`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,w/2,w/2+2)});
@@ -235,7 +240,7 @@ heroOf('pc',g=>{put(g,sheet(5.6,4.2,tex(64,64,(x,w)=>{x.fillStyle='#2b4f8a';x.fi
  return [[mon,0,2.6,0],[kb,0,.3,0],[ms,0,.35,0],[f1,0,.15,0]]});
 /* --- HACKER: laptop con terminal, teclado mecánico RGB, lata y placa --- */
 const termTex=tex(512,320,(g,w,h)=>{g.fillStyle='#030806';g.fillRect(0,0,w,h);g.font=`18px Consolas,'Courier New',monospace`;
- ['$ whoami','gabriel_solis','$ ls proyectos/','el-rack/  optimizador/  panel-admin/  taller-3d/','$ cat stack.txt','js · rust · python · java · css · html','$ ./portafolio --run','[ok] taller cargado_'].forEach((t,i)=>{g.fillStyle=t[0]==='$'?'#39ff88':'#9fe8c0';g.fillText(t,18,34+i*34)});
+ ['$ whoami','gabriel_solis','$ ls proyectos/','olorosos/  optimizador/  panel-admin/  taller-3d/','$ cat stack.txt','js · rust · python · java · css · html','$ ./portafolio --run','[ok] taller cargado_'].forEach((t,i)=>{g.fillStyle=t[0]==='$'?'#39ff88':'#9fe8c0';g.fillText(t,18,34+i*34)});
  g.fillStyle='rgba(0,0,0,.25)';for(let y=0;y<h;y+=3)g.fillRect(0,y,w,1)});
 const canTex=tex(256,128,(g,w,h)=>{g.fillStyle='#0d1a12';g.fillRect(0,0,w,h);g.fillStyle='#39ff88';g.font=`40px ${F.h}`;g.textAlign='center';g.fillText('BYTE',w/4,78);g.fillText('BYTE',w*3/4,78);g.fillRect(0,10,w,6);g.fillRect(0,h-16,w,6)});
 heroOf('hacker',g=>{put(g,sheet(6.2,4.4,tex(128,128,(x,w)=>{x.fillStyle='#0b1210';x.fillRect(0,0,w,w);x.strokeStyle='rgba(57,255,136,.25)';for(let i=0;i<=w;i+=16){x.beginPath();x.moveTo(i,0);x.lineTo(i,w);x.moveTo(0,i);x.lineTo(w,i);x.stroke()}},[3,2]),0,.012),.4,.3,0,false);
@@ -556,7 +561,7 @@ const BUILD={
    f.position.set(0,.8,.21);lb.add(f);[-1.2,1.2].forEach(x=>{const l=box(.1,.3,.1,M(0x222,.5),.15);l.position.x=x;lb.add(l)});put(g,lb,0,0);return lb},
   CT:g=>{const a=seat(),b=seat();put(g,a,-.7,0,.1);put(g,b,.7,0,.1);return a}},
  pc:{
-  PR:g=>{const ph=new T.Group();ph.add(box(1.1,.32,2.4,M(0xb9bec4,.35,.5),.16));const sc=new T.Mesh(new T.PlaneGeometry(.8,.6),M(0xffffff,.6,0,{map:lbl('El Rack\nNautica XL\nQ 85','#a7b89a','#1d2a18','bold 22px monospace',160,120)}));
+  PR:g=>{const ph=new T.Group();ph.add(box(1.1,.32,2.4,M(0xb9bec4,.35,.5),.16));const sc=new T.Mesh(new T.PlaneGeometry(.8,.6),M(0xffffff,.6,0,{map:lbl('Olorosos\nDecant 10ml\nQ 34.99','#a7b89a','#1d2a18','bold 22px monospace',160,120)}));
    sc.rotation.x=-Math.PI/2;sc.position.set(0,.33,-.55);ph.add(sc,keypad(.8,1.1,.34,0xe8e9ec));ph.children[2].position.z=.35;const ant=cyl(.07,.07,.45,M(0x555b62,.4),0);ant.position.set(.35,.4,-1.25);ph.add(ant);put(g,ph,0,0,-.25);return ph},
   PO:g=>{const tw=new T.Group();tw.add(box(1.3,2.6,2.6,M(0xc9ced6,.4,.3),1.3));const fp=new T.Mesh(new T.PlaneGeometry(1.15,2.4),M(0xffffff,.5,0,{map:tex(128,256,(x,w,h)=>{x.fillStyle='#b7bcc4';x.fillRect(0,0,w,h);x.fillStyle='#8a9099';[24,54].forEach(y=>x.fillRect(10,y,w-20,22));x.fillStyle='#2b2f36';x.fillRect(16,64,w-32,4);x.fillStyle='#39d65a';x.beginPath();x.arc(w/2,h-40,7,0,TAU);x.fill();x.fillStyle='#555';x.font='12px Tahoma';x.textAlign='center';x.fillText('OPTIMIZADOR',w/2,h-12)})}));
    fp.position.set(0,1.3,1.31);tw.add(fp);put(g,tw,0,0,-.35);return tw},
@@ -901,7 +906,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  const key={};tools.forEach(o=>{if(o.userData.key)key[o.userData.key]=o});
  const first=sel=>{const s=shots.find(x=>x.sel===sel);if(!s||!s.obj)return null;return tools.includes(s.obj)?s.obj:s.obj.children.find(c=>tools.includes(c))};
  document.querySelectorAll('section .card').forEach(card=>{const sec=card.closest('section');if(!sec)return;const tx=card.textContent;
-  const o=sec.id==='projects'?(/Rack/.test(tx)?key.rack:/Tk Play/.test(tx)?key.tk:/Triki Radar/.test(tx)?key.radar:/Optimizador/.test(tx)?key.opt:/Agenda de citas/.test(tx)?key.agenda:/Panel de administraci/.test(tx)?key.admin:/Este portafolio/.test(tx)?key.site:null):first('#'+sec.id);if(!o)return;
+  const o=sec.id==='projects'?(/Olorosos/.test(tx)?key.rack:/Tk Play/.test(tx)?key.tk:/Triki Radar/.test(tx)?key.radar:/Optimizador/.test(tx)?key.opt:/Agenda de citas/.test(tx)?key.agenda:/Panel de administraci/.test(tx)?key.admin:/Este portafolio/.test(tx)?key.site:null):first('#'+sec.id);if(!o)return;
   const pick=()=>{let c=o;while(c&&!CHAP.includes(c))c=c.parent;return c&&VMAIN[worldName]&&VMAIN[worldName].get(c)||o};card.addEventListener('pointerenter',()=>{focus=pick()});card.addEventListener('pointerleave',()=>{focus=null})})}
 
 /* ---------- el hero se arma: las piezas caen sobre la mesa una tras otra ---------- */
@@ -919,7 +924,7 @@ const clusterOf=o=>{while(o&&o.parent!==world)o=o.parent;return o};
 let route=null,routePulse=null,routeCurve=null,mapHover=null;
 function buildMap(){mapEls.forEach(m=>m.el.remove());mapEls.length=0;const seen=new Set(),pts=[];
  keys.forEach(k=>{if(!k.sec||k.sec.id==='final'||!k.s.obj)return;const cl=clusterOf(k.s.obj);if(!cl||seen.has(cl))return;seen.add(cl);
-  const ci=CHAP.indexOf(cl),num=String(mapEls.length).padStart(2,'0'),name=cl===MH?'Guardián':ci<0?'Inicio':['El Rack','Optimizador','Panel admin','Este portafolio','Servicios','Sobre mí','Stack','Trayectoria','Formación','Tu orden','Tarjeta','Estado','Contacto'][ci];
+  const ci=CHAP.indexOf(cl),num=String(mapEls.length).padStart(2,'0'),name=cl===MH?'Guardián':ci<0?'Inicio':['Olorosos','Optimizador','Panel admin','Este portafolio','Servicios','Sobre mí','Stack','Trayectoria','Formación','Tu orden','Tarjeta','Estado','Contacto'][ci];
   const el=document.createElement('a');el.className='map-lb';el.href='#'+k.sec.id;el.innerHTML=`<i></i><b>${num}</b><span>${name}</span><em>10.0.0.${mapEls.length+2}</em>`;hud.append(el);
   const m={el,cl,sec:k.sec,k:k.k};el.addEventListener('click',e=>{e.preventDefault();goMap(m)});el.addEventListener('pointerenter',()=>{mapHover=m});el.addEventListener('pointerleave',()=>{if(mapHover===m)mapHover=null});
   mapEls.push(m);pts.push(new T.Vector3(cl.position.x,.08,cl.position.z))});
