@@ -1,58 +1,110 @@
 <section id="projects" data-cap="projects"><svg aria-hidden="true" class="deco d-compass" style="right:44px;top:-40px;transform:rotate(-10deg)"><use href="#s-compass" width="100%" height="100%"/></svg><div class="wrap reveal" data-t="PROYECTOS">
   <div class="eyebrow"><i>02</i>— Proyectos</div><h2 class="h2 x3d">Lo que he <em>construido</em></h2>
-  <div class="card pc feat rad">
-    <div><span class="tg w">● En línea</span><span class="tg">IA · Claude</span><span class="tg">Next.js 16</span><span class="tg">TypeScript</span><span class="tg">Supabase</span>
-      <h3>📡 Triki Radar · licitaciones con IA</h3><p>Radar de licitaciones públicas de Guatemala. Vigila Guatecompras dos veces al día, detecta cada cambio en las convocatorias, lee las bases en PDF con IA y le dice a cada empresa en cuáles le conviene ofertar y por qué.</p>
-      <ul class="fl2"><li>Revisa unas 37 mil licitaciones del mes y explica en español qué cambió en cada una</li><li>Filtra las que le sirven a cada empresa según lo que vende, su zona y sus montos</li><li>La IA lee las bases y extrae monto, cierre, visita técnica, requisitos y garantías, con la página de cada dato</li><li>Puntaje de encaje por criterios con reglas fijas: la IA no inventa números</li><li>Entrada sin contraseña y datos protegidos por empresa</li></ul>
-      <div class="row"><a class="btn p" href="https://radar.trikis.nl" target="_blank" rel="noopener">Ver en vivo ↗</a><a class="btn" href="https://github.com/Trikis67/Proyecto-con-ia-integrado" target="_blank" rel="noopener">GitHub ↗</a><button class="btn" onclick="openModal('radar')">Detalles</button></div></div>
-    <div class="vis"><figure class="prensa">
-      <div class="pr-img"><img class="pr-main" src="media/proyectos/radar-1600.webp" srcset="media/proyectos/radar-800.webp 800w,media/proyectos/radar-1600.webp 1600w" sizes="(max-width:760px) 92vw,(max-width:1000px) 46vw,560px" width="1600" height="1000" loading="lazy" decoding="async" alt="Portada de Triki Radar: «Las licitaciones que puedes ganar, sin leer mil PDFs», con un ejemplo de licitación y su porcentaje de encaje">
+  <!-- Hemeroteca: cada proyecto es un recorte (foto de prensa + titular + resumen). Lo largo va en "Leer la nota completa".
+       Computadora: recortes horizontales en lista. Celular: carrusel que se desliza (scroll-snap). -->
+  <div class="proy-nav" aria-hidden="true"><button type="button" class="proy-b" data-d="-1" aria-label="Proyecto anterior">←</button><span id="proyN">1 / 6</span><button type="button" class="proy-b" data-d="1" aria-label="Proyecto siguiente">→</button></div>
+  <div class="proy-carril" id="proyCarril">
+
+  <article class="card pc feat rad prj">
+    <figure class="prensa">
+      <div class="pr-img"><img class="pr-main" src="media/proyectos/radar-1600.webp" srcset="media/proyectos/radar-800.webp 800w,media/proyectos/radar-1600.webp 1600w" sizes="(max-width:760px) 86vw,(max-width:1000px) 46vw,520px" width="1600" height="1000" loading="lazy" decoding="async" alt="Portada de Triki Radar: «Las licitaciones que puedes ganar, sin leer mil PDFs», con un ejemplo de licitación y su porcentaje de encaje">
         <img class="pr-mob" src="media/proyectos/radar-390.webp" width="390" height="844" loading="lazy" decoding="async" alt=""></div>
-      <figcaption>FIG. 01 — Triki Radar · Next.js · 2026</figcaption></figure></div>
-  </div>
-  <div class="card pc feat opt">
-    <div><span class="tg w">● v0.3</span><span class="tg">App de escritorio</span><span class="tg">Tauri 2</span><span class="tg">Rust</span><span class="tg">JavaScript</span><span class="tg">Instalador propio</span>
-      <h3>⚡ Optimizador para Windows · por Trikis</h3><p>App de escritorio para vigilar el rendimiento, revisar la salud de la PC, liberar espacio y optimizarla. Todo lo que cambia se puede deshacer y queda anotado.</p>
-      <ul class="fl2"><li>Monitor en tiempo real: CPU por núcleo, memoria, GPU, disco y red, con lista de procesos</li><li>Salud del sistema: puntaje general, estado de los discos (SMART), batería, pantallazos azules y reparación de Windows</li><li>Drivers: guía de errores de dispositivos y limpieza de drivers viejos que pueden ocupar decenas de GB</li><li>Optimización para gaming y para PCs de bajos recursos, con respaldo para revertir cada ajuste</li><li>Historial de cambios, analizador de disco tipo WizTree y limpieza segura</li><li>Instalador en español con la marca Trikis; se abre como administrador</li></ul>
-      <div class="row"><a class="btn p" href="https://github.com/Trikis67/Optimizador/releases/latest" target="_blank" rel="noopener">Descargar v0.3 ↗</a><a class="btn" href="https://github.com/Trikis67/Optimizador" target="_blank" rel="noopener">GitHub ↗</a><button class="btn" onclick="openModal('opt')">Detalles</button></div></div>
-    <div class="vis"><figure class="prensa">
-      <div class="pr-img"><img class="pr-main" src="media/proyectos/optimizador-1600.webp" srcset="media/proyectos/optimizador-800.webp 800w,media/proyectos/optimizador-1600.webp 1600w" sizes="(max-width:760px) 92vw,(max-width:1000px) 46vw,560px" width="1600" height="1000" loading="lazy" decoding="async" alt="Pantalla Monitor del Optimizador: uso de CPU, memoria, GPU, disco y red en tiempo real"></div>
-      <figcaption>FIG. 02 — Optimizador · Tauri + Rust · 2026</figcaption></figure></div>
-  </div>
-  <div class="card pc feat tk">
-    <div><span class="tg w">● Nuevo · v0.1</span><span class="tg">App de escritorio</span><span class="tg">Electron</span><span class="tg">TypeScript</span><span class="tg">Spotify SDK</span><span class="tg">YouTube Music</span>
-      <h3>🎧 Tk Play · reproductor de música</h3><p>Un reproductor de escritorio con interfaz propia para YouTube Music y Spotify. Toma los colores de cada carátula, muestra la letra sincronizada y se puede personalizar con temas, mods, mascotas y extensiones.</p>
-      <ul class="fl2"><li>Dos motores: el reproductor oficial de YouTube Music en una ventana oculta y el SDK de Spotify Premium dentro de la app</li><li>Letras sincronizadas estilo karaoke, con salto a cualquier línea</li><li>Ecualizador de 10 bandas, refuerzo de graves, normalización y fundidos</li><li>Tienda con más de 100 artículos: 40 temas, 55 mods, 14 mascotas y 9 extensiones, más un kit para crear los tuyos</li><li>Discord ("Escuchando…"), teclas multimedia, bandeja del sistema e importación de playlists</li></ul>
-      <div class="row"><a class="btn p" href="https://github.com/Trikis67/Tk-Play/releases/latest" target="_blank" rel="noopener">Descargar ↗</a><a class="btn" href="https://github.com/Trikis67/Tk-Play" target="_blank" rel="noopener">GitHub ↗</a><button class="btn" onclick="openModal('tk')">Detalles</button></div></div>
-    <div class="vis"><figure class="prensa">
-      <div class="pr-img"><img class="pr-main" src="media/proyectos/tkplay-1600.webp" srcset="media/proyectos/tkplay-800.webp 800w,media/proyectos/tkplay-1600.webp 1600w" sizes="(max-width:760px) 92vw,(max-width:1000px) 46vw,560px" width="1600" height="1000" loading="lazy" decoding="async" alt="Tk Play reproduciendo una canción, con la carátula, el visualizador y la lista de lo que sigue"></div>
-      <figcaption>FIG. 03 — Tk Play · Electron · 2026</figcaption></figure></div>
-  </div>
-  <div class="card pc feat shopc">
-    <div><span class="tg w">● En línea</span><span class="tg">E-commerce</span><span class="tg">JavaScript</span><span class="tg">Vite</span><span class="tg">Supabase</span><span class="tg">GitHub Pages</span>
-      <h3>🧴 Olorosos · perfumes originales y decants</h3><p>Tienda en línea de perfumes originales, en frasco completo o en decant de 5 o 10 ml. Catálogo con filtros, un carrito que arma el pedido y lo manda por WhatsApp, y un panel propio para administrarlo todo.</p>
-      <ul class="fl2"><li>Filtros por tipo (decant o completo), categoría, marca, público, aroma y precio</li><li>Lanzamientos destacados con cuenta regresiva</li><li>Perfumes agotados con aviso por correo: "Avísame cuando llegue"</li><li>Carrito que genera el mensaje del pedido por WhatsApp</li><li>Fotos optimizadas en WebP y catálogo guardado en Supabase</li></ul>
-      <div class="row"><a class="btn p" href="https://trikis67.github.io/perfumes/" target="_blank" rel="noopener">Ver tienda ↗</a><a class="btn" href="https://github.com/Trikis67/perfumes" target="_blank" rel="noopener">GitHub ↗</a><button class="btn" onclick="openModal('olorosos')">Detalles</button></div>
-      <div class="adm"><h4>⚙️ Incluye su panel de administración</h4><p>Alta de perfumes con fotos, marca, precio y presentaciones; familias olfativas copiadas desde Fragrantica con un clic; lanzamientos destacados y la lista de "Avísame cuando llegue". Todo en Supabase con reglas de seguridad.</p><button class="btn" onclick="openModal('admin')">Detalles del panel</button></div></div>
-    <div class="vis"><figure class="prensa">
-      <div class="pr-img"><img class="pr-main" src="media/proyectos/perfumes-1600.webp" srcset="media/proyectos/perfumes-800.webp 800w,media/proyectos/perfumes-1600.webp 1600w" sizes="(max-width:760px) 92vw,(max-width:1000px) 46vw,560px" width="1600" height="1000" loading="lazy" decoding="async" alt="Catálogo de la tienda Olorosos: filtros por tipo, marca, aroma y precio sobre cuatro perfumes">
+      <figcaption>FIG. 01 — Triki Radar · Next.js · 2026</figcaption></figure>
+    <div class="prj-t">
+      <p class="prj-k"><b>● En línea</b> · IA · Web</p>
+      <h3>📡 Triki Radar · licitaciones con IA</h3>
+      <p class="prj-l">Vigila Guatecompras, lee las bases en PDF con IA y le dice a cada empresa en qué licitaciones le conviene ofertar.</p>
+      <div class="prj-tags"><span class="tg">IA · Claude</span><span class="tg">Next.js 16</span><span class="tg">Supabase</span></div>
+      <div class="row"><a class="btn p" href="https://radar.trikis.nl" target="_blank" rel="noopener">Ver en vivo ↗</a><a class="btn" href="https://github.com/Trikis67/Proyecto-con-ia-integrado" target="_blank" rel="noopener">GitHub ↗</a></div>
+      <details class="prj-mas"><summary>Leer la nota completa</summary><div class="prj-nota">
+        <p>Radar de licitaciones públicas de Guatemala. Vigila Guatecompras dos veces al día, detecta cada cambio en las convocatorias, lee las bases en PDF con IA y le dice a cada empresa en cuáles le conviene ofertar y por qué.</p>
+        <ul class="fl2"><li>Revisa unas 37 mil licitaciones del mes y explica en español qué cambió en cada una</li><li>Filtra las que le sirven a cada empresa según lo que vende, su zona y sus montos</li><li>La IA lee las bases y extrae monto, cierre, visita técnica, requisitos y garantías, con la página de cada dato</li><li>Puntaje de encaje por criterios con reglas fijas: la IA no inventa números</li><li>Entrada sin contraseña y datos protegidos por empresa</li></ul>
+        <div class="prj-tags"><span class="tg">TypeScript</span><span class="tg">PDF con IA</span><span class="tg">Guatecompras</span></div>
+      </div></details>
+    </div>
+  </article>
+
+  <article class="card pc feat opt prj">
+    <figure class="prensa">
+      <div class="pr-img"><img class="pr-main" src="media/proyectos/optimizador-1600.webp" srcset="media/proyectos/optimizador-800.webp 800w,media/proyectos/optimizador-1600.webp 1600w" sizes="(max-width:760px) 86vw,(max-width:1000px) 46vw,520px" width="1600" height="1000" loading="lazy" decoding="async" alt="Pantalla Monitor del Optimizador: uso de CPU, memoria, GPU, disco y red en tiempo real"></div>
+      <figcaption>FIG. 02 — Optimizador · Tauri + Rust · 2026</figcaption></figure>
+    <div class="prj-t">
+      <p class="prj-k"><b>● v0.3</b> · App de escritorio · Windows</p>
+      <h3>⚡ Optimizador para Windows</h3>
+      <p class="prj-l">Vigila el rendimiento, revisa la salud de la PC, libera espacio y la optimiza. Todo cambio se puede deshacer.</p>
+      <div class="prj-tags"><span class="tg">Tauri 2</span><span class="tg">Rust</span><span class="tg">JavaScript</span></div>
+      <div class="row"><a class="btn p" href="https://github.com/Trikis67/Optimizador/releases/latest" target="_blank" rel="noopener">Descargar v0.3 ↗</a><a class="btn" href="https://github.com/Trikis67/Optimizador" target="_blank" rel="noopener">GitHub ↗</a></div>
+      <details class="prj-mas"><summary>Leer la nota completa</summary><div class="prj-nota">
+        <p>App de escritorio para vigilar el rendimiento, revisar la salud de la PC, liberar espacio y optimizarla. Todo lo que cambia se puede deshacer y queda anotado.</p>
+        <ul class="fl2"><li>Monitor en tiempo real: CPU por núcleo, memoria, GPU, disco y red, con lista de procesos</li><li>Salud del sistema: puntaje general, estado de los discos (SMART), batería, pantallazos azules y reparación de Windows</li><li>Drivers: guía de errores de dispositivos y limpieza de drivers viejos que pueden ocupar decenas de GB</li><li>Optimización para gaming y para PCs de bajos recursos, con respaldo para revertir cada ajuste</li><li>Historial de cambios, analizador de disco tipo WizTree y limpieza segura</li><li>Instalador en español con la marca Trikis; se abre como administrador</li></ul>
+        <div class="prj-tags"><span class="tg">Instalador propio</span><span class="tg">Por Trikis</span></div>
+      </div></details>
+    </div>
+  </article>
+
+  <article class="card pc feat tk prj">
+    <figure class="prensa">
+      <div class="pr-img"><img class="pr-main" src="media/proyectos/tkplay-1600.webp" srcset="media/proyectos/tkplay-800.webp 800w,media/proyectos/tkplay-1600.webp 1600w" sizes="(max-width:760px) 86vw,(max-width:1000px) 46vw,520px" width="1600" height="1000" loading="lazy" decoding="async" alt="Tk Play reproduciendo una canción, con la carátula, el visualizador y la lista de lo que sigue"></div>
+      <figcaption>FIG. 03 — Tk Play · Electron · 2026</figcaption></figure>
+    <div class="prj-t">
+      <p class="prj-k"><b>● Nuevo · v0.1</b> · App de escritorio · Música</p>
+      <h3>🎧 Tk Play · reproductor de música</h3>
+      <p class="prj-l">Interfaz propia para YouTube Music y Spotify: toma los colores de cada carátula y muestra la letra sincronizada.</p>
+      <div class="prj-tags"><span class="tg">Electron</span><span class="tg">TypeScript</span><span class="tg">Spotify SDK</span></div>
+      <div class="row"><a class="btn p" href="https://github.com/Trikis67/Tk-Play/releases/latest" target="_blank" rel="noopener">Descargar ↗</a><a class="btn" href="https://github.com/Trikis67/Tk-Play" target="_blank" rel="noopener">GitHub ↗</a></div>
+      <details class="prj-mas"><summary>Leer la nota completa</summary><div class="prj-nota">
+        <p>Un reproductor de escritorio con interfaz propia para YouTube Music y Spotify. Toma los colores de cada carátula, muestra la letra sincronizada y se puede personalizar con temas, mods, mascotas y extensiones.</p>
+        <ul class="fl2"><li>Dos motores: el reproductor oficial de YouTube Music en una ventana oculta y el SDK de Spotify Premium dentro de la app</li><li>Letras sincronizadas estilo karaoke, con salto a cualquier línea</li><li>Ecualizador de 10 bandas, refuerzo de graves, normalización y fundidos</li><li>Tienda con más de 100 artículos: 40 temas, 55 mods, 14 mascotas y 9 extensiones, más un kit para crear los tuyos</li><li>Discord ("Escuchando…"), teclas multimedia, bandeja del sistema e importación de playlists</li></ul>
+        <div class="prj-tags"><span class="tg">YouTube Music</span><span class="tg">Temas y mods</span></div>
+      </div></details>
+    </div>
+  </article>
+
+  <article class="card pc feat shopc prj">
+    <figure class="prensa">
+      <div class="pr-img"><img class="pr-main" src="media/proyectos/perfumes-1600.webp" srcset="media/proyectos/perfumes-800.webp 800w,media/proyectos/perfumes-1600.webp 1600w" sizes="(max-width:760px) 86vw,(max-width:1000px) 46vw,520px" width="1600" height="1000" loading="lazy" decoding="async" alt="Catálogo de la tienda Olorosos: filtros por tipo, marca, aroma y precio sobre cuatro perfumes">
         <img class="pr-mob" src="media/proyectos/perfumes-390.webp" width="390" height="844" loading="lazy" decoding="async" alt=""></div>
-      <figcaption>FIG. 04 — Olorosos · Vite + Supabase · 2026</figcaption></figure></div>
-  </div>
-  <div class="card pc feat agd">
-    <div><span class="tg w">● Nuevo</span><span class="tg">Bot de WhatsApp</span><span class="tg">Node.js</span><span class="tg">Google Calendar</span><span class="tg">WhatsApp Cloud API</span>
-      <h3>📅 Agenda de citas por WhatsApp</h3><p>Un bot que atiende a los clientes por WhatsApp, les muestra los horarios libres y agenda la cita en Google Calendar. Sirve para cualquier negocio: barbería, clínica, taller o consultorio.</p>
-      <ul class="fl2"><li>Menú numerado: agendar, ver mis citas, cancelar o hablar con una persona</li><li>Horarios libres leídos del Google Calendar del encargado</li><li>Aviso al encargado por WhatsApp con cada cita nueva o cancelada</li><li>Recordatorio al cliente 24 h antes, con CONFIRMAR o CANCELAR</li><li>Simulador para probarlo sin conectar nada</li></ul>
-      <div class="row"><a class="btn p" href="https://github.com/Trikis67/Agenda-de-citas-por-whatsapp" target="_blank" rel="noopener">Ver en GitHub ↗</a><button class="btn" onclick="openModal('agenda')">Detalles</button></div></div>
-    <div class="vis"><figure class="prensa">
-      <div class="pr-img"><img class="pr-main" src="media/proyectos/agenda-1600.webp" srcset="media/proyectos/agenda-800.webp 800w,media/proyectos/agenda-1600.webp 1600w" sizes="(max-width:760px) 92vw,(max-width:1000px) 46vw,560px" width="1600" height="1000" loading="lazy" decoding="async" alt="Tres pantallas del chat del bot: menú de opciones, elección de día y horario, y cita agendada"></div>
-      <figcaption>FIG. 05 — Agenda de citas · Node.js · 2026</figcaption></figure></div>
-  </div>
-  <div class="pj">
-    <div class="card" data-tilt>
-      <span class="tg">Three.js</span><span class="tg">Vanilla JS</span><span class="tg">Este sitio</span>
-      <h3>🛠 Este portafolio · Taller 3D</h3><p>Esta misma página: un taller en 3D hecho con Three.js donde el scroll guía la cámara por cada sección, la lámpara sigue al cursor y los títulos se estampan letra por letra.</p>
+      <figcaption>FIG. 04 — Olorosos · Vite + Supabase · 2026</figcaption></figure>
+    <div class="prj-t">
+      <p class="prj-k"><b>● En línea</b> · E-commerce · Con panel</p>
+      <h3>🧴 Olorosos · perfumes originales y decants</h3>
+      <p class="prj-l">Tienda de perfumes en frasco o decant, con carrito que arma el pedido por WhatsApp y su propio panel de administración.</p>
+      <div class="prj-tags"><span class="tg">JavaScript</span><span class="tg">Vite</span><span class="tg">Supabase</span></div>
+      <div class="row"><a class="btn p" href="https://trikis67.github.io/perfumes/" target="_blank" rel="noopener">Ver tienda ↗</a><a class="btn" href="https://github.com/Trikis67/perfumes" target="_blank" rel="noopener">GitHub ↗</a></div>
+      <details class="prj-mas"><summary>Leer la nota completa</summary><div class="prj-nota">
+        <p>Tienda en línea de perfumes originales, en frasco completo o en decant de 5 o 10 ml. Catálogo con filtros, un carrito que arma el pedido y lo manda por WhatsApp, y un panel propio para administrarlo todo.</p>
+        <ul class="fl2"><li>Filtros por tipo (decant o completo), categoría, marca, público, aroma y precio</li><li>Lanzamientos destacados con cuenta regresiva</li><li>Perfumes agotados con aviso por correo: "Avísame cuando llegue"</li><li>Carrito que genera el mensaje del pedido por WhatsApp</li><li>Fotos optimizadas en WebP y catálogo guardado en Supabase</li></ul>
+        <div class="adm"><h4>⚙️ Su panel de administración</h4><p>Alta de perfumes con fotos, marca, precio y presentaciones; familias olfativas copiadas desde Fragrantica con un clic; lanzamientos destacados y la lista de "Avísame cuando llegue". Todo en Supabase con reglas de seguridad.</p></div>
+        <div class="prj-tags"><span class="tg">GitHub Pages</span><span class="tg">WhatsApp</span><span class="tg">WebP</span></div>
+      </div></details>
+    </div>
+  </article>
+
+  <article class="card pc feat agd prj">
+    <figure class="prensa">
+      <div class="pr-img"><img class="pr-main" src="media/proyectos/agenda-1600.webp" srcset="media/proyectos/agenda-800.webp 800w,media/proyectos/agenda-1600.webp 1600w" sizes="(max-width:760px) 86vw,(max-width:1000px) 46vw,520px" width="1600" height="1000" loading="lazy" decoding="async" alt="Tres pantallas del chat del bot: menú de opciones, elección de día y horario, y cita agendada"></div>
+      <figcaption>FIG. 05 — Agenda de citas · Node.js · 2026</figcaption></figure>
+    <div class="prj-t">
+      <p class="prj-k"><b>● Nuevo</b> · Bot de WhatsApp · Negocios</p>
+      <h3>📅 Agenda de citas por WhatsApp</h3>
+      <p class="prj-l">Un bot que atiende por WhatsApp, muestra los horarios libres y agenda la cita en Google Calendar.</p>
+      <div class="prj-tags"><span class="tg">Node.js</span><span class="tg">Google Calendar</span><span class="tg">WhatsApp API</span></div>
+      <div class="row"><a class="btn p" href="https://github.com/Trikis67/Agenda-de-citas-por-whatsapp" target="_blank" rel="noopener">Ver en GitHub ↗</a></div>
+      <details class="prj-mas"><summary>Leer la nota completa</summary><div class="prj-nota">
+        <p>Un bot que atiende a los clientes por WhatsApp, les muestra los horarios libres y agenda la cita en Google Calendar. Sirve para cualquier negocio: barbería, clínica, taller o consultorio.</p>
+        <ul class="fl2"><li>Menú numerado: agendar, ver mis citas, cancelar o hablar con una persona</li><li>Horarios libres leídos del Google Calendar del encargado</li><li>Aviso al encargado por WhatsApp con cada cita nueva o cancelada</li><li>Recordatorio al cliente 24 h antes, con CONFIRMAR o CANCELAR</li><li>Simulador para probarlo sin conectar nada</li></ul>
+      </div></details>
+    </div>
+  </article>
+
+  <article class="card pc pjc prj">
+    <div class="prj-t">
+      <p class="prj-k"><b>● Este sitio</b> · Three.js · Vite</p>
+      <h3>🛠 Este portafolio · Taller 3D</h3>
+      <p class="prj-l">Esta misma página: un taller en 3D donde el scroll guía la cámara, la lámpara sigue al cursor y cada mundo cambia la escena.</p>
       <div class="row"><a class="btn p" href="https://github.com/Trikis67/portafolio" target="_blank" rel="noopener">Ver código ↗</a><button class="btn" type="button" data-q="help">Abrir la terminal</button></div>
     </div>
+  </article>
+
   </div>
 </div></section>

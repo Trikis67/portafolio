@@ -8,12 +8,15 @@ let offC=-1;function frame(){G.mob=innerWidth<760;offC=-1;applyOff(G.cur?G.cur.c
 /* desplaza el centro de la imagen: el objeto queda a la derecha (escritorio) o arriba (celular), el texto al otro lado; en el final, centrado */
 function applyOff(c){const W=innerWidth,Hh=innerHeight;offC=c;C.setViewOffset(W,Hh,G.mob?0:-W*.2*(1-c),G.mob?Hh*.1*(1-c):0,W,Hh);C.updateProjectionMatrix()}
 function layout(){pageH=H.scrollHeight;{const fn=document.getElementById('final');if(fn){finY0=fn.offsetTop;finY1=finY0+fn.offsetHeight}}const vh=innerHeight,max=Math.max(1,pageH-vh);
- keys=shots.map(s=>{const el=document.querySelector(s.sel);if(!el||!el.offsetParent&&el.tagName!=='FOOTER')return null;
+ CAR.clear();keys=shots.map(s=>{const el=document.querySelector(s.sel);if(!el||!el.offsetParent&&el.tagName!=='FOOTER')return null;
+  if(G.mob&&el.closest('.proy-carril')){const p=el.closest('.prj');if(p&&!CAR.has(p))CAR.set(p,s);return null}   /* celular: los recortes del carrusel no tienen toma propia; la del proyecto activo la toma #projects */
   const top=el.getBoundingClientRect().top+scrollY,k=s.sel==='#hero'?0:s.sel==='#final'?Math.min(max,top-vh*.15):Math.min(max,Math.max(0,top-vh*.42));
   const sec=el.closest('section'),eb=sec&&sec.querySelector('.eyebrow'),h3=el.matches('.card')&&el.querySelector('h3');
   const lab=(h3?h3.textContent:eb?eb.textContent:'').replace(/\s+/g,' ').trim();return {s,k,el,sec,lab}}).filter(Boolean).sort((a,b)=>a.k-b.k);
  for(let i=1;i<keys.length;i++)if(keys[i].k<=keys[i-1].k+40)keys[i].k=keys[i-1].k+40;buildIndex()}
-function pose(key,out){const s=key.s;if(s.obj){s.obj.getWorldPosition(fv);out.f.copy(fv)}else out.f.copy(s.f);out.f.y+=s.fy;out.f.x+=s.fx||0;out.cen=s.cen||0;out.az=s.az;out.el=s.el;out.d=G.mob?s.d*(innerWidth/innerHeight<.6?1.8:1.4):s.d;return out}
+/* carrusel de proyectos (celular): proyecto activo -> su toma */
+const CAR=new Map();
+function pose(key,out){let s=key.s;if(G.mob&&s.sel==='#projects'&&window.__proyActivo&&CAR.has(window.__proyActivo))s=CAR.get(window.__proyActivo);if(s.obj){s.obj.getWorldPosition(fv);out.f.copy(fv)}else out.f.copy(s.f);out.f.y+=s.fy;out.f.x+=s.fx||0;out.cen=s.cen||0;out.az=s.az;out.el=s.el;out.d=G.mob?s.d*(innerWidth/innerHeight<.6?1.8:1.4):s.d;return out}
 const P0={f:new T.Vector3()},P1={f:new T.Vector3()};G.cur={f:new T.Vector3(),az:.12,el:.98,d:13.2,cen:0},tgt={f:new T.Vector3()};let curKey=0,hold=1;
 const sstep=x=>x<=0?0:x>=1?1:x*x*x*(x*(x*6-15)+10);
 function target(y){if(!keys.length)return;let i=0;while(i<keys.length-1&&y>=keys[i+1].k)i++;curKey=i;

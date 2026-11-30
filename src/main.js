@@ -10,5 +10,6 @@ import './app/armario.js';
 import './app/sonido.js';
 import { cargarTaller } from './taller3d/cargar.js';
 import './app/prensa.js';
+import './app/proyectos.js';
 
 cargarTaller();

@@ -314,7 +314,7 @@ const laptop=new T.Group(),lb=box(3.2,.14,2.2,M(0xb9bec4,.32,.6));laptop.add(lb)
 const lid=new T.Group();lid.position.set(0,.14,-1.08);lid.rotation.x=1.22;const lidB=box(3.2,.08,2.1,M(0xb9bec4,.32,.6),.04);lidB.position.z=-1.05;lid.add(lidB);
 const scr=new T.Mesh(new T.PlaneGeometry(2.9,1.8),M(0xffffff,.4,0,{map:adminTex,emissive:0xffffff,emissiveMap:adminTex,emissiveIntensity:.8}));scr.rotation.x=-Math.PI/2;scr.position.set(0,.09,-1.05);lid.add(scr);laptop.add(lid);
 put(PA,laptop,0,0,.25).userData.key='admin';
-shot('#projects .pc.shopc .adm',laptop,{az:.35,el:.62,d:6.8,fy:.8});
+shot('#projects .pc.shopc .prj-mas',laptop,{az:.35,el:.62,d:6.8,fy:.8});
 const PB=cluster(40,3);
 const mini=new T.Group(),blk=M(0x2a2622,.4,.3);
 {const base=new T.Mesh(new T.CylinderGeometry(.75,.85,.18,32),blk);base.position.y=.09;mini.add(base);
@@ -324,7 +324,7 @@ const mini=new T.Group(),blk=M(0x2a2622,.4,.3);
  const shade=new T.Mesh(new T.ConeGeometry(.55,.75,32,1,true),M(0x9c4a1a,.45,.2,{side:T.DoubleSide}));shade.position.y=-.2;head.add(shade);
  const bulb=new T.Mesh(new T.SphereGeometry(.2,16,12),M(0xfff1cf,.2,0,{emissive:0xffd79a,emissiveIntensity:1.4}));bulb.position.y=-.42;bulb.userData.ns=true;head.add(bulb);mini.add(head)}
 put(PB,mini,0,0,.4).userData.key='site';put(PB,sheet(2.4,1.7,gacetaTex,.06,.03),1.6,1.2,-.3);
-shot('#projects .pj .card:last-child',mini,{az:-.35,el:.55,d:6.6,fy:1.2});
+shot('#projects .pc.pjc',mini,{az:-.35,el:.55,d:6.6,fy:1.2});
 
 /* --- 02 · Servicios: notas adhesivas --- */
 const SV=cluster(46,-3);
