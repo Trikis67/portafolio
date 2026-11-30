@@ -1,0 +1,59 @@
+/* Materiales PBR con texturas reales y luz de entorno HDRI (Fase 2 del taller v2).
+   Carga progresiva: primero se ve el taller de siempre; cuando llegan las texturas, cada material gana relieve (normal)
+   y rugosidad reales, sin cambiar su color (cada mundo conserva su paleta).
+   Texturas CC0 en WebP: madera "Oak Veneer 01", metal "Metal Plate", cuero "Brown Leather" (Poly Haven) y papel
+   "Paper 003" (ambientCG). HDRI "Art Studio" 1k (Poly Haven), solo en escritorio. */
+import { R, S, T, lite, touch } from './01-escena.js';
+import { deskMat } from './03-mesa.js';
+
+const ligero = lite || touch;
+const BASE = import.meta.env.BASE_URL;
+const carga = new T.TextureLoader();
+const maxA = Math.min(8, R.capabilities.getMaxAnisotropy());
+/* tipo de material -> repetición de la textura y fuerza del relieve */
+const SETS = { madera: { rep: [24, 16], n: .55 }, metal: { rep: [1.5, 1.5], n: .2 }, papel: { rep: [1, 1], n: .6 }, cuero: { rep: [2, 2], n: .7 } };
+
+const textura = (nombre, rep) => new Promise(ok => carga.load(`${BASE}texturas/${nombre}.webp`, t => {
+  t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep[0], rep[1]); t.anisotropy = maxA; ok(t);
+}, undefined, () => ok(null)));
+
+/* qué material es cada uno: marcados a mano (mesa, cuero) o deducidos (metal = metalness alto; papel = hojas con textura) */
+deskMat.userData.pbr = 'madera';
+const tipo = mt => mt.userData.pbr || (mt.metalness >= .8 ? 'metal' : (mt.map && mt.roughness >= .9 && mt.side === T.DoubleSide ? 'papel' : null));
+
+async function materiales() {
+  const usar = ligero ? ['madera', 'papel'] : ['madera', 'metal', 'papel', 'cuero'];   /* en celular solo lo liviano y sin rugosidad */
+  const tex = {};
+  await Promise.all(usar.map(async k => {
+    const { rep } = SETS[k];
+    const [n, r] = await Promise.all([textura(`${k}_normal`, rep), ligero ? null : textura(`${k}_rugosidad`, rep)]);
+    tex[k] = { n, r };
+  }));
+  const vistos = new Set();
+  S.traverse(o => {
+    if (!o.isMesh) return;
+    [].concat(o.material).forEach(mt => {
+      if (!mt || !mt.isMeshStandardMaterial || vistos.has(mt)) return;
+      vistos.add(mt);
+      const k = tipo(mt), t = k && tex[k];
+      if (!t || !t.n) return;
+      mt.normalMap = t.n; mt.normalScale.set(SETS[k].n, SETS[k].n);
+      if (t.r) { mt.roughnessMap = t.r; mt.roughness = Math.min(1, mt.roughness * (k === 'metal' ? 2.3 : 1.5)); }   /* el mapa promedia ~.65; el metal queda satinado (gastado), sin reflejos de espejo */
+      if (k !== 'madera') mt.bumpMap = null;   /* el relieve real reemplaza al microrrelieve genérico */
+      mt.needsUpdate = true;
+    });
+  });
+}
+
+async function entornoHDRI() {
+  if (ligero) return;
+  const { HDRLoader } = await import('three/examples/jsm/loaders/HDRLoader.js');
+  new HDRLoader().load(`${BASE}hdri/art_studio_1k.hdr`, hdr => {
+    const pm = new T.PMREMGenerator(R), viejo = S.environment;
+    S.environment = pm.fromEquirectangular(hdr).texture;
+    hdr.dispose(); pm.dispose(); if (viejo) viejo.dispose();
+  }, undefined, () => {});
+}
+
+/* después de que el taller ya se dibujó al menos una vez */
+requestAnimationFrame(() => setTimeout(() => { materiales().catch(() => {}); entornoHDRI().catch(() => {}); }, 400));

@@ -147,7 +147,7 @@ wg('body','bata',mBody,g=>{const m=WM(0xf4f6f6,.75);garment(g,m,{sleeves:1});[-1
  const pk=wm(new T.BoxGeometry(.16,.13,.02),WM(0xe6eaea,.75),.2,.9,.6);pk.rotation.x=-.3;const pen=wm(new T.CylinderGeometry(.012,.012,.16,8),WM(0x0a62e8,.4),.2,.98,.62);g.add(pk,pen)});
 wg('body','chaleco',mBody,g=>{const m=WM(0xff6a1a,.6);garment(g,m);const rf=WM(0xe8eef2,.25,.6);
  [.6,.9].forEach(y=>{const b=wm(new T.CylinderGeometry(.66-.12*(y-.6),.66-.12*(y-.6),.07,36,1,true),rf,0,y,-.06);b.rotation.x=.34;b.scale.set(1.03,1,.92);b.material.side=T.DoubleSide;g.add(b)})});
-wg('body','chamarra',mBody,g=>{const m=WM(0x3a2418,.38,.1);garment(g,m,{sleeves:1});const zp=wm(new T.BoxGeometry(.02,.6,.02),WM(0xc9ced6,.25,.9),.04,.98,.58);zp.rotation.x=-.32;
+wg('body','chamarra',mBody,g=>{const m=WM(0x3a2418,.38,.1);m.userData.pbr='cuero';garment(g,m,{sleeves:1});const zp=wm(new T.BoxGeometry(.02,.6,.02),WM(0xc9ced6,.25,.9),.04,.98,.58);zp.rotation.x=-.32;
  [-1,1].forEach(s=>{const c=wm(new T.BoxGeometry(.2,.26,.04),WM(0x2e1c12,.4,.1),s*.18,1.3,.42);c.rotation.set(-.6,0,s*.5);g.add(c)});g.add(zp)});
 wg('body','camiseta',mBody,g=>{const lt=new T.TextureLoader().load('logo-160.png');lt.colorSpace=T.SRGBColorSpace;const m=WM(0xf2efe6,.85);garment(g,m,{sleeves:1});
  const lg=wm(new T.CircleGeometry(.16,28),WM(0xffffff,.6,0,{map:lt}),0,.98,.585);lg.rotation.x=-.3;g.add(lg)});

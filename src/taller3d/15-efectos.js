@@ -9,7 +9,7 @@ G.fxWorld=fxWorld;G.fxOff=fxOff;
    Escena → brillo (bloom) → paso final propio: tono ACES + sRGB una sola vez y luego el efecto del mundo
    (taller: viñeta cálida y grano · cine: brillo dorado, parpadeo y grano · computadora: CRT · hacker: neón, escaneo y separación de color) */
 G.fx=null;
-const FXB={kraft:.12,cine:.42,pc:.1,hacker:.5,oeste:.2},FXM={kraft:0,cine:1,pc:2,hacker:3,oeste:4};
+const FXB={kraft:.12,cine:.25,pc:.1,hacker:.5,oeste:.2},FXM={kraft:0,cine:1,pc:2,hacker:3,oeste:4};
 function fxWorld(w){if(!G.fx)return;G.fx.fin.uniforms.uMode.value=FXM[w]||0;G.fx.bloom.strength=FXB[w]||.2}
 function fxOff(){if(!G.fx)return;G.fx.on=false;R.toneMapping=T.ACESFilmicToneMapping;console.info('Taller 3D: efectos apagados para mantener la fluidez')}
 const loadJS=u=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=ko;document.head.append(s)});

@@ -14,3 +14,4 @@ import './12-fxaa.js';
 import './13-bucle.js';
 import './14-sombras.js';
 import './15-efectos.js';
+import './16-pbr.js';

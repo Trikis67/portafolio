@@ -202,7 +202,7 @@ function sheriffStar(r){const g=new T.Group(),gm=M(0xd9a441,.26,.92);g.add(new T
  for(let i=0;i<5;i++){const a=Math.PI/2+i*TAU/5,b=new T.Mesh(new T.SphereGeometry(r*.13,16,12),gm);b.position.set(Math.cos(a)*r,.08,-Math.sin(a)*r);g.add(b)}
  const c=new T.Mesh(new T.CylinderGeometry(r*.38,r*.38,.05,32),M(0xb98a2e,.32,.9));c.position.y=.15;g.add(c);
  const tx=new T.Mesh(new T.CircleGeometry(r*.34,32),M(0xffffff,.4,.6,{map:tex(128,128,(x,W)=>{x.fillStyle='#b98a2e';x.fillRect(0,0,W,W);x.fillStyle='#4a2c0c';x.font=`26px ${F.w}`;x.textAlign='center';x.textBaseline='middle';x.fillText('SHERIFF',W/2,W/2)})}));tx.rotation.x=-Math.PI/2;tx.position.y=.18;g.add(tx);return g}
-function cowHat(col=0x5a3318){const g=new T.Group(),m=M(col,.8);
+function cowHat(col=0x5a3318){const g=new T.Group(),m=M(col,.8);m.userData.pbr='cuero';
  const pr=[[.06,0],[1.18,0],[1.4,.08],[1.52,.26],[1.49,.3],[1.36,.17],[1.14,.07],[.06,.07]].map(([x,y])=>new T.Vector2(x,y));
  const br=new T.Mesh(new T.LatheGeometry(pr,56),M(col,.8,0,{side:T.DoubleSide}));br.scale.z=.82;
  const cr=new T.Mesh(new T.CylinderGeometry(.6,.72,.84,40),m);cr.position.y=.47;cr.scale.z=.84;
