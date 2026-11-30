@@ -1,0 +1,25 @@
+/* Decoración industrial */
+/* ===== DECORACIÓN INDUSTRIAL ===== */
+.collage{position:relative;width:100%;max-width:400px;height:460px;justify-self:center}.collage>*{position:absolute}
+.sc-news{left:0;top:46px;width:246px;filter:drop-shadow(2px 4px 4px #000a);transform:rotate(-3deg)}
+.sc-news .np{background:var(--np-bg);color:var(--np-ink);padding:18px 16px 22px;font:13px/1.4 var(--s);clip-path:polygon(0 4%,6% 0,14% 3%,23% 0,35% 4%,48% 1%,60% 4%,72% 0,86% 3%,100% 0,100% 96%,92% 100%,80% 97%,66% 100%,52% 96%,38% 100%,24% 97%,10% 100%,0 96%);box-shadow:inset 0 0 22px 4px rgb(90 60 20 / .45)}
+.sc-news b{display:block;font:400 17px var(--h);letter-spacing:.12em;text-align:center;border-bottom:3px double var(--np-ink);padding-bottom:4px;margin-bottom:3px}
+.sc-news small{display:block;text-align:center;font:9px var(--m);letter-spacing:.18em;margin-bottom:8px;opacity:.75}
+.sc-news .nh{font:600 15px/1.2 var(--s);margin-bottom:6px}
+.sc-news p{font-size:12px;margin:0;text-align:left;hyphens:auto;column-count:2;column-gap:12px;column-rule:1px solid #7d685055;color:var(--np-ink)}
+.tape{position:absolute;width:72px;height:20px;background:repeating-linear-gradient(135deg,#8a8f94b0 0 7px,#b5babfb0 7px 14px);box-shadow:0 1px 2px #0006;z-index:2}
+.sc-ticket{right:-4px;top:236px;width:200px;transform:rotate(5deg);filter:drop-shadow(2px 3px 3px #000a)}
+.sc-ticket>div{padding:12px 20px;color:var(--tk-ink);background:radial-gradient(circle at 0 50%,#0000 9px,var(--tk-bg) 10px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 9px,var(--tk-bg) 10px) right/51% 100% no-repeat}
+.sc-ticket small{display:block;font:700 10px var(--m);letter-spacing:.08em;margin-bottom:4px}.sc-ticket strong{font:400 19px/1.1 var(--h)}
+.sc-hand{left:70px;bottom:46px;font:15px var(--m);letter-spacing:.24em;text-transform:uppercase;color:var(--accent);transform:rotate(-4deg);white-space:nowrap;border:2px solid var(--accent);padding:4px 10px}
+.c-gear{left:176px;top:-6px;width:96px;height:96px;animation:inSp 26s linear infinite}
+.c-compass{right:-6px;top:80px;width:118px;height:118px;filter:drop-shadow(2px 3px 3px #000a);transform:rotate(-8deg)}
+.c-wrench{left:-10px;bottom:-16px;width:54px;height:146px;transform:rotate(32deg);filter:drop-shadow(2px 3px 3px #000a)}
+.c-nut{right:18px;bottom:-4px;width:70px;height:70px;filter:drop-shadow(2px 3px 3px #000a)}
+.deco{position:absolute;pointer-events:none;z-index:1;filter:drop-shadow(1px 3px 3px #000a)}
+.d-gear{width:84px;height:84px;animation:inSp 30s linear infinite}.d-compass{width:84px;height:84px}.d-wrench{width:46px;height:124px}.d-nut{width:58px;height:58px}
+.stamp{right:34px;top:-30px;width:96px;height:96px;border:3px double var(--accent);border-radius:50%;color:var(--accent);display:grid;place-items:center;text-align:center;font:700 10px/1.3 var(--m);letter-spacing:.1em;transform:rotate(-14deg);opacity:.8;filter:none;background:var(--bg)}
+body.theme-love .deco,body.theme-love .collage{display:none}
+html.touch header,html.touch .mo,html.touch #map,html.touch .pop{backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(max-width:700px){.deco{display:none}.collage{transform:scale(.84);transform-origin:top center;margin-bottom:-60px}}
+

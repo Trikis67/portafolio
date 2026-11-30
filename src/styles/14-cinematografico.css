@@ -1,0 +1,44 @@
+/* Experiencia cinematográfica: HUD e índice de capítulos */
+/* ===== EXPERIENCIA CINEMATOGRÁFICA (solo cuando hay 3D): el scroll guía la cámara por el taller ===== */
+@media(min-width:1000px){
+ html.has3d section{padding:30vh 24px 26vh;min-height:100vh}
+ html.has3d #hero{padding:0 24px}
+ html.has3d .wrap{max-width:none;width:min(580px,42vw);margin-left:max(5vw,calc(50vw - 640px));margin-right:auto}
+ html.has3d #orden .wrap{width:min(780px,50vw)}
+ html.has3d .hero .hg{grid-template-columns:1fr}
+ html.has3d .pc{grid-template-columns:1fr}html.has3d .pc .vis{border-left:0;border-top:2px solid var(--border)}
+ html.has3d .stats{display:none}   /* en escritorio las cifras viven como etiquetas sobre los objetos 3D */
+}
+@media(max-width:999px){html.has3d section{padding-top:46vh}html.has3d #hero{padding-top:42vh}}
+html.has3d header{background:linear-gradient(color-mix(in srgb,var(--bg) 94%,transparent) 62%,transparent);border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* HUD */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:30;--hv:1;color:var(--text);font:11px var(--m)}
+#hud .hud-l{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:calc(var(--hv)*.75);transition:opacity .6s}
+#hud polyline{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:3 4}
+.hud-lb{position:absolute;left:0;top:0;opacity:var(--hv);white-space:nowrap;transition:opacity .6s}
+.hud-lb i{position:absolute;left:-7px;top:-7px;width:14px;height:14px}
+.hud-lb i::before,.hud-lb i::after{content:"";position:absolute;background:currentColor}
+.hud-lb i::before{left:6px;top:0;width:1.5px;height:14px}.hud-lb i::after{top:6px;left:0;height:1.5px;width:14px}
+.hud-lb b{position:absolute;left:12px;top:-30px;font:400 24px var(--h);text-shadow:2px 2px 0 color-mix(in srgb,var(--bg) 70%,transparent)}
+.hud-lb span{position:absolute;left:12px;top:-4px;text-transform:uppercase;letter-spacing:.12em;background:color-mix(in srgb,var(--bg) 75%,transparent);padding:1px 4px}
+#hud.pre .hud-lb,#hud.pre .hud-l{opacity:0!important}
+.hud-tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;white-space:nowrap;transition:opacity .25s}
+.hud-tag i{width:9px;height:9px;border:1.5px solid currentColor;rotate:45deg}
+.hud-tag span{background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid color-mix(in srgb,var(--ink) 60%,transparent);padding:4px 9px;text-transform:uppercase;letter-spacing:.1em}
+.hud-hint{position:absolute;left:50%;bottom:26px;translate:-50% 0;text-align:center;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);transition:opacity .4s}
+.hud-hint b{display:block;width:1.5px;height:30px;margin:10px auto 0;background:currentColor;transform-origin:50% 0;animation:hintLine 1.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes hintLine{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:50% 0}50.1%{transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
+.hud-hint.off{opacity:0}
+/* índice de capítulos */
+#chap{position:fixed;right:22px;top:50%;translate:0 -50%;z-index:40;display:flex;flex-direction:column;gap:4px;font:11px var(--m)}
+#chap a{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:8px;color:var(--muted);text-decoration:none;padding:3px 0}
+#chap a span{position:absolute;right:calc(100% + 6px);top:50%;margin-top:-.75em;opacity:0;translate:6px 0;transition:opacity .2s,translate .2s cubic-bezier(.23,1,.32,1);white-space:nowrap;text-transform:uppercase;letter-spacing:.08em;background:color-mix(in srgb,var(--bg) 80%,transparent);padding:1px 5px}
+#chap a b{font-weight:400;min-width:20px;text-align:right}
+#chap a::after{content:"";width:14px;height:1.5px;background:currentColor;transition:width .25s cubic-bezier(.23,1,.32,1)}
+#chap a.on{color:var(--accent)}#chap a.on::after{width:30px}
+#chap a.on span{opacity:1;translate:0}
+@media(hover:hover) and (pointer:fine){#chap a:hover span{opacity:1;translate:0}#chap a:hover{color:var(--text)}}
+@media(max-width:999px){#chap{display:none}.hud-lb,.hud-l,.hud-hint,.hud-tag{display:none}}
+html:not(.has3d) #hud,html:not(.has3d) #chap{display:none}
+html.bb #hud,html.bb #chap{opacity:0}
+@media(prefers-reduced-motion:reduce){.hud-hint b{animation:none}}

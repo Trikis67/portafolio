@@ -1,0 +1,53 @@
+/* Índice */
+/* ===== ÍNDICE ===== */
+#indice .wrap{background:none!important;box-shadow:none!important;border:0!important;outline:0!important;padding:0!important}
+#indice .wrap::before,#indice .wrap::after{content:none!important}
+.ix{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ix a{position:relative;display:flex;flex-direction:column;gap:10px;min-height:140px;padding:18px 20px;text-decoration:none;color:var(--text);background:var(--card);border-radius:6px;
+ box-shadow:0 1px 1px rgb(40 22 6/.14),0 8px 16px -8px rgb(40 22 6/.35);transition:translate .2s cubic-bezier(.23,1,.32,1),box-shadow .2s,background-color .2s,color .2s}
+.ix a i{font-style:normal;font:400 13px var(--m);color:var(--accent)}
+.ix a small{font-size:13px;line-height:1.4;color:var(--muted);max-width:24ch}
+.ix a b{margin-top:auto;font:400 clamp(22px,2.1vw,30px)/1 var(--h);text-transform:uppercase}
+@media(hover:hover) and (pointer:fine){.ix a:hover{translate:0 -3px;box-shadow:0 2px 2px rgb(40 22 6/.12),0 16px 26px -10px rgb(40 22 6/.45)}}
+.ix a:active{translate:0 1px}
+.ix a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:560px){.ix{grid-template-columns:1fr}.ix a{min-height:0}}
+/* taller: fichas de un fichero con su pestaña */
+body.theme-kraft .ix,
+/* taller: fichas de un fichero con su pestaña */
+body.theme-oeste .ix{gap:26px 16px;padding-top:12px}
+body.theme-kraft .ix a,
+body.theme-oeste .ix a{background:repeating-linear-gradient(#0000 0 25px,rgb(156 74 26/.12) 25px 26px) 0 44px/100% 100% no-repeat,#fbf3e0;border-radius:0 6px 6px 6px;color:#2a1c0f}
+body.theme-kraft .ix a i,
+body.theme-oeste .ix a i{position:absolute;left:0;top:-22px;height:22px;padding:4px 14px 0;border-radius:6px 6px 0 0;background:#fbf3e0;color:#9c4a1a;font-weight:700}
+body.theme-kraft .ix a:nth-child(4n+2) i,body.theme-kraft .ix a:nth-child(4n+3) i,
+body.theme-oeste .ix a:nth-child(4n+2) i,body.theme-oeste .ix a:nth-child(4n+3) i{left:auto;right:18px}
+body.theme-kraft .ix a small,
+body.theme-oeste .ix a small{color:#5a4530}
+body.theme-kraft .ix a:nth-child(odd),
+body.theme-oeste .ix a:nth-child(odd){rotate:-.6deg}body.theme-kraft .ix a:nth-child(even),body.theme-oeste .ix a:nth-child(even){rotate:.5deg}
+/* cine: boletos con talón */
+body.theme-cine .ix a{background:radial-gradient(circle at 0 50%,#1a0b0d 9px,#0000 9.5px) 100% 50%/18px 100% no-repeat,#f3e6c8;border-left:26px solid #b3261e;border-radius:4px;color:#2a1c0f}
+body.theme-cine .ix a i{position:absolute;left:-26px;top:0;bottom:0;width:26px;display:grid;place-items:center;color:#fff2df;writing-mode:vertical-rl;font-size:12px;letter-spacing:.2em}
+body.theme-cine .ix a small{color:#5a4530}body.theme-cine .ix a b{font-family:'Rye',serif;color:#8e1f1a}
+/* computadora 2000: menú de inicio */
+body.theme-pc .ix{grid-template-columns:1fr 1fr;gap:0;background:#fff;border:2px solid #0a3fb5;border-radius:8px 8px 4px 4px;overflow:hidden;padding-top:46px;position:relative}
+body.theme-pc .ix::before{content:"Gabriel Solís";position:absolute;left:0;right:0;top:0;height:46px;padding:12px 16px;background:linear-gradient(#3d95ff,#0a62e8 30%,#0050d8 70%,#0a3fb5);color:#fff;font:700 16px Tahoma,sans-serif;text-shadow:1px 1px 0 #0a2a7a}
+body.theme-pc .ix a{flex-direction:row;align-items:center;gap:12px;min-height:0;padding:12px 14px;border-radius:0;background:none;box-shadow:none;color:#14171f;flex-wrap:wrap}
+body.theme-pc .ix a:nth-child(odd){background:#f4f7fc;border-right:1px solid #d6dff0}
+body.theme-pc .ix a i{display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:linear-gradient(#ffe28a,#f2b636);color:#5a3a00;font:700 13px Tahoma,sans-serif;border:1px solid #b07c10}
+body.theme-pc .ix a b{order:-1;flex:1;margin:0;font:700 15px Tahoma,sans-serif;text-transform:none}
+body.theme-pc .ix a small{width:100%;padding-left:46px;margin-top:-8px;font:12px Tahoma,sans-serif;color:#55606f}
+body.theme-pc .ix a i{order:0}body.theme-pc .ix a b{order:1}body.theme-pc .ix a small{order:2}
+@media(hover:hover) and (pointer:fine){body.theme-pc .ix a:hover{background:#316ac5;color:#fff;translate:0 0}body.theme-pc .ix a:hover small{color:#dbe6ff}}
+@media(max-width:560px){body.theme-pc .ix{grid-template-columns:1fr}}
+/* hacker: listado de directorios */
+body.theme-hacker .ix{grid-template-columns:1fr;gap:0;background:#020604;border:1px solid #1f4d3a;border-radius:6px;padding:40px 0 10px;position:relative;font-family:var(--m)}
+body.theme-hacker .ix::before{content:"$ ls -la ~/portafolio";position:absolute;left:16px;top:12px;color:#7fd4a6;font:13px var(--m)}
+body.theme-hacker .ix a{flex-direction:row;align-items:baseline;gap:16px;min-height:0;padding:7px 16px;border-radius:0;background:none;box-shadow:none;color:#39ff88}
+body.theme-hacker .ix a i{color:#4f9a74;font:13px var(--m)}body.theme-hacker .ix a i::before{content:"drwxr-xr-x  "}
+body.theme-hacker .ix a b{order:0;margin:0;font:700 15px var(--m);text-transform:lowercase;min-width:13ch}body.theme-hacker .ix a b::after{content:"/"}
+body.theme-hacker .ix a small{order:1;max-width:none;color:#7fd4a6;font:13px var(--m)}body.theme-hacker .ix a small::before{content:"# "}
+@media(hover:hover) and (pointer:fine){body.theme-hacker .ix a:hover{background:#39ff88;color:#020604;translate:0 0}body.theme-hacker .ix a:hover i,body.theme-hacker .ix a:hover small{color:#020604}}
+@media(max-width:560px){body.theme-hacker .ix a i::before{content:""}body.theme-hacker .ix a{flex-wrap:wrap;gap:4px 12px}}
+

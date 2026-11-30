@@ -1,0 +1,7 @@
+/* Galería 3D como ventana */
+/* ===== GALERÍA 3D como ventana (comando "doom") ===== */
+.doom{position:fixed;inset:0;z-index:20001;display:none;place-items:center;padding:20px;background:rgb(12 9 6/.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body.doomon .doom{display:grid}body.doomon{overflow:hidden}
+.doom>.wrap{position:relative;width:min(1000px,96vw)!important;max-width:none!important;margin:0 auto!important;padding:0!important;background:none!important;box-shadow:none!important;rotate:0deg!important}
+.doom .eyebrow{color:#e9c98a!important}.doom p,.doom .note{color:#cdbf9f!important}
+.doom-x{position:absolute;right:0;top:-6px;z-index:3}

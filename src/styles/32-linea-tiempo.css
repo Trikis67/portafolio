@@ -1,0 +1,15 @@
+/* Línea de tiempo */
+/* ===== LÍNEA DE TIEMPO (Trayectoria y Formación) ===== */
+.tl{display:flex;flex-direction:column}
+.tl-r{display:grid;grid-template-columns:118px 1fr;gap:20px;padding:22px 0;border-top:1px solid color-mix(in srgb,var(--text) 22%,#0000)}
+.tl-r:last-child{border-bottom:1px solid color-mix(in srgb,var(--text) 22%,#0000)}
+.tl-d{font:12px/1.5 var(--m);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-top:6px}
+.tl-t{font:400 clamp(20px,2vw,27px)/1.1 var(--h);text-transform:uppercase;margin:0 0 6px}
+.tl-o{font:500 14px var(--d);color:var(--accent);margin-bottom:10px}
+.tl-b p{color:var(--muted);margin:0 0 10px}
+.tl-b ul{margin:0 0 10px;padding-left:18px;color:var(--muted)}.tl-b li{margin-bottom:5px}
+.tl-g{margin-top:6px}
+@media(max-width:560px){.tl-r{grid-template-columns:1fr;gap:6px}.tl-d{padding-top:0}}
+body.theme-hacker .tl-d::before{content:"[ "}body.theme-hacker .tl-d::after{content:" ]"}
+body.theme-pc .tl-r{border-color:#aca899}
+

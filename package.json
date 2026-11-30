@@ -1,0 +1,21 @@
+{
+  "name": "portafolio-trikis",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Portafolio de Gabriel Solís (trikis.nl): taller 3D con Three.js, construido con Vite.",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "vite": "8.3.8"
+  }
+}

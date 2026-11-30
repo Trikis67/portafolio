@@ -1,0 +1,24 @@
+/* Materiales del taller por sección */
+/* ===== MATERIALES DEL TALLER: cada sección es una pieza distinta sobre la mesa ===== */
+section:not(#hero):not(#love) .wrap{position:relative;padding:38px 36px 40px;border-radius:5px;
+ box-shadow:0 1px 1px rgb(40 22 6/.16),0 10px 18px -8px rgb(40 22 6/.3),0 36px 60px -30px rgb(40 22 6/.55)}
+@media(min-width:1000px){section:not(#hero):not(#love):nth-of-type(odd) .wrap{rotate:-.35deg}section:not(#hero):not(#love):nth-of-type(even) .wrap{rotate:.35deg}}
+@media(max-width:760px){section:not(#hero):not(#love) .wrap{padding:26px 18px 28px}}
+/* tablero de corcho */
+#projects .wrap{background:radial-gradient(circle at 20% 30%,rgb(0 0 0/.07) 1px,#0000 1.6px) 0 0/9px 11px,radial-gradient(circle at 70% 60%,rgb(255 255 255/.08) 1px,#0000 1.8px) 3px 2px/13px 7px,color-mix(in srgb,var(--card) 62%,#b4834f);
+ border:10px solid color-mix(in srgb,var(--card) 30%,#6f4a28)}
+/* papel milimetrado */
+#servicios .wrap,#skills .wrap{background:linear-gradient(color-mix(in srgb,var(--accent) 14%,#0000) 1px,#0000 1px) 0 0/22px 22px,linear-gradient(90deg,color-mix(in srgb,var(--accent) 14%,#0000) 1px,#0000 1px) 0 0/22px 22px,var(--card)}
+/* hoja de cuaderno con renglones y margen */
+#about .wrap,#formacion .wrap{background:linear-gradient(90deg,#0000 22px,color-mix(in srgb,#c0392b 55%,#0000) 22px 24px,#0000 24px),repeating-linear-gradient(#0000 0 31px,color-mix(in srgb,var(--soft) 45%,#0000) 31px 32px),var(--card);padding-left:48px}
+/* carpeta manila con pestaña */
+#experiencia .wrap{background:color-mix(in srgb,var(--card) 70%,#d9a441);margin-top:26px}
+#experiencia .wrap::before{content:"TRAYECTORIA";position:absolute;left:28px;top:-26px;height:26px;padding:6px 18px 0;border-radius:8px 8px 0 0;background:inherit;font:11px var(--m);letter-spacing:.2em;color:var(--muted)}
+/* portapapeles con pinza */
+#orden .wrap{background:var(--card);border:12px solid color-mix(in srgb,var(--card) 25%,#8a5a2b);border-top-width:34px}
+#orden .wrap::before{content:"";position:absolute;left:50%;top:-44px;width:130px;height:30px;margin-left:-65px;border-radius:8px 8px 4px 4px;background:linear-gradient(#e4e6e8,#9a9da1);box-shadow:0 3px 4px rgb(0 0 0/.35)}
+/* panel perforado de herramientas */
+#tarjeta .wrap,#status .wrap{background:radial-gradient(circle,rgb(0 0 0/.22) 2.2px,#0000 2.8px) 0 0/22px 22px,color-mix(in srgb,var(--panel2) 85%,#8c7a5c)}
+/* sobre de papel */
+#contact .wrap{background:linear-gradient(160deg,#0000 49.6%,rgb(60 35 10/.12) 50%,#0000 50.4%) 0 0/50% 46% no-repeat,linear-gradient(200deg,#0000 49.6%,rgb(60 35 10/.12) 50%,#0000 50.4%) 100% 0/50% 46% no-repeat,color-mix(in srgb,var(--card) 70%,#c49a68)}
+#contact .ct{background:none;border:0;box-shadow:none;padding:0}

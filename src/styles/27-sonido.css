@@ -1,0 +1,11 @@
+/* Botón de sonido */
+/* ===== BOTÓN DE SONIDO (abajo a la izquierda, como en igloo) ===== */
+#snd{position:fixed;left:18px;bottom:22px;z-index:61;display:flex;align-items:center;gap:8px;padding:6px 10px;border:0;background:color-mix(in srgb,var(--bg) 70%,#0000);color:var(--text);
+ font:11px var(--m);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:opacity .45s}
+#snd i{position:relative;width:16px;height:12px;background:linear-gradient(currentColor,currentColor) 0 100%/3px 40% no-repeat,linear-gradient(currentColor,currentColor) 6px 100%/3px 40% no-repeat,linear-gradient(currentColor,currentColor) 12px 100%/3px 40% no-repeat}
+#snd.on i{animation:sndBars .9s ease-in-out infinite}
+@keyframes sndBars{0%,100%{background-size:3px 30%,3px 90%,3px 50%}33%{background-size:3px 90%,3px 40%,3px 80%}66%{background-size:3px 55%,3px 70%,3px 30%}}
+@media(prefers-reduced-motion:reduce){#snd.on i{animation:none;background-size:3px 80%,3px 80%,3px 80%}}
+#snd:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#term{bottom:64px}
+body.finale #snd{opacity:.85}
