@@ -53,3 +53,21 @@
 }
 /* sin 3D en pantallas anchas: dos recortes por fila */
 @media(min-width:1100px){html:not(.has3d) .proy-carril{display:grid;grid-template-columns:1fr 1fr}html:not(.has3d) #projects .pc.prj{grid-template-columns:1fr}}
+/* el enlace secundario (GitHub, etc.) va como texto subrayado: así los dos caben en una línea junto al 3D */
+#projects .pc.prj .row{align-items:center;gap:6px 12px}
+#projects .pc.prj .row .btn:not(.p){border:0;box-shadow:none;background:none;padding:6px 2px;font:11px var(--m);letter-spacing:.1em;text-decoration:underline;text-underline-offset:4px;color:var(--text)}
+#projects .pc.prj .row .btn:not(.p):hover{color:var(--accent);translate:none}
+/* Computadora: arriba la foto junto al antetítulo y el titular; debajo, a todo el ancho, resumen, etiquetas, enlaces y nota.
+   (.prj-t se "disuelve" con display:contents para que sus partes entren en la rejilla del recorte) */
+@media(min-width:761px){
+ #projects .pc.prj{grid-template-columns:minmax(0,42%) minmax(0,1fr);grid-template-areas:"foto ante" "foto titulo" "foto ." "resumen resumen" "etiquetas etiquetas" "enlaces enlaces" "nota nota";gap:0 18px;align-items:start}
+ #projects .pc.prj .prj-t{display:contents}
+ #projects .pc.prj .prensa{grid-area:foto;margin-bottom:12px}
+ #projects .pc.prj .prj-k{grid-area:ante;align-self:end}
+ #projects .pc.prj h3{grid-area:titulo}
+ #projects .pc.prj .prj-l{grid-area:resumen}
+ #projects .pc.prj .prj-t>.prj-tags{grid-area:etiquetas}
+ #projects .pc.prj .row{grid-area:enlaces}
+ #projects .pc.prj .prj-mas{grid-area:nota}
+ #projects .pc.prj.pjc{grid-template-areas:"ante" "titulo" "resumen" "enlaces";grid-template-columns:1fr}
+}
