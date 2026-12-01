@@ -1,0 +1,16 @@
+/* Galería de prensa */
+/* ===== Galería de prensa: cada proyecto es una foto de periódico (captura real) =====
+   En reposo: blanco y negro, tinte de papel beige y trama de semitono. Con el ratón sobre la tarjeta
+   (o en celular, cuando la foto se ve completa) pasa a color. Todas con el mismo marco 16:10. */
+.prensa{margin:0;width:100%;max-width:560px}
+.pr-img{position:relative;aspect-ratio:16/10;overflow:hidden;border:3px solid var(--ink);border-radius:4px;background:#d8c29d;box-shadow:6px 6px 0 var(--ink)}
+.pr-main{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;filter:grayscale(1) sepia(.18) contrast(1.12) brightness(1.03);transition:filter .6s cubic-bezier(.23,1,.32,1)}
+.pr-img::before,.pr-img::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;transition:opacity .6s}
+.pr-img::before{z-index:1;background:#d8c29d;opacity:.38}   /* papel */
+.pr-img::after{z-index:2;opacity:.85;background:radial-gradient(circle,rgb(40 28 14/.5) 0 .8px,#0000 1.25px) 0 0/4px 4px,radial-gradient(circle,rgb(40 28 14/.28) 0 .7px,#0000 1.1px) 2px 2px/4px 4px}   /* semitono */
+.pr-mob{position:absolute;z-index:3;right:4%;bottom:-16%;width:21%;height:auto;border:3px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;filter:grayscale(1) contrast(1.1);transition:filter .6s,translate .6s cubic-bezier(.23,1,.32,1)}
+.prensa figcaption{margin-top:12px;padding-top:8px;border-top:1.5px solid var(--ink);font:11px/1.4 var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+@media(hover:hover){.pc:hover .pr-main,.prensa:focus-within .pr-main{filter:none}.pc:hover .pr-img::before,.pc:hover .pr-img::after{opacity:0}.pc:hover .pr-mob{filter:none;translate:0 -7%}}
+.prensa.on .pr-main{filter:none}.prensa.on .pr-img::before,.prensa.on .pr-img::after{opacity:0}.prensa.on .pr-mob{filter:none;translate:0 -7%}
+@media(prefers-reduced-motion:reduce){.pr-main,.pr-img::before,.pr-img::after,.pr-mob{transition:none}}
+body.theme-cine .pr-img,body.theme-hacker .pr-img{box-shadow:6px 6px 0 #000}

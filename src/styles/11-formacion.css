@@ -1,0 +1,6 @@
+/* Formación */
+/* ===== FORMACIÓN (educación + certificaciones juntas) ===== */
+.fm{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.fm-t{font:400 12px var(--m);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 14px}
+.fm .cg{grid-template-columns:1fr;gap:16px}
+@media(max-width:900px){.fm{grid-template-columns:1fr}}

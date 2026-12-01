@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8">
+<!-- Encuadre para capturar.ps1: muestra una imagen (o varias, separadas por coma) a pantalla completa en 16:10. Ej.: encuadre.html?src=mi-captura.png --><style>
+html,body{margin:0;width:100vw;height:100vh;overflow:hidden;background:#efe6d4}
+img.c{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.row{display:flex;justify-content:center;align-items:center;gap:56px;height:100%;background:radial-gradient(circle at 50% 40%,#f6efe1,#e6d9bf)}
+.row img{height:88%;filter:drop-shadow(0 14px 28px rgba(60,40,15,.25));border-radius:18px}
+</style><body><script>
+const q=new URLSearchParams(location.search),s=q.get('src').split(',');
+document.body.innerHTML=s.length>1?'<div class="row">'+s.map(x=>'<img src="'+x+'">').join('')+'</div>':'<img class="c" src="'+s[0]+'">';
+</script>

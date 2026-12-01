@@ -1,0 +1,10 @@
+/* Mundo hacker */
+/* ===== MATERIALES DEL MUNDO HACKER (terminales) ===== */
+body.theme-hacker section:not(#hero):not(#love) .wrap{rotate:0deg!important;border-radius:8px;border:1px solid #1f4d3a;padding-top:60px;
+ background:repeating-linear-gradient(#0000 0 2px,rgb(57 255 136/.025) 2px 3px),#060c0a;box-shadow:0 0 0 1px #000,0 0 34px -10px rgb(57 255 136/.35),0 36px 60px -30px #000}
+body.theme-hacker section:not(#hero):not(#love) .wrap::before{content:"~/portafolio/" attr(data-t);position:absolute;left:0;right:0;top:0;height:34px;padding:9px 0 0 78px;border-radius:8px 8px 0 0;border:0;width:auto;margin:0;
+ background:#0d1714;border-bottom:1px solid #1f4d3a;color:#7fd4a6;font:12px var(--m);text-transform:lowercase;letter-spacing:.04em}
+body.theme-hacker section:not(#hero):not(#love) .wrap::after{content:"";position:absolute;left:16px;top:12px;width:44px;height:11px;background:radial-gradient(circle at 5.5px 50%,#ff5f56 5px,#0000 5.6px),radial-gradient(circle at 22px 50%,#ffbd2e 5px,#0000 5.6px),radial-gradient(circle at 38.5px 50%,#27c93f 5px,#0000 5.6px)}
+body.theme-hacker #about .wrap,body.theme-hacker #formacion .wrap{padding-left:62px;background:linear-gradient(90deg,#0a1310 0 42px,#1f4d3a 42px 43px,#0000 43px),repeating-linear-gradient(#0000 0 2px,rgb(57 255 136/.025) 2px 3px),#060c0a}
+body.theme-hacker .h2 em,body.theme-hacker h1 em{text-shadow:0 0 18px rgb(57 255 136/.45),2px 2px 0 var(--ink)}
+body.theme-hacker .card{border-color:#1f4d3a;box-shadow:0 0 0 1px #000,0 12px 30px -16px rgb(57 255 136/.25)}

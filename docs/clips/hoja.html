@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#222;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;font:14px system-ui;color:#fff}video{width:100%;display:block}</style><body>
+<script>const q=new URLSearchParams(location.search),src=q.get('v'),ts=(q.get('t')||'1,4,8,12,16,20').split(',');
+window.listo=Promise.all(ts.map(t=>new Promise(r=>{const d=document.createElement('div');d.textContent=t+' s';const v=document.createElement('video');v.muted=true;v.src=src;v.preload='auto';d.appendChild(v);document.body.appendChild(d);v.addEventListener('loadeddata',()=>{v.currentTime=+t},{once:true});v.addEventListener('seeked',r,{once:true})}))).then(()=>'ok')</script>

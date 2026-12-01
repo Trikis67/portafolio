@@ -1,0 +1,67 @@
+/* Terminal ambientada por mundo */
+/* ===== TERMINAL AMBIENTADA EN CADA MUNDO ===== */
+#term .th span{font-size:0!important}#term .th span::after{font-size:12px;content:"guest@gabrielsolis:~"}
+#term .tu{font-size:0}#term .tu::after{font-size:12px;content:"$"}
+#term::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}#term>*{position:relative;z-index:1}
+/* taller: máquina de escribir de los 80 */
+body.theme-kraft #term,
+/* taller: máquina de escribir de los 80 */
+body.theme-oeste #term{background:#f3ead4;border:2px solid #2a1c0f;border-radius:4px;box-shadow:0 14px 30px rgb(40 22 6/.45),3px 3px 0 #2a1c0f}
+body.theme-kraft #term .th,
+body.theme-oeste #term .th{background:linear-gradient(#5a554d,#1c1a17 55%,#3a3631);color:#e9dcc0;border-bottom:2px solid #2a1c0f}
+body.theme-kraft #term .th i,
+body.theme-oeste #term .th i{display:none}body.theme-kraft #term .th span,body.theme-oeste #term .th span{margin-left:0!important}
+body.theme-kraft #term .th span::after,
+body.theme-oeste #term .th span::after{content:"Remington · taller de G. Solís";font-family:'Special Elite',monospace}
+body.theme-kraft #term .tb,
+body.theme-oeste #term .tb{background:repeating-linear-gradient(#0000 0 21px,rgb(156 74 26/.13) 21px 22px),#f3ead4;font-family:'Special Elite',monospace}
+body.theme-kraft #term .tr,
+body.theme-oeste #term .tr{color:#3a2a18}body.theme-kraft #term .tc,body.theme-oeste #term .tc{color:#9c4a1a}body.theme-kraft #term input,body.theme-oeste #term input{color:#2a1c0f;caret-color:#9c4a1a;font-family:'Special Elite',monospace}
+body.theme-kraft #term .tu::after,
+body.theme-oeste #term .tu::after{content:"»";color:#9c4a1a}body.theme-kraft #term a,body.theme-oeste #term a{color:#9c4a1a!important}
+body.theme-kraft #term:not(.min),
+body.theme-oeste #term:not(.min){animation:tkPaper .5s cubic-bezier(.23,1,.32,1)}
+@keyframes tkPaper{from{clip-path:inset(0 0 100% 0);translate:0 24px}to{clip-path:inset(0);translate:0 0}}
+body.theme-kraft #term.min,
+body.theme-oeste #term.min{background:radial-gradient(circle at 50% 40%,#3a3631,#141210);border:3px solid #c9cdd1;box-shadow:0 4px 0 #6b6760,0 8px 14px rgb(0 0 0/.4)}
+body.theme-kraft #term.min #ttg::before,
+body.theme-oeste #term.min #ttg::before{content:"T";font:400 21px 'Special Elite',monospace;color:#f2ead6}
+/* cine: guion de rodaje con marco dorado */
+body.theme-cine #term{background:#fbfaf4;border:3px solid #d4a84a;border-radius:2px;box-shadow:0 0 0 6px #1a0b0d,0 18px 40px #000a}
+body.theme-cine #term .th{background:radial-gradient(circle,#fbfaf4 3px,#0000 3.6px) 6px 50%/16px 100% repeat-x,#1a0b0d;color:#e6b450}
+body.theme-cine #term .th i{display:none}body.theme-cine #term .th span::after{content:"GUION · Escena 1 — Gabriel Solís";font-family:'Courier New',monospace;font-weight:700;background:#1a0b0d;padding:0 6px}
+body.theme-cine #term .tb{background:#fbfaf4;font-family:'Courier New',monospace}
+body.theme-cine #term .tr{color:#1a1a1a}body.theme-cine #term .tc{color:#8e1f1a;font-weight:700}body.theme-cine #term input{color:#1a1a1a;caret-color:#8e1f1a;font-family:'Courier New',monospace}
+body.theme-cine #term .tu::after{content:"ESC.";color:#8e1f1a;font-weight:700}body.theme-cine #term a{color:#8e1f1a!important}
+body.theme-cine #term:not(.min){animation:ciRoll .55s cubic-bezier(.65,0,.35,1)}
+@keyframes ciRoll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+body.theme-cine #term.min{background:radial-gradient(circle,#1a0b0d 5px,#0000 5.6px) 50% 22%/10px 10px no-repeat,radial-gradient(circle,#1a0b0d 5px,#0000 5.6px) 22% 62%/10px 10px no-repeat,radial-gradient(circle,#1a0b0d 5px,#0000 5.6px) 78% 62%/10px 10px no-repeat,radial-gradient(circle at 50% 50%,#d5d9de,#8a9099);border:3px solid #d4a84a;animation:none}
+body.theme-cine #term.min #ttg::before{content:"";}
+/* computadora 2000: símbolo del sistema */
+body.theme-pc #term{background:#000;border:3px solid #0a3fb5;border-top:0;border-radius:8px 8px 2px 2px;box-shadow:2px 3px 8px rgb(0 0 0/.45)}
+body.theme-pc #term .th{background:linear-gradient(#3d95ff,#0a62e8 18%,#0050d8 52%,#0a5cf0 86%,#0a3fb5);color:#fff;border-radius:7px 7px 0 0}
+body.theme-pc #term .th i{display:none}body.theme-pc #term .th span::after{content:"C:\5c PORTAFOLIO\5c cmd.exe";font:700 12px Tahoma,Verdana,sans-serif;text-shadow:1px 1px 0 #0a2a7a}
+body.theme-pc #term:not(.min) #ttg{background:linear-gradient(#f0855f,#d2401f 55%,#b8351a);color:#fff;border:1.5px solid #fff;border-radius:4px;width:22px;height:21px;font:700 12px Tahoma}
+body.theme-pc #term .tb{background:#000;font-family:'Lucida Console','Courier New',monospace}
+body.theme-pc #term .tr{color:#c0c0c0}body.theme-pc #term .tc{color:#fff}body.theme-pc #term input{color:#c0c0c0;caret-color:#c0c0c0;font-family:'Lucida Console','Courier New',monospace}
+body.theme-pc #term .tu::after{content:"C:\5c >";color:#c0c0c0}body.theme-pc #term a{color:#8fd0ff!important}
+body.theme-pc #term:not(.min){animation:pcMax .26s cubic-bezier(.2,.8,.2,1);transform-origin:0 100%}
+@keyframes pcMax{from{scale:.2;opacity:.2}to{scale:1;opacity:1}}
+body.theme-pc #term.min{border-radius:6px;background:#000;border:2px solid #c0c0c0;box-shadow:0 0 0 2px #0a3fb5,2px 3px 6px rgb(0 0 0/.45)}
+body.theme-pc #term.min #ttg::before{content:"C:\5c >";font:700 11px 'Lucida Console','Courier New',monospace;color:#c0c0c0}
+/* hacker: terminal verde con lluvia de datos y glitch */
+body.theme-hacker #term{background:#020604;border:1px solid #1f4d3a;border-radius:6px;box-shadow:0 0 30px -6px rgb(57 255 136/.55)}
+body.theme-hacker #term::before{background:repeating-linear-gradient(90deg,#0000 0 13px,rgb(57 255 136/.06) 13px 14px),repeating-linear-gradient(#0000 0 2px,rgb(57 255 136/.035) 2px 3px);
+ -webkit-mask:linear-gradient(#000,#0000 85%);mask:linear-gradient(#000,#0000 85%);animation:hkRain 3s linear infinite;background-size:100% 100%,100% 100%}
+@keyframes hkRain{from{background-position:0 0,0 0}to{background-position:0 0,0 60px}}
+body.theme-hacker #term .th{background:#06100c;color:#7fd4a6;border-bottom:1px solid #1f4d3a}
+body.theme-hacker #term .th span::after{content:"root@trikis:~";font-family:var(--m)}
+body.theme-hacker #term .tb{background:none}
+body.theme-hacker #term .tr{color:#39ff88;text-shadow:0 0 6px rgb(57 255 136/.55)}body.theme-hacker #term .tc{color:#c8ffe0}
+body.theme-hacker #term input{color:#39ff88;caret-color:#39ff88;text-shadow:0 0 6px rgb(57 255 136/.55)}
+body.theme-hacker #term .tu::after{content:"root@trikis:~#";color:#39ff88}body.theme-hacker #term a{color:#c8ffe0!important}
+body.theme-hacker #term:not(.min){animation:hkTerm .4s steps(4)}
+@keyframes hkTerm{0%{clip-path:inset(42% 0 42% 0);translate:-8px 0}33%{clip-path:inset(12% 0 58% 0);translate:6px 0}66%{clip-path:inset(0 0 22% 0);translate:-3px 0}100%{clip-path:inset(0);translate:0 0}}
+body.theme-hacker #term.min{background:#020604;border:1px solid #39ff88;box-shadow:0 0 18px rgb(57 255 136/.6)}
+body.theme-hacker #term.min #ttg::before{content:">_";font:700 15px var(--m);color:#39ff88;animation:hkBlink 1s steps(1) infinite}
+@media(prefers-reduced-motion:reduce){#term,#term::before,#term #ttg::before{animation:none!important}}

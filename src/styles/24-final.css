@@ -1,0 +1,16 @@
+/* Final: la mesa completa */
+/* ===== FINAL: toda la mesa de trabajo en grande, sin nada encima ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#final{min-height:170vh;padding:0!important;border:0!important;background:none!important}
+html:not(.has3d) #final{display:none}
+#final .wrap{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;outline:0!important}
+#final .wrap::before,#final .wrap::after{content:none!important}
+.fin-top{position:fixed;left:50%;top:22px;z-index:65;display:flex;flex-direction:column;align-items:center;gap:6px;translate:-50% -16px;opacity:0;pointer-events:none;color:var(--text);text-decoration:none;
+ font:11px var(--m);letter-spacing:.16em;text-transform:uppercase;transition:opacity .45s,translate .55s cubic-bezier(.23,1,.32,1)}
+.fin-top b{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);background:var(--panel2);font:400 22px var(--h);box-shadow:2px 3px 0 var(--ink);transition:translate .18s cubic-bezier(.23,1,.32,1)}
+.fin-top span{background:color-mix(in srgb,var(--bg) 78%,#0000);padding:2px 8px}
+@media(hover:hover) and (pointer:fine){.fin-top:hover b{translate:0 -3px}}
+.fin-top:active b{translate:0 2px;box-shadow:0 0 0 var(--ink)}
+body.finale .fin-top{opacity:1;translate:-50% 0;pointer-events:auto}
+body.finale header,body.finale .fl,body.finale #chap,body.finale #term,body.finale .hud-tag,body.finale .hud-lb,body.finale .hud-hint,body.finale .hud-l,body.finale #prog,body.finale #wpick{opacity:0!important;pointer-events:none!important;transition:opacity .45s}
+header,.fl,#chap,#term,#hud{transition:opacity .45s}

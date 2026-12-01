@@ -1,0 +1,34 @@
+/* ===== Interfaces más compactas (menos scroll, misma información) ===== */
+
+/* Stack como caja de tipos: cada tecnología es un tipo de plomo (bloque metálico, letra monoespaciada en mayúsculas) */
+.tipos{display:grid;gap:14px;margin:6px 0 18px}
+.tipos-f small{display:block;font:10.5px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin-bottom:8px}
+.tipos-c{display:flex;flex-wrap:wrap;gap:7px}
+.tipo{display:inline-block;padding:7px 10px 6px;font:12px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;color:#f4ede0;
+ background:linear-gradient(180deg,#6d6a66,#4a4845 55%,#3a3836);border-radius:3px;box-shadow:inset 0 1px 0 #ffffff40,inset 0 -2px 0 #0006,2px 2px 0 var(--ink);
+ transition:translate .15s,box-shadow .15s}
+.tipo:hover{translate:0 -2px;box-shadow:inset 0 1px 0 #ffffff40,inset 0 -2px 0 #0006,3px 4px 0 var(--ink)}
+.tipos-f:first-child .tipo{background:linear-gradient(180deg,#8a6a3c,#6b4f2a 55%,#56401f)}   /* lo de todos los días: tipos de latón */
+.fuerzas{list-style:none;margin:0 0 12px;padding:10px 0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fuerzas li{font-size:13px;line-height:1.35;color:var(--muted)}
+.fuerzas b{display:block;font:400 14px var(--h);color:var(--text);margin-bottom:2px}
+@media(max-width:560px){.fuerzas{grid-template-columns:1fr;gap:8px}.fuerzas li{display:flex;gap:8px;align-items:baseline}.fuerzas b{display:inline;margin:0;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.tipo{transition:none}}
+
+/* Servicios: los 4 pasos en una sola fila, como una tira de proceso */
+#servicios .steps{grid-template-columns:repeat(4,1fr);gap:0;margin-top:16px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+#servicios .steps div{border:0;border-right:1.5px dashed var(--border);border-radius:0;padding:10px 10px 10px 10px;font-size:12px;line-height:1.35}
+#servicios .steps div:last-child{border-right:0}
+#servicios .steps div::before{position:static;display:block;font-size:20px;line-height:1;margin-bottom:4px}
+#servicios .steps b{font-size:13px;margin-bottom:2px}
+@media(max-width:560px){#servicios .steps{grid-template-columns:repeat(2,1fr)}#servicios .steps div:nth-child(2){border-right:0}#servicios .steps div:nth-child(-n+2){border-bottom:1.5px dashed var(--border)}}
+
+/* Menú con el número de capítulo entre corchetes y la hora de Guatemala en vivo (inspirado en el orden de nyxand.site) */
+#links a[data-n]::before{content:"[" attr(data-n) "] ";color:var(--accent);letter-spacing:0}
+.hora{font:11px var(--m);letter-spacing:.12em;color:var(--muted);white-space:nowrap;margin-left:auto;margin-right:14px}
+.hora::before{content:"● ";color:var(--ok,#5a8a3a)}
+@media(max-width:1000px){.hora{display:none}}
+
+/* Trayectoria y Formación como índice: títulos de una línea mientras la entrada está cerrada */
+.tl .tl-r:not(.open) .tl-t{font-size:16px;line-height:1.2;letter-spacing:.01em}
+.tl .tl-r:not(.open){padding-top:10px;padding-bottom:10px}

@@ -1,0 +1,24 @@
+/* Celular */
+/* ===== CELULAR: una sola barra abajo para los botones flotantes, encabezado más ligero ===== */
+@media(max-width:760px){
+ body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+ .fl::before{content:"";position:fixed;z-index:0;left:0;right:0;bottom:0;height:calc(58px + env(safe-area-inset-bottom));pointer-events:none;background:color-mix(in srgb,var(--bg) 88%,#0000);border-top:2px solid color-mix(in srgb,var(--ink) 70%,#0000);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ .fl{z-index:56;left:auto;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));flex-direction:row;gap:8px}
+ .fb{position:relative;z-index:1;width:40px;height:40px;font-size:16px;box-shadow:2px 2px 0 var(--ink)}
+ html #term.min,html #term.min .th,html #term.min #ttg{width:40px;height:40px}
+ #term.min{left:10px;bottom:calc(9px + env(safe-area-inset-bottom))}
+ #term:not(.min){bottom:calc(66px + env(safe-area-inset-bottom));left:10px;width:calc(100vw - 20px)}
+ #wardB,#wardB:hover{left:58px;bottom:calc(9px + env(safe-area-inset-bottom));width:40px;height:40px;font-size:17px}
+ #snd{left:106px;bottom:calc(9px + env(safe-area-inset-bottom));width:40px;height:40px;padding:0;justify-content:center;border-radius:50%;border:3px solid var(--ink);background:var(--panel2);box-shadow:2px 2px 0 var(--ink)}
+ #snd span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ #ward{bottom:calc(66px + env(safe-area-inset-bottom));max-height:calc(100vh - 150px)}
+ #wpick{bottom:calc(66px + env(safe-area-inset-bottom))}
+ header [data-cv]{padding:8px 14px;font-size:12px;box-shadow:3px 3px 0 var(--ink)}
+ .hero .badge,.hero .pill{letter-spacing:.08em}
+ section:not(#hero):not(#love) .wrap{border-radius:6px}
+ .pc.feat .vis{padding:18px 12px}
+}
+@media(max-width:560px){#wardB{left:58px}}
+@media(max-width:760px){html:not(.has3d) #snd{left:58px}}
+/* Oeste: el texto del inicio sobre una hoja para que se lea encima de la madera */
+html.has3d body.theme-oeste .hero .hg>div:first-child{background:color-mix(in srgb,var(--panel) 92%,#0000);border:2px solid #3b2314;border-radius:6px;padding:26px 26px 22px;box-shadow:inset 0 0 40px rgb(120 60 10/.25),6px 6px 0 #3b2314}

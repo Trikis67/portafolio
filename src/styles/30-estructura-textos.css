@@ -1,0 +1,24 @@
+/* Estructura de textos */
+/* ===== ESTRUCTURA DE TEXTOS (nov 2026): títulos grandes, índice, líneas de tiempo y contacto ===== */
+/* títulos: palabra pequeña arriba y la palabra clave en grande */
+section .h2{font-size:clamp(15px,1.45vw,20px);line-height:1.15;text-transform:uppercase;letter-spacing:.05em;margin:8px 0 34px}
+section .h2 em{display:block;font-size:clamp(40px,4.5vw,68px);line-height:.98;margin-top:4px;letter-spacing:0;text-transform:none}
+@media(max-width:560px){section .h2 em{font-size:clamp(32px,9.6vw,48px)}}
+/* la palabra pequeña del título: sombra fina (la gruesa queda para la palabra grande) */
+section .h2>.ltw{text-shadow:1px 1px 0 var(--ext),2px 2px 0 var(--ink)}
+/* el número de capítulo como sello */
+.eyebrow{display:flex;align-items:center;gap:12px}
+.eyebrow i{display:grid;place-items:center;flex:none;width:42px;height:42px;margin:0;border:2px solid var(--accent);border-radius:50%;color:var(--accent);font:400 14px var(--h);font-style:normal;rotate:-10deg;box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4.5px var(--accent)}
+/* subrayado propio de cada mundo */
+section .h2::after{content:"";display:block;margin-top:14px;box-shadow:none;border-radius:0}
+body.theme-kraft section .h2::after,body:not([class*=theme-]) section .h2::after,
+body.theme-oeste section .h2::after{width:min(240px,62%);height:14px;background:var(--accent);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9c30-6 62-7 96-4s70 5 110-2c10-2 20-2 28 1' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100%;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9c30-6 62-7 96-4s70 5 110-2c10-2 20-2 28 1' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100%}
+body.theme-cine section .h2::after{width:min(260px,66%);height:7px;background:linear-gradient(#e6b450 0 2px,#0000 2px 5px,#e6b450 5px 7px)}
+body.theme-pc section .h2::after{width:min(260px,66%);height:5px;background:repeating-linear-gradient(90deg,#0a58ca 0 7px,#0000 7px 11px)}
+body.theme-pc .eyebrow i{border-radius:4px;rotate:0deg;background:linear-gradient(#ffe28a,#f2b636);color:#5a3a00;border-color:#b07c10;box-shadow:0 2px 3px rgb(0 0 0/.25)}
+body.theme-hacker section .h2::after{width:22px;height:9px;background:#39ff88;box-shadow:0 0 10px rgb(57 255 136/.7);animation:hkBlink 1s steps(1) infinite}
+body.theme-hacker .eyebrow i{border-radius:3px;rotate:0deg;box-shadow:0 0 10px rgb(57 255 136/.4)}
+body.theme-cine .eyebrow i{box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4.5px var(--accent),0 0 14px rgb(230 180 80/.35)}
+
