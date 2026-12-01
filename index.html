@@ -13,7 +13,8 @@ if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(
  let low=weak;if(q.has('lite'))low=true;if(q.has('full'))low=false;   /* ?lite fuerza modo ligero · ?full fuerza modo completo */
  const simple=low&&innerWidth<820;
  window.SIMPLE=simple;window.LITE=low;window.TOUCH=touch;
- if(low)H.classList.add('lite');if(simple)H.classList.add('simple');if(touch)H.classList.add('touch');
+ if(low)H.classList.add('lite');if(q.has('bolsillo')){H.classList.add('bolsillo');window.BOLSILLO=true}   /* prototipo: edición de bolsillo */
+ if(simple)H.classList.add('simple');if(touch)H.classList.add('touch');
  /* La intro (telón de teatro) se muestra una vez por sesión; ?intro la fuerza */
  let seen=false;try{seen=sessionStorage.getItem('gsIntro')==='1'}catch(e){}
  if(low||matchMedia('(prefers-reduced-motion:reduce)').matches||(seen&&!q.has('intro'))){H.classList.remove('bb');H.classList.add('noi')}})();
