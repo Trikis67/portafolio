@@ -9,7 +9,20 @@ const cv=document.getElementById('bg'),H=document.documentElement;
    unidades físicas (×π, y la lámpara compensa su caída con la distancia) y KL ajusta el conjunto al color lineal. */
 const KL=1,ENV=.3,EXPO=1.08;   /* calibrados contra los 9 mundos: entorno .3 evita que los metales se quemen con el HDRI */
 function luzLegada(l,k=Math.PI){let v=l.intensity;Object.defineProperty(l,"intensity",{get:()=>v*k*KL,set:x=>{v=x},configurable:true});return l}
-const T=THREE,TAU=Math.PI*2,touch=!!window.TOUCH,lite=!!window.LITE||touch,still=reduced;
+const TAU=Math.PI*2,touch=!!window.TOUCH,lite=!!window.LITE||touch,still=reduced;
+/* Calidad de geometría: en computadora todas las piezas redondas llevan más segmentos y los biseles son más suaves
+   (adiós a los bordes facetados). Los conteos bajos a propósito (hexágonos, agujas de 4 lados, tubos finos) se respetan.
+   En celular/LITE se queda todo como estaba. */
+const T=Object.assign({},THREE);
+if(!lite){const s=n=>n>=10?Math.min(128,Math.round(n*1.6)):n,G0=THREE;
+ T.CylinderGeometry=class extends G0.CylinderGeometry{constructor(a,b,h,r=32,hs=1,...x){super(a,b,h,s(r),hs,...x)}};
+ T.ConeGeometry=class extends G0.ConeGeometry{constructor(r,h,rs=32,...x){super(r,h,s(rs),...x)}};
+ T.SphereGeometry=class extends G0.SphereGeometry{constructor(r,w=32,hh=16,...x){super(r,s(w),s(hh),...x)}};
+ T.TorusGeometry=class extends G0.TorusGeometry{constructor(r,t,rs=12,ts=48,...x){super(r,t,s(rs),s(ts),...x)}};
+ T.LatheGeometry=class extends G0.LatheGeometry{constructor(p,seg=12,...x){super(p,s(seg),...x)}};
+ T.CircleGeometry=class extends G0.CircleGeometry{constructor(r,seg=32,...x){super(r,s(seg),...x)}};
+ T.ExtrudeGeometry=class extends G0.ExtrudeGeometry{constructor(sh,o={}){const bs=o.bevelSegments??3;super(sh,Object.assign({},o,{curveSegments:s(o.curveSegments??12),bevelSegments:Math.min(6,bs*2)}))}};
+}
 const R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:!lite,powerPreference:'high-performance'});
 /* nitidez: hasta 2× en escritorio y 1.75× en táctil; si el equipo no da, baja por pasos (2 → 1.5 → 1.25) y se recupera sola */
 const DPR_MAX=Math.min(devicePixelRatio||1,touch?1.75:lite?1:2),DPR_STEPS=[DPR_MAX].concat([1.5,1.25].filter(p=>p<DPR_MAX));

@@ -1,6 +1,6 @@
 /* Objetos del taller, texturas de papel y estaciones (una toma por sección) */
 import { G } from './estado.js';
-import { S, T, TAU } from './01-escena.js';
+import { S, T, TAU, lite } from './01-escena.js';
 import { F, M, bars, brass, dark, ext, grp, noise, paper, poly, rnd, rr, steel, tex, wrap } from './02-materiales.js';
 import { deskTex } from './03-mesa.js';
 /* ---------- objetos ---------- */
@@ -9,9 +9,23 @@ function gear(r,teeth,depth=.32){const s=new T.Shape(),st=TAU/teeth,ri=r*.85;
  s.closePath();const h=new T.Path();h.absarc(0,0,r*.2,0,TAU,true);s.holes.push(h);
  for(let i=0;i<5;i++){const a=i/5*TAU,p=new T.Path();p.absarc(Math.cos(a)*r*.52,Math.sin(a)*r*.52,r*.15,0,TAU,true);s.holes.push(p)}
  const m=new T.Mesh(ext(s,depth,.04),brass),g=grp(m);g.userData.spin=m;return g}
-function nut(r=.42){const s=poly(new T.Shape(),6,r),h=new T.Path();h.absarc(0,0,r*.46,0,TAU,true);s.holes.push(h);return grp(new T.Mesh(ext(s,r*.55),steel))}
-function wrench(){const g=new T.Group(),L=5;g.add(new T.Mesh(ext(rr(new T.Shape(),-L/2,-.25,L,.5,.22),.16),steel));
- [[-L/2,1],[L/2,.82]].forEach(([x,k])=>{const s=new T.Shape();s.absarc(0,0,.78*k,0,TAU,false);s.holes.push(poly(new T.Path(),6,.42*k,Math.PI/6));const m=new T.Mesh(ext(s,.22),steel);m.position.x=x;g.add(m)});return g}
+/* tuerca hexagonal con chaflán (bisel ancho) y la rosca insinuada con un anillo interior */
+function nut(r=.42){const s=poly(new T.Shape(),6,r*.94),h=new T.Path();h.absarc(0,0,r*.46,0,TAU,true);s.holes.push(h);
+ const g=grp(new T.Mesh(ext(s,r*.42,r*.07),steel));const th=new T.Mesh(new T.TorusGeometry(r*.47,r*.035,6,32),steel);th.rotation.x=Math.PI/2;th.position.y=r*.28;g.add(th);return g}
+/* llave combinada: mango que se adelgaza con nervio central, anillo de 12 puntas en un extremo y boca abierta a 15° en el otro */
+function wrench(){const g=new T.Group(),L=5,a=-L/2+.55,b=L/2-.5;
+ const h=new T.Shape();h.moveTo(a,-.26);h.quadraticCurveTo(0,-.19,b,-.24);h.lineTo(b,.24);h.quadraticCurveTo(0,.19,a,.26);h.closePath();
+ g.add(new T.Mesh(ext(h,.12,.05),steel));
+ const rib=new T.Shape();rib.moveTo(a+.35,-.08);rib.quadraticCurveTo(0,-.055,b-.35,-.07);rib.lineTo(b-.35,.07);rib.quadraticCurveTo(0,.055,a+.35,.08);rib.closePath();
+ const rb=new T.Mesh(ext(rib,.03,.02),steel);rb.position.y=.12;g.add(rb);
+ /* anillo: exterior redondo, interior de 12 puntas (estrella de 24 vértices) */
+ const ring=new T.Shape();ring.absarc(0,0,.76,0,TAU,false);const st=new T.Path();for(let i=0;i<24;i++){const an=i/24*TAU,rr2=i%2?.44:.38;i?st.lineTo(Math.cos(an)*rr2,Math.sin(an)*rr2):st.moveTo(Math.cos(an)*rr2,Math.sin(an)*rr2)}st.closePath();ring.holes.push(st);
+ const rm=new T.Mesh(ext(ring,.17,.05),steel);rm.position.x=-L/2;g.add(rm);
+ /* boca abierta: arco exterior, mordazas rectas y garganta semicircular */
+ const R=.68,hh=.29,al=Math.asin(hh/R),jx=Math.sqrt(R*R-hh*hh),o=new T.Shape();
+ o.absarc(0,0,R,al,TAU-al,false);o.lineTo(-.02,-hh);o.absarc(-.02,0,hh,-Math.PI/2,Math.PI/2,true);o.lineTo(jx,hh);
+ const om=new T.Mesh(ext(o,.17,.05),steel);om.position.x=L/2;om.rotation.y=-.26;g.add(om);
+ g.traverse(m=>{if(m.isMesh)m.userData.pbr='metal'});return g}
 const dialTex=tex(512,512,(g,w)=>{const c=w/2;g.fillStyle='#efe5cf';g.fillRect(0,0,w,w);noise(g,w,w,3000,.05);g.strokeStyle='#3a2a18';g.fillStyle='#3a2a18';
  for(let i=0;i<72;i++){const a=i/72*TAU,l=i%9===0?34:i%3===0?20:10;g.lineWidth=i%9===0?4:2;g.beginPath();g.moveTo(c+Math.cos(a)*(c-12),c+Math.sin(a)*(c-12));g.lineTo(c+Math.cos(a)*(c-12-l),c+Math.sin(a)*(c-12-l));g.stroke()}
  g.font=`64px ${F.w}`;g.textAlign='center';g.textBaseline='middle';[['N',0,-1],['E',1,0],['S',0,1],['O',-1,0]].forEach(([t,x,y])=>{g.fillStyle=t==='N'?'#9e2a1e':'#3a2a18';g.fillText(t,c+x*(c-92),c+y*(c-92))});
@@ -22,11 +36,24 @@ function compass(){const g=new T.Group(),b=new T.Mesh(new T.CylinderGeometry(1.1
  const nd=new T.Group(),n1=new T.Mesh(new T.ConeGeometry(.1,.85,4),M(0xb3261e,.4)),n2=new T.Mesh(new T.ConeGeometry(.1,.85,4),M(0xf2efe8,.4));
  n1.rotation.x=-Math.PI/2;n1.position.z=-.42;n2.rotation.x=Math.PI/2;n2.position.z=.42;nd.add(n1,n2,new T.Mesh(new T.CylinderGeometry(.08,.08,.08,16),brass));nd.position.y=.34;nd.scale.y=.4;g.add(nd);
  const gl=new T.Mesh(new T.CylinderGeometry(1.03,1.03,.03,48),M(0xffffff,.04,0,{transparent:true,opacity:.14}));gl.position.y=.42;gl.userData.ns=true;g.add(gl);
- const lp=new T.Mesh(new T.TorusGeometry(.22,.06,10,24),brass);lp.position.set(0,.16,-1.34);lp.rotation.x=Math.PI/2;g.add(lp);g.userData.needle=nd;return g}
-function pencil(col=0xe0a526,L=4){const g=new T.Group(),y=.15;
- const parts=[[new T.CylinderGeometry(.14,.14,L,6),M(col,.55),0,1],[new T.ConeGeometry(.14,.45,6),M(0xe8c99a,.8),L/2+.225,-1],[new T.ConeGeometry(.046,.15,6),dark,L/2+.4,-1],
-  [new T.CylinderGeometry(.15,.15,.3,14),steel,-L/2-.15,1],[new T.CylinderGeometry(.15,.15,.28,14),M(0xd9776e,.85),-L/2-.44,1]];
- parts.forEach(([geo,mat,x,dir])=>{const m=new T.Mesh(geo,mat);m.rotation.z=dir<0?-Math.PI/2:Math.PI/2;m.position.set(x,y,0);g.add(m)});return g}
+ const lp=new T.Mesh(new T.TorusGeometry(.22,.06,10,24),brass);lp.position.set(0,.16,-1.34);lp.rotation.x=Math.PI/2;g.add(lp);
+ /* bisel moleteado (estrías finas alrededor) y cristal ligeramente abombado */
+ if(!lite){const kn=new T.InstancedMesh(new T.BoxGeometry(.035,.2,.06),brass,72),o3=new T.Object3D();for(let i=0;i<72;i++){const an=i/72*TAU;o3.position.set(Math.cos(an)*1.17,.16,Math.sin(an)*1.17);o3.rotation.set(0,-an,0);o3.updateMatrix();kn.setMatrixAt(i,o3.matrix)}g.add(kn);
+  const dome=new T.Mesh(new T.SphereGeometry(1.03,48,12,0,TAU,0,.32),M(0xffffff,.02,0,{transparent:true,opacity:.12}));dome.scale.y=.35;dome.position.y=.33;dome.userData.ns=true;g.add(dome);gl.visible=false}
+ g.userData.needle=nd;return g}
+/* lápiz: cuerpo hexagonal pintado con su nombre impreso, madera tallada, mina, virola con estrías y borrador redondeado */
+const PENCIL_TX={};
+function pencil(col=0xe0a526,L=4){const g=new T.Group(),y=.15,k=col.toString(16);
+ const tx=PENCIL_TX[k]||(PENCIL_TX[k]=tex(512,64,(c,w,h)=>{c.fillStyle='#'+k.padStart(6,'0');c.fillRect(0,0,w,h);c.fillStyle='rgba(0,0,0,.08)';for(let i=0;i<6;i++)c.fillRect(i*w/6,0,2,h);
+  c.save();c.translate(w*.62,h*.5);c.fillStyle='#1d1a17';c.font=`bold 15px ${F.m}`;c.textAlign='center';c.textBaseline='middle';c.fillText('TRIKIS · HB · 2',0,0);c.restore()}));
+ const body=new T.CylinderGeometry(.14,.14,L,6,1,true);
+ const parts=[[body,M(0xffffff,.55,0,{map:tx}),0,1],[new T.CylinderGeometry(0,.14,.46,6,1,true),M(0xe8c99a,.8),L/2+.23,-1],[new T.ConeGeometry(.05,.16,12),dark,L/2+.38,-1],
+  [new T.CylinderGeometry(.152,.152,.32,24),steel,-L/2-.16,1],[new T.CylinderGeometry(.148,.148,.2,24),M(0xd9776e,.85),-L/2-.42,1]];
+ parts.forEach(([geo,mat,x,dir])=>{const m=new T.Mesh(geo,mat);m.rotation.z=dir<0?-Math.PI/2:Math.PI/2;m.position.set(x,y,0);g.add(m)});
+ /* estrías de la virola y punta redonda del borrador */
+ [-.06,0,.06].forEach(d=>{const r=new T.Mesh(new T.TorusGeometry(.152,.012,6,24),steel);r.rotation.y=Math.PI/2;r.position.set(-L/2-.16+d,y,0);g.add(r)});
+ const tip=new T.Mesh(new T.SphereGeometry(.148,24,12,0,TAU,0,Math.PI/2),M(0xd9776e,.85));tip.rotation.z=Math.PI/2;tip.position.set(-L/2-.52,y,0);tip.scale.y=.45;g.add(tip);
+ return g}
 function mug(col=0xe9e2d3){const pts=[[0,0],[.74,0],[.8,.06],[.8,1.5],[.72,1.5],[.72,.14],[0,.14]].map(([x,y])=>new T.Vector2(x,y)),mat=M(col,.32,0,{side:T.DoubleSide});
  const g=grp(new T.Mesh(new T.LatheGeometry(pts,40),mat)),h=new T.Mesh(new T.TorusGeometry(.38,.09,12,24,Math.PI),mat);h.rotation.z=-Math.PI/2;h.position.set(.8,.8,0);g.add(h);
  const cf=new T.Mesh(new T.CircleGeometry(.72,32),M(0x3b2312,.12));cf.rotation.x=-Math.PI/2;cf.position.y=1.22;g.add(cf);return g}
