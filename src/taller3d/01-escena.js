@@ -24,3 +24,5 @@ const S=new T.Scene(),C=new T.PerspectiveCamera(40,innerWidth/innerHeight,1,220)
    de interior cálido "Art Studio" (Poly Haven, CC0) cuando termina de descargarse. */
 {const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=ENV;pm.dispose()}
 export { C, DPR_STEPS, ENV, H, MAXA, R, S, T, TAU, lite, luzLegada, still, touch };
+/* diagnóstico: con ?debug3d en la URL se expone la escena (para contar mallas y revisar objetos); sin el parámetro no hace nada */
+if(new URLSearchParams(location.search).has('debug3d'))window.__taller={S,C,R,T};
