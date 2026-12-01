@@ -125,7 +125,7 @@
  addEventListener('proyecto',()=>{if(activo()&&matchMedia('(max-width:760px)').matches)sample('carta',.45)});
  {let t=0;document.addEventListener('pointerenter',e=>{const c=e.target.closest&&e.target.closest('#projects .prj');if(!c||!activo()||e.pointerType==='touch')return;const n=performance.now();if(n-t<500)return;t=n;sample('obturador',.18)},true)}
  /* stack: tipos de plomo al pasar por las tecnologías */
- {let t=0;document.addEventListener('pointerenter',e=>{if(!(e.target.closest&&e.target.closest('#skills .tg,#skills .sk,#skills li'))||!activo())return;const n=performance.now();if(n-t<110)return;t=n;sample('tipos',.22,.9+Math.random()*.3)},true)}
+ {let t=0;document.addEventListener('pointerenter',e=>{if(!(e.target.closest&&e.target.closest('#skills .tipo,#skills .fuerzas li'))||!activo())return;const n=performance.now();if(n-t<110)return;t=n;sample('tipos',.22,.9+Math.random()*.3)},true)}
  /* trayectoria: el pestillo del cajón al abrir una entrada */
  addEventListener('click',e=>{if(activo()&&e.target.closest&&e.target.closest('#experiencia .tl-r,#formacion .tl-r'))sample('cajon',.35)},true);
  /* contacto: al copiar el correo, el telégrafo golpea en morse  ·-··  */
