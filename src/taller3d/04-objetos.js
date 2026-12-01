@@ -54,9 +54,12 @@ function pencil(col=0xe0a526,L=4){const g=new T.Group(),y=.15,k=col.toString(16)
  [-.06,0,.06].forEach(d=>{const r=new T.Mesh(new T.TorusGeometry(.152,.012,6,24),steel);r.rotation.y=Math.PI/2;r.position.set(-L/2-.16+d,y,0);g.add(r)});
  const tip=new T.Mesh(new T.SphereGeometry(.148,24,12,0,TAU,0,Math.PI/2),M(0xd9776e,.85));tip.rotation.z=Math.PI/2;tip.position.set(-L/2-.52,y,0);tip.scale.y=.45;g.add(tip);
  return g}
-function mug(col=0xe9e2d3){const pts=[[0,0],[.74,0],[.8,.06],[.8,1.5],[.72,1.5],[.72,.14],[0,.14]].map(([x,y])=>new T.Vector2(x,y)),mat=M(col,.32,0,{side:T.DoubleSide});
- const g=grp(new T.Mesh(new T.LatheGeometry(pts,40),mat)),h=new T.Mesh(new T.TorusGeometry(.38,.09,12,24,Math.PI),mat);h.rotation.z=-Math.PI/2;h.position.set(.8,.8,0);g.add(h);
- const cf=new T.Mesh(new T.CircleGeometry(.72,32),M(0x3b2312,.12));cf.rotation.x=-Math.PI/2;cf.position.y=1.22;g.add(cf);return g}
+/* taza: pie con canto, pared con grosor, borde redondeado y asa curva de verdad (tubo sobre una curva) */
+function mug(col=0xe9e2d3){const pts=[[0,0],[.68,0],[.75,.02],[.79,.07],[.8,.18],[.8,1.42],[.795,1.47],[.77,1.5],[.74,1.5],[.715,1.47],[.71,1.4],[.71,.22],[.67,.16],[0,.15]].map(([x,y])=>new T.Vector2(x,y)),mat=M(col,.32,0,{side:T.DoubleSide});
+ const g=grp(new T.Mesh(new T.LatheGeometry(pts,40),mat));
+ const cv=new T.CatmullRomCurve3([[.76,1.2,0],[1.08,1.18,0],[1.2,.92,0],[1.14,.6,0],[.95,.46,0],[.76,.44,0]].map(([x,y,z])=>new T.Vector3(x,y,z)));
+ const h=new T.Mesh(new T.TubeGeometry(cv,40,.085,12,false),mat);h.scale.z=1.15;g.add(h);
+ const cf=new T.Mesh(new T.CircleGeometry(.71,40),M(0x3b2312,.08));cf.rotation.x=-Math.PI/2;cf.position.y=1.24;g.add(cf);return g}
 function sheet(w,h,map,curl=.08,lift=.02){const geo=new T.PlaneGeometry(w,h,14,1);geo.rotateX(-Math.PI/2);const p=geo.attributes.position;
  for(let i=0;i<p.count;i++){const x=p.getX(i)/(w/2);p.setY(i,curl*x*x*x*x+lift)}geo.computeVertexNormals();
  return grp(new T.Mesh(geo,M(0xffffff,.92,0,{map,side:T.DoubleSide})))}
@@ -136,10 +139,23 @@ const blueTex=tex(1024,780,(g,w,h)=>{g.fillStyle='#34506b';g.fillRect(0,0,w,h);f
 put(HC,sheet(8.6,6.6,blueTex,0,.018),0,0,.04,false);
 const casTex=tex(512,320,(g,w,h)=>{g.fillStyle='#2b2b2b';g.fillRect(0,0,w,h);g.fillStyle='#efe3c4';g.fillRect(30,24,w-60,170);g.fillStyle='#c8211f';g.fillRect(30,24,w-60,22);g.fillStyle='#2a1c0f';g.font=`italic 44px ${F.s}`;g.fillText('Mix · 1989',56,112);
  g.font=`20px ${F.m}`;g.fillText('LADO A',56,160);[[150,236],[w-150,236]].forEach(([x,y])=>{g.fillStyle='#111';g.beginPath();g.arc(x,y,44,0,TAU);g.fill();g.fillStyle='#ddd';g.beginPath();g.arc(x,y,18,0,TAU);g.fill();g.fillStyle='#111';for(let i=0;i<6;i++){const a=i/6*TAU;g.fillRect(x+Math.cos(a)*12-3,y+Math.sin(a)*12-3,6,6)}});g.fillStyle='#4a3a2a';g.fillRect(200,220,w-400,34)});
-const cassette=()=>grp(box(1.9,.2,1.2,M(0x2b2b2b,.4)),topPlane(1.9,1.2,casTex,.205));
+/* cassette: carcasa redondeada, etiqueta, ventana ahumada, 5 tornillos y las ranuras del canto */
+const CAS_SCREW=M(0xb9bec4,.3,.9),CAS_WIN=M(0x111111,.05,0,{transparent:true,opacity:.55});
+const cassette=()=>{const g=grp(box(1.9,.2,1.2,M(0x2b2b2b,.4)),topPlane(1.84,1.14,casTex,.205));
+ const win=new T.Mesh(new T.PlaneGeometry(.7,.2),CAS_WIN);win.rotation.x=-Math.PI/2;win.position.set(0,.208,.12);win.userData.ns=true;g.add(win);
+ [[-.86,-.52],[.86,-.52],[-.86,.52],[.86,.52],[0,.5]].forEach(([x,z])=>{const s=new T.Mesh(new T.CylinderGeometry(.035,.035,.02,12),CAS_SCREW);s.position.set(x,.212,z);g.add(s)});
+ for(let i=0;i<5;i++){const r=new T.Mesh(new T.BoxGeometry(.03,.07,.04),M(0x1a1a1a,.6));r.position.set(-.35+i*.175,.1,.6);g.add(r)}
+ return g};
 put(HC,cassette(),-3.4,3.6,.5);{const c2=cassette();c2.children.forEach(m=>m.position.y+=.21);put(HC,c2,-3.3,3.7,.3)}
-{const oil=new T.Group(),pts=[[0,0],[.62,0],[.66,.1],[.5,.75],[.18,.95],[0,.95]].map(([x,y])=>new T.Vector2(x,y));oil.add(new T.Mesh(new T.LatheGeometry(pts,28),M(0x8e1f1a,.45,.4)));
- const sp=new T.Mesh(new T.CylinderGeometry(.03,.08,1.2,10),M(0xc9973f,.3,.9));sp.position.set(.32,1.25,0);sp.rotation.z=-.6;oil.add(sp);oil.scale.setScalar(.72);put(HC,oil,5.4,2.3)}
+/* aceitera de taller: lata con costuras, cuello cónico, tapa, pico afinado con punta de latón y palanca de bombeo */
+{const oil=new T.Group(),red=M(0x8e1f1a,.45,.4),br=M(0xc9973f,.3,.9),pts=[[0,0],[.6,0],[.645,.03],[.66,.08],[.66,.5],[.645,.545],[.52,.76],[.27,.9],[.21,.93],[.2,.98],[0,.98]].map(([x,y])=>new T.Vector2(x,y));
+ oil.add(new T.Mesh(new T.LatheGeometry(pts,28),red));
+ [.08,.5].forEach(y=>{const s=new T.Mesh(new T.TorusGeometry(.66,.018,6,48),red);s.rotation.x=Math.PI/2;s.position.y=y;oil.add(s)});
+ const cap=new T.Mesh(new T.CylinderGeometry(.21,.22,.12,24),br);cap.position.y=1.03;oil.add(cap);
+ const sp=new T.Mesh(new T.CylinderGeometry(.022,.075,1.25,16),br);sp.position.set(.36,1.4,0);sp.rotation.z=-.62;oil.add(sp);
+ const tip=new T.Mesh(new T.SphereGeometry(.03,12,8),br);tip.position.set(.72,1.92,0);oil.add(tip);
+ const lev=new T.Mesh(new T.BoxGeometry(.5,.05,.14),br);lev.position.set(-.38,1.02,0);lev.rotation.z=.32;oil.add(lev);
+ oil.scale.setScalar(.72);put(HC,oil,5.4,2.3)}
 const gz=put(HC,sheet(3.5,4.5,gacetaTex,.12,.07),-1.4,-.8,.16);
 const g1=gear(1.7,16),g2=gear(.95,9);put(HC,g1,2.2,-2.3);put(HC,g2,2.2+1.62,-2.3+1.72,.18);spinners.push([g1,1],[g2,-16/9]);
 const cmp=compass();put(HC,cmp,-2.5,2.5,.3);needles.push(cmp);
@@ -377,8 +393,13 @@ put(FO,sheet(3.8,2.75,certTex,.06),2.3,.6,.18);const seal=grp(new T.Mesh(new T.C
 shot('#formacion',FO,{az:.3,el:.95,d:8,fy:0});
 /* --- 07 · Orden de trabajo: sello de goma --- */
 const OR=cluster(51,3);
-{const st=new T.Group(),wood=M(0x8a5a2b,.55),ink=M(0x9e1b1b,.5);const knob=new T.Mesh(new T.SphereGeometry(.42,24,16),wood),neck=new T.Mesh(new T.CylinderGeometry(.16,.22,.75,18),wood);
- neck.position.y=.9;knob.position.y=1.48;knob.scale.y=.85;st.add(box(1.5,.32,1.0,wood,.36),box(1.4,.12,.9,ink,.08),neck,knob);put(OR,st,.6,-.3,.4)}
+/* sello de goma: mango torneado (perfil con anillos), virola metálica, base de madera y etiqueta "APROBADO" */
+{const st=new T.Group(),wood=M(0x8a5a2b,.55),ink=M(0x9e1b1b,.5);
+ const prof=[[0,0],[.2,0],[.2,.06],[.15,.1],[.14,.34],[.17,.38],[.17,.42],[.13,.47],[.16,.6],[.3,.72],[.4,.84],[.41,.92],[.36,1.0],[.2,1.06],[0,1.08]].map(([x,y])=>new T.Vector2(x,y));
+ const hd=new T.Mesh(new T.LatheGeometry(prof,32),wood);hd.position.y=.52;
+ const fer=new T.Mesh(new T.CylinderGeometry(.235,.235,.1,32),steel);fer.position.y=.55;
+ const lab=new T.Mesh(new T.PlaneGeometry(1.1,.62),M(0xffffff,.8,0,{map:tex(256,140,(g,w,h)=>{g.fillStyle='#f3e6c9';g.fillRect(0,0,w,h);g.strokeStyle='#9e1b1b';g.lineWidth=6;g.strokeRect(10,10,w-20,h-20);g.fillStyle='#9e1b1b';g.font=`34px ${F.m}`;g.textAlign='center';g.textBaseline='middle';g.fillText('APROBADO',w/2,h/2+2)})}));lab.rotation.x=-Math.PI/2;lab.position.y=.525;
+ st.add(box(1.5,.32,1.0,wood,.36),box(1.4,.12,.9,ink,.08),fer,hd,lab);put(OR,st,.6,-.3,.4)}
 put(OR,grp(box(2.0,.16,1.3,dark),topPlane(1.8,1.1,tex(64,64,(g,w)=>{g.fillStyle='#6e1712';g.fillRect(0,0,w,w);noise(g,w,w,600,.2)}),.165)),1.9,-1.7,-.2);
 put(OR,sheet(1.35,2.5,receiptTex,.05),2.7,1.1,-.2);
 shot('#orden',OR,{az:-.35,el:.8,d:6.6,fy:.5});

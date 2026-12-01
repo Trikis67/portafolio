@@ -1,5 +1,5 @@
 /* Utilería propia de cada mundo en cada capítulo */
-import { T, TAU } from './01-escena.js';
+import { T, TAU, lite } from './01-escena.js';
 import { F, M, cream, ext, grp, paper, rnd, steel, tex } from './02-materiales.js';
 import { AB, CT, EX, FO, OR, PA, PB, PO, PR, SK, SV, XO, XS, adminTex, bountyTex, box, cactus, canTex, cardTex, cdDisc, certTex, clapTex, crtGrp, envTex, floppyTex, gacetaTex, horseshoe, keyTex, keyboard, lasso, leds, mug, pcbTex, pencil, put, rbox, receiptTex, sheet, sheriffStar, shopTex, spinners, stripeTex, termTex, ticketTex, topPlane } from './04-objetos.js';
 /* ---------- cada mundo viste los capítulos: utilería propia y materiales recoloreados ---------- */
@@ -82,7 +82,7 @@ const BUILD={
    for(let i=0;i<9;i++){const c=new T.Mesh(new T.PlaneGeometry(2.0,1.25),M(0xffffff,.8,0,{map:i===8?lbl('PANEL\nADMIN','#f6efdd','#2a1c0f',`34px ${F.m}`,256,160):cream.map||null,color:0xf6efdd,side:T.DoubleSide}));c.position.set(0,.7,-1.2+i*.3);c.rotation.x=-.18;b.add(c)}
    const tab=box(.5,.18,.04,M(0xc9973f,.3,.9),1.05);tab.position.z=1.5;b.add(tab);put(g,b,0,0,.25);return b},
   SK:g=>{let m;['JS','RS','PY','JV','</>','CSS'].forEach((t,i)=>{const k=new T.Group();k.add(cyl(.06,.06,.55,steel,.28));const top=cyl(.42,.42,.08,M(0x141210,.4),.6);k.add(top);
-   const face=new T.Mesh(new T.CircleGeometry(.36,28),M(0xffffff,.5,0,{map:lbl(t,'#141210','#f2ead6',`${t.length>2?38:52}px ${F.m}`,128,128)}));face.rotation.x=-Math.PI/2;face.position.y=.645;const ring=new T.Mesh(new T.TorusGeometry(.42,.035,8,32),M(0xd5d9de,.2,.95));ring.rotation.x=Math.PI/2;ring.position.y=.63;k.add(face,ring);
+   const face=new T.Mesh(new T.CircleGeometry(.36,28),M(0xffffff,.5,0,{map:lbl(t,'#141210','#f2ead6',`${t.length>2?38:52}px ${F.m}`,128,128)}));face.rotation.x=-Math.PI/2;face.position.y=.645;const ring=new T.Mesh(new T.TorusGeometry(.42,.035,8,32),M(0xd5d9de,.2,.95));ring.rotation.x=Math.PI/2;ring.position.y=.63;k.add(face,ring);if(!lite){const lev=new T.Mesh(new T.BoxGeometry(.07,.05,1.1),steel);lev.position.set(0,.12,.6);lev.rotation.x=-.12;const sk=new T.Mesh(new T.CylinderGeometry(.4,.4,.05,32,1,true),M(0x2a2622,.45,.6,{side:T.DoubleSide}));sk.position.y=.575;k.add(lev,sk)}
    const o=put(g,k,-1.4+(i%3)*1.35,-.7+(i/3|0)*1.4+(i%2)*.2,rnd(-.3,.3));m=m||o});return m},
   AB:g=>{const mg=mug(0xf3efe6);const rim=new T.Mesh(new T.TorusGeometry(.78,.035,8,40),M(0x1f4f8a,.4));rim.rotation.x=Math.PI/2;rim.position.y=1.5;mg.add(rim);[0,1].forEach(i=>{const ch=new T.Mesh(new T.CircleGeometry(.06,10),M(0x1d1a17,.6));ch.position.set(.55+i*.1,.5+i*.4,.58);ch.rotation.y=.8;mg.add(ch)});put(g,mg,0,0);put(g,pencil(0x3f6f8f,3.4),-2.3,.8,-.5);put(g,sheet(2.2,2.9,gacetaTex,.08,.03),1.9,-.5,-.3);return mg},
   XS:g=>{const r=new T.Group(),wd=M(0x4a2c14,.55);r.scale.setScalar(.72);r.add(box(3.0,1.8,1.4,wd,.9));const gr=new T.Mesh(new T.PlaneGeometry(1.5,1.2),M(0xffffff,.9,0,{map:tex(128,128,(x,w)=>{x.fillStyle='#c9b48a';x.fillRect(0,0,w,w);x.strokeStyle='rgba(60,40,20,.35)';for(let i=0;i<w;i+=4){x.beginPath();x.moveTo(i,0);x.lineTo(i,w);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(w,i);x.stroke()}})}));gr.position.set(-.55,.95,.71);
