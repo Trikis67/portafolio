@@ -16,7 +16,7 @@ const loadJS=u=>new Promise((ok,ko)=>{const s=document.createElement('script');s
 /* Lenis: rueda/trackpad con inercia; se apaga si el sistema pide menos movimiento. Si no carga, queda el scroll nativo */
 if(!touch&&!still)loadJS('https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js').then(()=>{if(typeof Lenis==='undefined')return;
  G.lenis=new Lenis({autoRaf:false,lerp:.1,wheelMultiplier:1,anchors:true,allowNestedScroll:true,
-  virtualScroll:e=>!(e.event&&e.event.ctrlKey)&&!H.classList.contains('bb')&&!document.body.classList.contains('doomon')});   /* durante el Big Bang y el Doom, scroll nativo */
+  virtualScroll:e=>!(e.event&&e.event.ctrlKey)&&!H.classList.contains('bb')&&!document.body.classList.contains('doomon')&&!H.classList.contains('visor-on')});   /* durante el Big Bang y el Doom, scroll nativo */
  matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change',e=>{if(e.matches&&G.lenis){G.lenis.destroy();G.lenis=null}})}).catch(()=>{});
 if(!touch&&!lite&&R.capabilities.isWebGL2!==false){
  /* los pases de r128 como módulos (antes se cargaban de un CDN sobre el THREE global); solo se descargan aquí */

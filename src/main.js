@@ -11,6 +11,7 @@ import './app/sonido.js';
 import { cargarTaller } from './taller3d/cargar.js';
 import './app/prensa.js';
 import './app/proyectos.js';
+import './app/visor.js';
 import './app/bolsillo.js';
 import './app/hora.js';
 
