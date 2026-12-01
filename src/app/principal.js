@@ -74,9 +74,9 @@ function loveOn(){const o=$('#lo');o.classList.add('on');setTimeout(()=>{setThem
  const nh=LITE?14:30;for(let i=0;i<nh;i++)setTimeout(()=>{const h=document.createElement('div');h.className='hp';h.textContent='❤️';h.style.left=Math.random()*100+'vw';h.style.animationDuration=3+Math.random()*2+'s';document.body.append(h);setTimeout(()=>h.remove(),5e3)},i*150)},1000)}
 
 /* Formulario de contacto */
-(function(){const n=$('#cfn'),m=$('#cfm'),txt=()=>`Hola Gabriel, soy ${n.value.trim()||'(sin nombre)'}. ${m.value.trim()||'Vi tu portafolio y me gustaría conversar.'}`;
+(function(){const n=$('#cfn'),m=$('#cfm');if(n&&m){const txt=()=>`Hola Gabriel, soy ${n.value.trim()||'(sin nombre)'}. ${m.value.trim()||'Vi tu portafolio y me gustaría conversar.'}`;
  $('#cfw').onclick=()=>window.open('https://wa.me/50234405335?text='+encodeURIComponent(txt()),'_blank','noopener');
- $('#cfe').onclick=()=>{location.href='mailto:gabrielsolis8002@icloud.com?subject='+encodeURIComponent('Contacto desde tu portafolio')+'&body='+encodeURIComponent(txt())};
+ $('#cfe').onclick=()=>{location.href='mailto:gabrielsolis8002@icloud.com?subject='+encodeURIComponent('Contacto desde tu portafolio')+'&body='+encodeURIComponent(txt())}}
  $('#cpy').onclick=async()=>{try{await navigator.clipboard.writeText('gabrielsolis8002@icloud.com');toast('Correo copiado ✔')}catch(e){toast('No se pudo copiar')}}})();
 
 /* Terminal */

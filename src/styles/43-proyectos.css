@@ -71,3 +71,19 @@
  #projects .pc.prj .prj-mas{grid-area:nota}
  #projects .pc.prj.pjc{grid-template-areas:"ante" "titulo" "resumen" "enlaces";grid-template-columns:1fr}
 }
+/* Computadora con ratón: cada recorte en reposo muestra solo foto pequeña, antetítulo y titular; al pasar el cursor
+   (o al llegar con el teclado) se expande: la foto crece y pasa a color, y aparecen resumen, etiquetas, enlaces y nota. */
+@media(min-width:761px) and (hover:hover){
+ #projects .pc.prj{grid-template-columns:minmax(0,26%) minmax(0,1fr);transition:grid-template-columns .45s cubic-bezier(.23,1,.32,1),box-shadow .3s,translate .3s}
+ #projects .pc.prj .prj-l,#projects .pc.prj .prj-t>.prj-tags,#projects .pc.prj .row,#projects .pc.prj .prj-mas{max-height:0;opacity:0;overflow:hidden;margin-top:0!important;margin-bottom:0!important;transition:max-height .45s cubic-bezier(.23,1,.32,1),opacity .3s .05s}
+ #projects .pc.prj .prensa figcaption{max-height:0;opacity:0;overflow:hidden;margin:0;padding:0;border:0;transition:max-height .45s,opacity .3s}
+ #projects .pc.prj .prensa{margin-bottom:0}
+ #projects .pc.prj:is(:hover,:focus-within){grid-template-columns:minmax(0,46%) minmax(0,1fr);translate:0 -2px;box-shadow:8px 10px 0 rgb(0 0 0/.12)}
+ #projects .pc.prj:is(:hover,:focus-within) :is(.prj-l,.prj-t>.prj-tags,.row,.prj-mas){max-height:900px;opacity:1}
+ #projects .pc.prj:is(:hover,:focus-within) .prj-l{margin:0 0 10px!important}
+ #projects .pc.prj:is(:hover,:focus-within) .prensa{margin-bottom:12px}
+ #projects .pc.prj:is(:hover,:focus-within) .prensa figcaption{max-height:40px;opacity:1;margin-top:8px;padding-top:6px;border-top:1.5px solid var(--ink)}
+ /* pista para quien llega: el recorte se abre al pasar el cursor */
+ #projects .proy-carril::before{content:"Pasa el cursor sobre un recorte para abrirlo";display:block;font:10.5px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:-6px 0 2px}
+}
+@media(min-width:761px) and (hover:hover) and (prefers-reduced-motion:reduce){#projects .pc.prj,#projects .pc.prj *{transition:none!important}}
