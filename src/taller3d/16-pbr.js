@@ -2,7 +2,7 @@
    Carga progresiva: primero se ve el taller de siempre; cuando llegan las texturas, cada material gana relieve (normal)
    y rugosidad reales, sin cambiar su color (cada mundo conserva su paleta).
    Texturas CC0 en WebP: madera "Oak Veneer 01", metal "Metal Plate", cuero "Brown Leather" (Poly Haven) y papel
-   "Paper 003" (ambientCG). HDRI "Art Studio" 1k (Poly Haven), solo en escritorio. */
+   "Paper 003" (ambientCG). HDRI "Art Studio" (Poly Haven) reducido a 512 px con su rango HDR (419 KB), solo en escritorio. */
 import { R, S, T, lite, touch } from './01-escena.js';
 import { deskMat } from './03-mesa.js';
 
@@ -48,7 +48,7 @@ async function materiales() {
 async function entornoHDRI() {
   if (ligero) return;
   const { HDRLoader } = await import('three/examples/jsm/loaders/HDRLoader.js');
-  new HDRLoader().load(`${BASE}hdri/art_studio_1k.hdr`, hdr => {
+  new HDRLoader().load(`${BASE}hdri/art_studio_512.hdr`, hdr => {
     const pm = new T.PMREMGenerator(R), viejo = S.environment;
     S.environment = pm.fromEquirectangular(hdr).texture;
     hdr.dispose(); pm.dispose(); if (viejo) viejo.dispose();
@@ -56,4 +56,6 @@ async function entornoHDRI() {
 }
 
 /* después de que el taller ya se dibujó al menos una vez */
-requestAnimationFrame(() => setTimeout(() => { materiales().catch(() => {}); entornoHDRI().catch(() => {}); }, 400));
+/* cuando el navegador queda libre: no compite con la primera pintura ni con la intro */
+const libre = window.requestIdleCallback || (f => setTimeout(f, 1200));
+requestAnimationFrame(() => libre(() => { materiales().catch(() => {}); entornoHDRI().catch(() => {}); }, { timeout: 4000 }));
