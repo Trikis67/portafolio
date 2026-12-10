@@ -26,6 +26,8 @@ function partirTitulares() {
       });
     };
     envolver(h); h.classList.add('partido');
+    /* cuando terminan de entrar las palabras, una sola luz de metal recorre la frase completa (como el barrido de la medalla) */
+    setTimeout(() => h.classList.add('brillo-unico'), 900 + i * 55);
   });
 }
 
@@ -36,7 +38,7 @@ function contar() {
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return; io.disconnect();
       const t0 = performance.now(), dur = 1400;
-      const paso = t => { const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 4); dd.textContent = pre + Math.round(fin * ease) + post; if (k < 1) requestAnimationFrame(paso); };
+      const paso = t => { const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 4); dd.textContent = pre + Math.round(fin * ease) + post; if (k < 1) requestAnimationFrame(paso); else dd.classList.add('acunada'); };   /* al terminar, la cifra queda "acuñada" con un brillo */
       requestAnimationFrame(paso);
     });
     io.observe(dd);
@@ -50,13 +52,12 @@ function avance() {
   addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(poner); } }, { passive: true }); poner();
 }
 
-/* números grandes de fondo (parallax) y línea de la trayectoria que se llena; un solo manejador de scroll por cuadro */
+/* línea de la trayectoria que se llena al bajar; un solo manejador de scroll por cuadro */
 function alBajar() {
-  const secciones = $$('.seccion[data-num]'), linea = $('.linea'), pasos = linea ? $$('li', linea) : [];
+  const linea = $('.linea'), pasos = linea ? $$('li', linea) : [];
   let pend = false;
   const poner = () => {
     pend = false; const H = innerHeight;
-    secciones.forEach(s => { const r = s.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) return; s.style.setProperty('--py', (-r.top * 0.12).toFixed(1) + 'px'); });
     if (linea) {
       const r = linea.getBoundingClientRect(), k = Math.min(1, Math.max(0, (H * 0.62 - r.top) / r.height));
       linea.style.setProperty('--llena', k.toFixed(3));

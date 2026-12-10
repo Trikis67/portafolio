@@ -637,3 +637,62 @@ h1{max-width:7.6em}
 .menu a{padding:12px 0;margin:-12px 0}
 .pie nav a{padding:10px 2px;margin:-10px -2px}
 .menu a.activa::after,.menu a::after{bottom:6px}
+
+/* ==========================================================
+   Casa de moneda · funciones gráficas nuevas (sobre las mejoras del plan)
+   ========================================================== */
+
+/* 1. titular: una sola luz de metal recorre la frase completa al terminar de entrar.
+   background-attachment:fixed hace que todas las palabras compartan el mismo degradado (una sola luz continua) */
+@keyframes barrido-titulo{from{background-position:100% 0}to{background-position:0 0}}
+html.js:not(.quieto) .inicio h1.partido.brillo-unico .pal{
+ background:linear-gradient(100deg,var(--texto) 0 40%,var(--m1) 46%,var(--m2) 50%,var(--m3) 53%,var(--texto) 60% 100%);
+ background-size:320% 100%;background-attachment:fixed;-webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:barrido-titulo 1.8s var(--curva) both;transform:none}
+
+/* 2. cifras: al terminar de contar quedan "acuñadas" con un destello de metal */
+@keyframes acunar{from{background-position:100% 0}to{background-position:0 0}}
+html:not(.quieto) .cifras dd.acunada{background:linear-gradient(100deg,var(--texto) 0 40%,var(--m1) 47%,var(--m2) 50%,var(--texto) 58% 100%);background-size:320% 100%;
+ -webkit-background-clip:text;background-clip:text;color:transparent;animation:acunar 1.2s var(--curva) both}
+
+/* 3. transición entre secciones: banda grabada que se traza de izquierda a derecha y luz que se enciende arriba */
+.banda{position:relative;z-index:1;height:34px;width:min(var(--ancho),calc(100% - 2 * var(--lado)));margin:0 auto;opacity:.55;
+ background:linear-gradient(90deg,transparent,var(--m3) 12%,var(--m1) 50%,var(--m3) 88%,transparent);
+ -webkit-mask:var(--banda) center/100% 100% no-repeat;mask:var(--banda) center/100% 100% no-repeat}
+html.js:not(.quieto) .banda{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s var(--curva)}
+html.js:not(.quieto) .banda.en-vista{clip-path:inset(0 0 0 0)}
+main>.seccion::before{content:"";position:absolute;left:0;right:0;top:0;height:min(70%,520px);z-index:0;pointer-events:none;
+ background:radial-gradient(55% 100% at 50% 0%,color-mix(in srgb,var(--m2) 9%,transparent),transparent 72%);opacity:0;transition:opacity 1.4s var(--curva)}
+main>.seccion.en-vista::before,html.quieto main>.seccion::before{opacity:1}
+
+/* 4. brillo en los bordes: una luz cruza el borde de la tarjeta al pasar el cursor (borde de 1 px, recortado con máscara) */
+@keyframes luz-borde{from{background-position:180% 0}to{background-position:-80% 0}}
+.proy::after,.tec::after,.cotizar::after{content:"";display:block;position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;opacity:0;
+ background:linear-gradient(115deg,transparent 35%,color-mix(in srgb,var(--m1) 85%,transparent) 50%,transparent 65%) 180% 0/260% 100% no-repeat;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.tec{position:relative}
+@media (hover:hover){
+ .proy:hover::after,.tec:hover::after{opacity:1;animation:luz-borde .9s var(--curva) both}
+ /* botones: se elevan 1 px y el borde se aclara; el de metal deja pasar un reflejo */
+ .boton:hover{transform:translateY(-1px)}
+ .boton.borde:hover{border-color:color-mix(in srgb,var(--m2) 70%,var(--borde-control));color:var(--texto)}
+ .boton:not(.borde)::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255 / .5) 50%,transparent 65%);transform:translateX(-120%)}
+ .boton:not(.borde):hover::before{transform:translateX(120%);transition:transform .7s var(--curva)}
+}
+.boton:active{transform:scale(.97)}
+/* el cotizador conserva su brillo que da la vuelta; su luz de borde se queda apagada */
+.cotizar::after{display:none}
+
+/* 5. enlaces dentro del texto: el subrayado entra desde la izquierda */
+:is(.sec-txt,.servicios p,.con-gh,.pie-legal,.vs-info p) a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat,linear-gradient(var(--borde-control),var(--borde-control)) 0 100%/100% 1px no-repeat;padding-bottom:1px;transition:background-size .35s var(--curva)}
+:is(.sec-txt,.servicios p,.con-gh,.pie-legal,.vs-info p) a:hover{background-size:100% 1px,100% 1px}
+
+/* 6. firma del pie grabada a buril: el nombre se rellena con líneas finas de metal */
+.pie-firma{background:repeating-linear-gradient(-12deg,color-mix(in srgb,var(--m2) 55%,transparent) 0 1px,transparent 1px 4px);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ -webkit-mask:linear-gradient(180deg,#000 30%,transparent 95%);mask:linear-gradient(180deg,#000 30%,transparent 95%);opacity:.6}
+
+@media (prefers-reduced-motion:reduce){
+ .proy:hover::after,.tec:hover::after{animation:none;opacity:0}
+ .boton:not(.borde):hover::before{transition:none;transform:translateX(-120%)}
+}
