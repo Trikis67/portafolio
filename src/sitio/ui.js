@@ -48,7 +48,9 @@ function hora() {
 /* los bloques marcados .aparece suben y se hacen visibles al entrar en pantalla */
 function aparecer() {
   $$('.inicio .aparece').forEach((e, i) => e.style.setProperty('--i', i));
-  $$('.sec-cab,.proy,.servicios li,.cotizar,.pasos li,.yo-txt,.bloque,.tec-grupo,.contacto .ancho>*').forEach(e => e.classList.add('aparece'));
+  /* solo las listas entran escalonadas (proyectos, servicios, pasos, stack); títulos y párrafos ya están ahí */
+  $$('.proy,.servicios li,.pasos li,.tec-grupo').forEach(e => e.classList.add('aparece'));
+  ['.proy', '.servicios li'].forEach(sel => $$(sel).forEach((e, i) => e.style.setProperty('--n', i)));
   if (quieto || !('IntersectionObserver' in window)) { $$('.aparece').forEach(e => e.classList.add('dentro')); return; }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('dentro'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.aparece').forEach(e => io.observe(e));

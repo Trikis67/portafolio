@@ -30,5 +30,5 @@ Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then
   setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(arrancar, { timeout: 600 }) : arrancar()), 700));
 
 /* Firma para quien abra la consola (F12) */
-console.log('%cGabriel Solís%c · trikis.nl\nHecho a mano en Guatemala. ¿Buscas a alguien para tu proyecto? gabrielsolis8002@icloud.com',
-  'font:600 20px Georgia,serif;color:#e8a33d', 'font:13px system-ui;color:#b3a690');
+console.log('%cTrikis%c · Luis Gabriel Solís García · trikis.nl\n© 2026 Todos los derechos reservados. Diseño, código y 3D propios: no se permite copiarlos sin permiso escrito.\n¿Buscas a alguien para tu proyecto? gabrielsolis8002@icloud.com',
+  'font:600 22px Georgia,serif;color:#e6b05c', 'font:13px system-ui;color:#b3a690');

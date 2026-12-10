@@ -44,10 +44,25 @@ export function iniciarVisor() {
     $('.proy-a', dlg).replaceChildren(...$$('.proy-a a', p).map(a => a.cloneNode(true)));
     $('.vs-n', dlg).textContent = `${act + 1} / ${proys.length}`;
   };
-  const abrir = i => { origen = document.activeElement; pintar(i); H.classList.add('visor-on'); dlg.showModal(); $('.vs-x', dlg).focus(); };
+  /* se abre "desde" la tarjeta tocada: el punto de origen de la animación es el centro de esa imagen */
+  const abrir = i => {
+    origen = document.activeElement; pintar(i); H.classList.add('visor-on'); dlg.showModal();
+    const r = $('.proy-media', proys[i]).getBoundingClientRect(), d = dlg.getBoundingClientRect();
+    dlg.style.transformOrigin = `${r.left + r.width / 2 - d.left}px ${r.top + r.height / 2 - d.top}px`;
+    dlg.classList.remove('sale'); dlg.classList.add('entra'); $('.vs-x', dlg).focus();
+  };
+  /* cierre breve (160 ms) antes de quitarlo de verdad */
+  let cerrando = false;
+  const cerrar = () => {
+    if (!dlg.open || cerrando) return;
+    if (quieto) return dlg.close();
+    cerrando = true; dlg.classList.remove('entra'); dlg.classList.add('sale');
+    setTimeout(() => { cerrando = false; dlg.classList.remove('sale'); dlg.close(); }, 160);
+  };
+  dlg.addEventListener('cancel', e => { e.preventDefault(); cerrar(); });   /* Esc */
   dlg.addEventListener('close', () => { H.classList.remove('visor-on'); media.replaceChildren(); origen?.focus?.({ preventScroll: true }); });
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  $('.vs-x', dlg).addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) cerrar(); });
+  $('.vs-x', dlg).addEventListener('click', cerrar);
   $$('.vs-b', dlg).forEach(b => b.addEventListener('click', () => pintar(act + +b.dataset.d)));
   dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') pintar(act - 1); else if (e.key === 'ArrowRight') pintar(act + 1); });
   proys.forEach((p, i) => $('.proy-media', p).addEventListener('click', () => abrir(i)));
