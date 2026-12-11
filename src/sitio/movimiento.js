@@ -26,8 +26,11 @@ function partirTitulares() {
       });
     };
     envolver(h); h.classList.add('partido');
-    /* cuando terminan de entrar las palabras, una sola luz de metal recorre la frase completa (como el barrido de la medalla) */
-    setTimeout(() => h.classList.add('brillo-unico'), 900 + i * 55);
+    /* ola, no metrónomo: los retrasos se acortan hacia el final (0 → 360 ms con curva de salida) */
+    const pals = [...h.querySelectorAll('.pal')], N = pals.length;
+    pals.forEach((p, n) => { const k = N > 1 ? n / (N - 1) : 0; p.style.setProperty('--d', Math.round(360 * (1 - Math.pow(1 - k, 2))) + 'ms'); });
+    /* la luz de metal cae justo cuando aterriza la última palabra (360 ms + 700 ms) */
+    setTimeout(() => h.classList.add('brillo-unico'), 1080);
   });
 }
 
@@ -70,7 +73,7 @@ function alBajar() {
     }
     secciones.forEach(s => {
       const r = s.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) return;
-      s.style.setProperty('--giro-roseta', (-r.top * 0.04).toFixed(2) + 'deg');
+      const ro = s.querySelector(':scope > .roseta-fondo'); if (ro) ro.style.rotate = (-r.top * 0.04).toFixed(2) + 'deg';
     });
     if (hablemos) {
       const r = hablemos.getBoundingClientRect(), k = Math.min(1, Math.max(0, (H - r.top) / (H * 0.6)));

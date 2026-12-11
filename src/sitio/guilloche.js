@@ -38,6 +38,11 @@ function banda({ ancho = 1200, alto = 40, lineas = 9, ondas = 14, puntos = 600 }
 function transiciones() {
   const secciones = [...document.querySelectorAll('main > .seccion')];
   secciones.forEach(s => { const b = document.createElement('div'); b.className = 'banda'; b.setAttribute('aria-hidden', 'true'); s.before(b); });
+  /* rosetas de fondo como elementos propios: el scroll gira cada una directamente (sin recalcular toda la sección) */
+  ['proyectos', 'servicios', 'sobre-mi', 'stack', 'contacto'].forEach(id => {
+    const s = document.getElementById(id); if (!s) return;
+    const r = document.createElement('div'); r.className = 'roseta-fondo' + (id === 'contacto' ? ' centro' : ''); r.setAttribute('aria-hidden', 'true'); s.prepend(r);
+  });
   if (!('IntersectionObserver' in window)) { document.querySelectorAll('.banda,.seccion').forEach(e => e.classList.add('en-vista')); return; }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('en-vista'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
   document.querySelectorAll('.banda,main > .seccion').forEach(e => io.observe(e));

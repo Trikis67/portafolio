@@ -12,8 +12,18 @@ export function avisar(texto) {
 }
 
 export async function copiar(texto) {
-  try { await navigator.clipboard.writeText(texto); avisar('Correo copiado ✔'); }
-  catch { avisar('No se pudo copiar: ' + texto); }
+  try { await navigator.clipboard.writeText(texto); avisar('Correo copiado ✔'); return true; }
+  catch { avisar('No se pudo copiar: ' + texto); return false; }
+}
+
+/* el botón confirma en su propio lugar: "Copiar" → "Copiado ✓" un momento (mismo ancho, sin empujar nada) */
+function botonCopiar(b) {
+  const original = b.textContent; let t = 0;
+  b.addEventListener('click', async () => {
+    if (!(await copiar(b.dataset.copiar))) return;
+    b.classList.add('copiado'); b.textContent = 'Copiado ✓';
+    clearTimeout(t); t = setTimeout(() => { b.classList.remove('copiado'); b.textContent = original; }, 1600);
+  });
 }
 
 /* cabecera: se vuelve sólida al bajar y marca la sección en pantalla */
@@ -70,5 +80,5 @@ function cotizador() {
 
 export function iniciarUI() {
   cabecera(); hora(); aparecer(); cotizador();
-  $$('[data-copiar]').forEach(b => b.addEventListener('click', () => copiar(b.dataset.copiar)));
+  $$('[data-copiar]').forEach(botonCopiar);
 }

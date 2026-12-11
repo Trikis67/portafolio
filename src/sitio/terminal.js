@@ -9,8 +9,16 @@ export function iniciarTerminal() {
   if (!t) return;
   const historial = []; let pos = 0;
   const linea = (html, c = '') => { const p = document.createElement('p'); p.className = c; p.innerHTML = html; sal.append(p); while (sal.children.length > 80) sal.firstChild.remove(); cuerpo.scrollTop = cuerpo.scrollHeight; };
-  const abrir = () => { t.hidden = false; if (!sal.children.length) linea('Hola 👋 Escribe <b>help</b> para ver los comandos.'); setTimeout(() => inp.focus(), 30); };
-  const cerrar = () => { t.hidden = true; };
+  /* abre desde su botón (abajo a la izquierda) y se cierra más rápido de lo que abre; reabrir a medio cierre lo cancela */
+  let tCierre = 0;
+  const abrir = () => {
+    clearTimeout(tCierre); t.classList.remove('sale'); t.hidden = false; t.classList.add('entra');
+    if (!sal.children.length) linea('Hola 👋 Escribe <b>help</b> para ver los comandos.'); setTimeout(() => inp.focus(), 30);
+  };
+  const cerrar = () => {
+    if (t.hidden) return; t.classList.remove('entra'); t.classList.add('sale');
+    clearTimeout(tCierre); tCierre = setTimeout(() => { t.hidden = true; t.classList.remove('sale'); }, 140);
+  };
   const ir = id => { cerrar(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
 
   const CMD = {

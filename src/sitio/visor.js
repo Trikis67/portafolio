@@ -57,7 +57,7 @@ export function iniciarVisor() {
     if (!dlg.open || cerrando) return;
     if (quieto) return dlg.close();
     cerrando = true; dlg.classList.remove('entra'); dlg.classList.add('sale');
-    setTimeout(() => { cerrando = false; dlg.classList.remove('sale'); dlg.close(); }, 160);
+    setTimeout(() => { cerrando = false; dlg.classList.remove('sale'); H.classList.remove('visor-on'); dlg.close(); }, 160);
   };
   dlg.addEventListener('cancel', e => { e.preventDefault(); cerrar(); });   /* Esc */
   dlg.addEventListener('close', () => { H.classList.remove('visor-on'); media.replaceChildren(); origen?.focus?.({ preventScroll: true }); });

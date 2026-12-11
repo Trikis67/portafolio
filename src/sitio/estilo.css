@@ -43,7 +43,7 @@ em{font-style:italic;color:var(--ambar)}
 /* logo: el perro de metal; solo se descarga el de la paleta activa */
 .marca-logo{width:38px;height:38px;flex:none;background:url(/logo-oro-96.png) center/contain no-repeat;transition:transform .6s var(--curva),filter .4s}
 [data-paleta="plata"] .marca-logo{background-image:url(/logo-plata-96.png)}
-.marca:hover .marca-logo{transform:rotate(-8deg) scale(1.08);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--m2) 55%,transparent))}
+.marca:hover .marca-logo-x{transform:rotate(-8deg) scale(1.08);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--m2) 55%,transparent))}
 .menu{display:flex;gap:26px}.menu a{font:500 14px var(--s);color:var(--suave);text-decoration:none;transition:color .2s;position:relative}
 .menu a:hover,.menu a.activa{color:var(--texto)}
 .menu a.activa::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--ambar)}
@@ -174,7 +174,7 @@ html.visor-on{overflow:hidden}
 .cotizar legend{font:500 12px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);margin-bottom:10px;padding:0}
 .cotizar fieldset label{position:relative}
 .cotizar fieldset input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.cotizar fieldset span{display:inline-block;font:500 14px var(--s);padding:9px 14px;border-radius:99px;border:1px solid var(--linea2);color:var(--suave);transition:all .2s}
+.cotizar fieldset span{display:inline-block;font:500 14px var(--s);padding:9px 14px;border-radius:99px;border:1px solid var(--linea2);color:var(--suave);transition:background-color .2s,border-color .2s,color .2s}
 .cotizar fieldset input:checked+span{background:var(--ambar);border-color:var(--ambar);color:var(--sobre)}
 .cotizar fieldset input:focus-visible+span{outline:2px solid var(--ambar);outline-offset:2px}
 .campo{display:block;margin:4px 0 18px}.campo span{display:block;font:500 12px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);margin-bottom:8px}
@@ -472,7 +472,10 @@ html.js:not(.quieto) .tec-grupo.dentro .tec:is(:hover,.encendida){transform:tran
  .pie-in{flex-direction:column;align-items:flex-start}
  .term{left:12px;bottom:12px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* reducir movimiento = menos y más suave, no cero: fuera desplazamientos y giros; se quedan fundidos y cambios de color */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-iteration-count:1!important;scroll-behavior:auto!important}
+ .boton:hover,.proy:hover,.tec:hover .moneda,.proy:hover .proy-media img,.marca:hover .marca-logo-x{transform:none!important}
+ .escena.aterriza::after,.escena::before{animation:none}}
 
 /* ==========================================================
    Pulido (principios de Emil Kowalski): animaciones cortas y con propósito,
@@ -533,7 +536,7 @@ html.js:not(.quieto) .tec-grupo.dentro .tec:is(:hover,.encendida){transform:none
 /* visor: se abre desde la tarjeta que tocaste y se cierra rápido */
 .visor[open]{animation:none}
 .visor.entra{animation:vs-abre .28s var(--rapida)}
-.visor.sale{animation:vs-cierra .16s ease-in forwards}
+.visor.sale{animation:vs-cierra .16s var(--curva) forwards}
 @keyframes vs-abre{from{opacity:0;transform:scale(.94)}}
 @keyframes vs-cierra{to{opacity:0;transform:scale(.97)}}
 .visor.sale::backdrop{opacity:0;transition:opacity .16s}
@@ -793,3 +796,45 @@ html.js:not(.quieto) .tec .moneda{transition:transform .8s var(--curva) calc(var
 html.js:not(.quieto) .tec-grupo:not(.dentro) .tec .moneda{transform:perspective(500px) rotateY(-110deg) scale(.9)}
 html.js:not(.quieto) .tec-grupo.dentro .tec .moneda{transform:perspective(500px) rotateY(0)}
 @media (hover:hover){html.js:not(.quieto) .tec-grupo.dentro .tec:hover .moneda{transform:perspective(500px) rotateY(0) translateY(-2px);transition-delay:0s}}
+
+/* el logo gira solo con ratón (en táctiles el toque dispara hovers falsos) */
+@media (hover:hover) and (pointer:fine){.marca:hover .marca-logo{transform:rotate(-8deg) scale(1.08);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--m2) 55%,transparent))}}
+
+/* rosetas de fondo como elementos propios (el JS las gira directamente con style.rotate) */
+.con-grabado :is(#proyectos,#servicios,#sobre-mi,#stack)::after,.con-grabado .contacto .ancho::before{display:none}
+.roseta-fondo{position:absolute;top:8%;width:min(78vmin,760px);aspect-ratio:1;z-index:0;pointer-events:none;
+ background:var(--ambar);opacity:.07;-webkit-mask:var(--roseta) center/contain no-repeat;mask:var(--roseta) center/contain no-repeat}
+#proyectos>.roseta-fondo,#sobre-mi>.roseta-fondo{right:calc(-1 * min(30vmin,300px))}
+#servicios>.roseta-fondo,#stack>.roseta-fondo{left:calc(-1 * min(30vmin,300px))}
+.contacto>.roseta-fondo.centro{left:50%;top:50%;width:min(110vmin,980px);translate:-50% -50%;background:var(--metal-grad);opacity:.09;
+ -webkit-mask:var(--roseta-fina) center/contain no-repeat;mask:var(--roseta-fina) center/contain no-repeat}
+
+/* terminal: entra desde su botón (esquina inferior izquierda), sale más rápido */
+.term{transform-origin:0 100%}
+.term.entra{animation:term-entra .2s var(--curva)}
+.term.sale{animation:term-sale .14s var(--curva) forwards}
+@keyframes term-entra{from{opacity:0;transform:scale(.96) translateY(6px)}}
+@keyframes term-sale{to{opacity:0;transform:scale(.97) translateY(4px)}}
+
+/* botón copiar: confirma en su lugar con el mismo ancho */
+#copiar{min-width:7.6em;justify-content:center;transition:color .2s,border-color .2s,transform .16s var(--curva)}
+#copiar.copiado{color:var(--ambar);border-color:var(--ambar)}
+
+@media (prefers-reduced-motion:reduce){
+ @keyframes term-entra{from{opacity:0}}
+ @keyframes term-sale{to{opacity:0}}
+}
+
+/* ==========================================================
+   Coreografía de la portada (skill choreograph de Emil Kowalski)
+   Protagonista: el titular, en ola (retrasos que se acortan, 700 ms). Apoyo: párrafo, botones y enlaces,
+   que se solapan con el final del titular y viajan cada vez menos. Decoración: el estado, solo aparece.
+   ========================================================== */
+@keyframes sube-ola{from{opacity:0;transform:translateY(var(--sube,10px))}to{opacity:1;transform:none}}
+@keyframes solo-aparece{from{opacity:0}}
+html.js:not(.quieto) .inicio .estado{animation:solo-aparece .4s ease both}
+html.js:not(.quieto) .inicio h1.partido .pal{animation:palabra .7s var(--curva) both;animation-delay:var(--d,0ms)}
+html.js:not(.quieto) .inicio .entrada.aparece{--sube:10px;animation:sube-ola .55s var(--curva) .28s both}
+html.js:not(.quieto) .inicio .acciones.aparece{--sube:8px;animation:sube-ola .5s var(--curva) .38s both}
+html.js:not(.quieto) .inicio .probar.aparece{--sube:6px;animation:sube-ola .45s var(--curva) .46s both}
+/* reducir movimiento: todo aparece junto, sin desplazamiento (el estado "quieto" ya lo hace en el HTML) */
