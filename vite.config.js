@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import fs from 'node:fs';
 import path from 'node:path';
 
-/* Une las partes del HTML: <!-- @include src/partials/x.html --> se reemplaza por el archivo (rutas desde la raíz). */
+/* Une las partes del HTML: <!-- @include src/sitio/partes/x.html --> se reemplaza por el archivo (rutas desde la raíz). */
 function incluirPartes() {
   const re = /<!--\s*@include\s+(\S+)\s*-->/g;
   const expandir = (html, n = 0) => {
@@ -13,7 +13,7 @@ function incluirPartes() {
     name: 'incluir-partes',
     transformIndexHtml: { order: 'pre', handler: html => expandir(html) },
     handleHotUpdate({ file, server }) {
-      if (file.replace(/\\/g, '/').includes('/src/partials/')) server.ws.send({ type: 'full-reload' });
+      if (file.replace(/\\/g, '/').includes('/src/sitio/partes/')) server.ws.send({ type: 'full-reload' });
     },
   };
 }

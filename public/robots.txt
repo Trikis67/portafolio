@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /amor/
+
+Sitemap: https://trikis.nl/sitemap.xml

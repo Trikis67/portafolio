@@ -1,9 +1,0 @@
-/* Títulos que se estampan */
-/* ===== TÍTULOS: cada letra se estampa al aparecer ===== */
-.sp .ltw{display:inline-block;white-space:nowrap}
-.sp .ltc{display:inline-block}
-.sp:not(.in) .ltc{opacity:0}
-.sp.in:not(.done) .ltc{animation:chStamp .52s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*26ms)}
-@keyframes chStamp{0%{opacity:0;transform:translateY(-.6em) rotate(var(--r)) scale(1.35)}55%{opacity:1}100%{opacity:1;transform:none}}
-@media(hover:hover) and (pointer:fine){.sp.done:hover .ltc{animation:chWave .55s cubic-bezier(.37,0,.63,1);animation-delay:calc(var(--i)*22ms)}}
-@keyframes chWave{50%{transform:translateY(-.14em) rotate(calc(var(--r)*.4))}}

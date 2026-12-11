@@ -1,78 +1,81 @@
 <!DOCTYPE html>
-<html lang="es" class="bb">
+<!--
+  ████████╗██████╗ ██╗██╗  ██╗██╗███████╗
+  ╚══██╔══╝██╔══██╗██║██║ ██╔╝██║██╔════╝
+     ██║   ██████╔╝██║█████╔╝ ██║███████╗
+     ██║   ██╔══██╗██║██╔═██╗ ██║╚════██║
+     ██║   ██║  ██║██║██║  ██╗██║███████║
+     ╚═╝   ╚═╝  ╚═╝╚═╝╚═╝  ╚═╝╚═╝╚══════╝
+
+  Portafolio de Luis Gabriel Solís García · trikis.nl · Guatemala
+  © 2026 Todos los derechos reservados. Diseño, código, 3D y textos propios:
+  no se permite copiarlos ni reutilizarlos sin permiso escrito.
+  Licencia: https://github.com/Trikis67/portafolio/blob/main/LICENSE
+  ¿Te gustó cómo está hecho? Escríbeme: gabrielsolis8002@icloud.com
+-->
+<html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
-/* Limpieza: quita el service worker de aislamiento (coi-sw.js) si quedó instalado en este navegador. */
-if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>{
- const u=(r.active||r.waiting||r.installing||{}).scriptURL||'';if(u.endsWith('coi-sw.js'))r.unregister()})).catch(()=>{});
-/* Detección de dispositivo: LITE solo en equipos realmente débiles (≤2 núcleos / ≤2 GB) · TOUCH = ajustes ligeros en táctiles */
-(function(){const H=document.documentElement,q=new URLSearchParams(location.search),
- weak=(navigator.hardwareConcurrency||8)<=2||(navigator.deviceMemory||8)<=2,
- touch=matchMedia('(hover:none),(pointer:coarse)').matches;
- let low=weak;if(q.has('lite'))low=true;if(q.has('full'))low=false;   /* ?lite fuerza modo ligero · ?full fuerza modo completo */
- const simple=low&&innerWidth<820;
- window.SIMPLE=simple;window.LITE=low;window.TOUCH=touch;
- if(low)H.classList.add('lite');if(q.has('bolsillo')){H.classList.add('bolsillo');window.BOLSILLO=true}   /* prototipo: edición de bolsillo */
- if(simple)H.classList.add('simple');if(touch)H.classList.add('touch');
- /* La intro (telón de teatro) se muestra una vez por sesión; ?intro la fuerza */
- let seen=false;try{seen=sessionStorage.getItem('gsIntro')==='1'}catch(e){}
- if(low||matchMedia('(prefers-reduced-motion:reduce)').matches||(seen&&!q.has('intro'))){H.classList.remove('bb');H.classList.add('noi')}})();
+/* Antes de pintar (todo instantáneo): táctil, equipo débil (pocos núcleos/memoria o ahorro de datos) y movimiento reducido.
+   La revisión de la tarjeta de video la hace la medalla después, para no frenar la primera pintura.
+   ?lite fuerza el modo ligero y ?full lo quita. amor.js usa window.TOUCH. */
+(function(){var H=document.documentElement,q=new URLSearchParams(location.search),n=navigator,
+ touch=matchMedia('(hover:none),(pointer:coarse)').matches,
+ ahorro=!!(n.connection&&n.connection.saveData),
+ debil=(n.hardwareConcurrency||8)<=2||(n.deviceMemory||8)<=2;
+ var lite=debil||ahorro;if(q.has('lite'))lite=true;if(q.has('full'))lite=false;window.FORZAR_FULL=q.has('full');
+ window.TOUCH=touch;window.LITE=lite;H.classList.add('js');if(touch)H.classList.add('touch');if(lite)H.classList.add('lite');
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)H.classList.add('quieto');
+ /* paleta elegida (antes de pintar, para que no parpadee) */
+ var p=q.get('paleta');try{if(p)localStorage.setItem('paleta',p);else p=localStorage.getItem('paleta')}catch(x){}
+ if(p==='plata')H.dataset.paleta=p})();
 </script>
-<meta name="theme-color" content="#d8c29d"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gabriel Solís — Desarrollador web · Portafolio</title>
-<link rel="icon" type="image/png" sizes="160x160" href="logo-160.png">
-<link rel="apple-touch-icon" href="logo-160.png">
-<link rel="canonical" href="https://trikis.nl/">
-<meta name="description" content="Portafolio de Gabriel Solís, desarrollador web y estudiante de Ingeniería en Ciencias y Sistemas en la USAC (Guatemala): tiendas en línea con pedidos por WhatsApp, herramientas con IA y apps de escritorio.">
+<title>Gabriel Solís — Desarrollador web en Guatemala</title>
+<meta name="description" content="Gabriel Solís, desarrollador web en Guatemala: tiendas en línea con pedido por WhatsApp, herramientas con IA y apps de escritorio. Estudiante de Ingeniería en Ciencias y Sistemas en la USAC.">
 <meta name="author" content="Gabriel Solís">
-<meta property="og:type" content="website"><meta property="og:locale" content="es_GT"><meta property="og:site_name" content="Gabriel Solís · trikis.nl"><meta property="og:title" content="Gabriel Solís — Desarrollador web">
-<meta property="og:description" content="Tiendas en línea, herramientas con IA y apps de escritorio, presentadas en un taller 3D. Estudiante de Ingeniería en Ciencias y Sistemas en la USAC.">
-<meta name="twitter:title" content="Gabriel Solís — Desarrollador web"><meta name="twitter:description" content="Tiendas en línea, herramientas con IA y apps de escritorio, presentadas en un taller 3D.">
-<meta property="og:image" content="https://trikis.nl/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Portada de La Gaceta: Gabriel Solís, desarrollador web · trikis.nl"><meta property="og:url" content="https://trikis.nl/">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://trikis.nl/og-image.png"><meta name="twitter:image:alt" content="Portada de La Gaceta: Gabriel Solís, desarrollador web · trikis.nl">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Luis Gabriel Solís García","alternateName":"Gabriel Solís","url":"https://trikis.nl/","email":"mailto:gabrielsolis8002@icloud.com","jobTitle":"Estudiante de Ingeniería en Ciencias y Sistemas","alumniOf":{"@type":"CollegeOrUniversity","name":"Universidad de San Carlos de Guatemala"},"sameAs":["https://github.com/Trikis67"]}</script>
+<meta name="copyright" content="© 2026 Luis Gabriel Solís García. Todos los derechos reservados.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0a09">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://trikis.nl/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_GT"><meta property="og:site_name" content="Gabriel Solís · trikis.nl">
+<meta property="og:title" content="Gabriel Solís — Desarrollador web en Guatemala">
+<meta property="og:description" content="Construyo tiendas, bots y apps que la gente usa de verdad: un radar de licitaciones con IA, una tienda de perfumes, un optimizador para Windows y un reproductor de música.">
+<meta property="og:url" content="https://trikis.nl/"><meta property="og:image" content="https://trikis.nl/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gabriel Solís, desarrollador web · trikis.nl">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Gabriel Solís — Desarrollador web en Guatemala">
+<meta name="twitter:description" content="Tiendas, bots y apps que la gente usa de verdad."><meta name="twitter:image" content="https://trikis.nl/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+ {"@type":"Person","@id":"https://trikis.nl/#yo","name":"Luis Gabriel Solís García","alternateName":["Gabriel Solís","Trikis"],"url":"https://trikis.nl/","email":"mailto:gabrielsolis8002@icloud.com","jobTitle":"Desarrollador web","homeLocation":{"@type":"Place","name":"Guatemala"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Universidad de San Carlos de Guatemala"},"knowsAbout":["JavaScript","TypeScript","Next.js","Rust","Supabase","Three.js"],"sameAs":["https://github.com/Trikis67"]},
+ {"@type":"WebSite","@id":"https://trikis.nl/#sitio","url":"https://trikis.nl/","name":"Gabriel Solís · trikis.nl","inLanguage":"es","author":{"@id":"https://trikis.nl/#yo"}},
+ {"@type":"ItemList","name":"Proyectos","itemListElement":[
+  {"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Triki Radar","url":"https://radar.trikis.nl","applicationCategory":"BusinessApplication","author":{"@id":"https://trikis.nl/#yo"}}},
+  {"@type":"ListItem","position":2,"item":{"@type":"WebSite","name":"Olorosos","url":"https://trikis67.github.io/perfumes/","author":{"@id":"https://trikis.nl/#yo"}}},
+  {"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"Optimizador para Windows","operatingSystem":"Windows","applicationCategory":"UtilitiesApplication","url":"https://github.com/Trikis67/Optimizador","author":{"@id":"https://trikis.nl/#yo"}}},
+  {"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"Tk Play","operatingSystem":"Windows","applicationCategory":"MultimediaApplication","url":"https://github.com/Trikis67/Tk-Play","author":{"@id":"https://trikis.nl/#yo"}}},
+  {"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"Agenda de citas por WhatsApp","applicationCategory":"BusinessApplication","url":"https://github.com/Trikis67/Agenda-de-citas-por-whatsapp","author":{"@id":"https://trikis.nl/#yo"}}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alfa+Slab+One&family=Rye&family=Sancreek&family=Special+Elite&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/src/styles/index.css">
-<script type="module" src="/src/main.js"></script>
-<!-- Sin JavaScript: el texto y los proyectos se leen igual (el 3D, la intro y la terminal son una capa encima) -->
-<noscript><style>
-html.bb{overflow:auto}html.bb body{background:var(--bg)}html.bb .shade{opacity:1}
-html.bb header,html.bb section,html.bb footer{opacity:1!important;pointer-events:auto!important}
-.reveal{opacity:1!important;transform:none!important}
-#intro,#term,.fl,#pop,#cd,#cr,#galeria,#bg{display:none!important}
-</style></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/sitio/estilo.css">
+<script type="module" src="/src/sitio/main.js"></script>
 </head>
 <body>
-<script>try{var s=localStorage.getItem("gsTheme");document.body.className=["night","retro","cyber","kraft","cine","pc","hacker","oeste"].indexOf(s)>-1?"theme-"+s:s==="default"?"":"theme-kraft"}catch(e){document.body.className="theme-kraft"}</script>
-<a class="skip" href="#about">Saltar al contenido</a>
-<noscript><div style="position:relative;z-index:99;margin-top:72px;padding:14px 24px;text-align:center;font:15px sans-serif;color:#fff;background:#1a1916">Estás viendo la versión sin JavaScript: todo el contenido está aquí; el taller 3D, la terminal y los juegos necesitan JavaScript.</div></noscript>
-<!-- @include src/partials/sprites.html -->
-<!-- @include src/partials/capas.html -->
-<!-- @include src/partials/cabecera.html -->
-<!-- 1 · Portada -->
-<!-- @include src/partials/01-portada.html -->
-<!-- 2 · Proyectos -->
-<!-- @include src/partials/02-proyectos.html -->
-<!-- 3 · Servicios + Tu orden -->
-<!-- @include src/partials/03a-servicios.html -->
-<!-- @include src/partials/03b-orden.html -->
-<!-- 4 · Sobre mí + Mascota + Stack -->
-<!-- @include src/partials/04a-sobre-mi.html -->
-<!-- @include src/partials/04b-mascota.html -->
-<!-- @include src/partials/04c-stack.html -->
-<!-- 5 · Trayectoria + Formación -->
-<!-- @include src/partials/05a-trayectoria.html -->
-<!-- @include src/partials/05b-formacion.html -->
-<!-- 6 · Extras: tarjeta, juego y estado en vivo -->
-<!-- @include src/partials/06a-tarjeta.html -->
-<!-- @include src/partials/06b-juego.html -->
-<!-- @include src/partials/06c-status.html -->
-<!-- 7 · Contacto + pie -->
-<!-- @include src/partials/07-contacto.html -->
-<!-- @include src/partials/08-final.html -->
-<!-- @include src/partials/pie.html -->
-<!-- @include src/partials/flotantes.html -->
+<a class="saltar" href="#proyectos">Saltar a los proyectos</a>
+<!-- @include src/sitio/partes/cabecera.html -->
+<main id="contenido">
+<!-- @include src/sitio/partes/inicio.html -->
+<!-- @include src/sitio/partes/proyectos.html -->
+<!-- @include src/sitio/partes/servicios.html -->
+<!-- @include src/sitio/partes/sobre-mi.html -->
+<!-- @include src/sitio/partes/stack.html -->
+<!-- @include src/sitio/partes/contacto.html -->
+</main>
+<!-- @include src/sitio/partes/pie.html -->
+<!-- @include src/sitio/partes/terminal.html -->
 </body>
 </html>

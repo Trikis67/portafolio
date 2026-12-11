@@ -1,6 +1,0 @@
-/* Rendimiento con 3D */
-/* ===== RENDIMIENTO: con 3D, el grano y las rayas quietos (antes repintaban toda la pantalla) ===== */
-html.has3d .shade::after,html.has3d .shade::before{animation:none}
-html.has3d .shade::before{display:none}
-html.has3d .shade{display:none}
-
