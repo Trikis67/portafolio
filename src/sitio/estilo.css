@@ -746,7 +746,7 @@ main>.seccion::before{display:none}
 @media (hover:hover){.tec:hover{transform:none}.tec:hover .moneda{transform:translateY(-2px)}html.js:not(.quieto) .tec-grupo.dentro .tec:hover{transform:none}}
 
 /* cotizador: un vale/certificado — esquinas rectas, doble filete y la banda grabada arriba; sin borde que gira */
-.cotizar{animation:none;border-radius:4px;border:1px solid var(--linea2);background:var(--tarjeta);outline:1px solid color-mix(in srgb,var(--m2) 18%,transparent);outline-offset:-8px;padding-top:44px;position:relative}
+.cotizar{animation:none;border-radius:4px;border:1px solid var(--linea2);background:var(--tarjeta);outline:1px solid color-mix(in srgb,var(--m2) 18%,transparent);outline-offset:-8px;padding-top:44px;position:sticky}
 .cotizar::before{content:"";position:absolute;left:18px;right:18px;top:14px;height:16px;opacity:.6;
  background:linear-gradient(90deg,transparent,var(--m3) 10%,var(--m1) 50%,var(--m3) 90%,transparent);-webkit-mask:var(--banda) center/100% 100% no-repeat;mask:var(--banda) center/100% 100% no-repeat}
 
@@ -767,3 +767,29 @@ html.js:not(.quieto) .pasos li::after{transform:none}
 }
 /* servicios ya no "aparecen": sus íconos van dibujados desde el inicio */
 html.js:not(.quieto) .servicios li .s-n svg *{stroke-dashoffset:0;transition:none}
+
+/* ==========================================================
+   Movimiento ligado al scroll (concepto Casa de moneda)
+   ========================================================== */
+/* titular: tras el barrido inicial, la luz de metal la mueve el scroll */
+html.js:not(.quieto) .inicio h1.partido.brillo-unico.luz-scroll .pal{animation:none;background-position:var(--lp,100%) 0}
+
+/* títulos acuñados: se destapan de izquierda a derecha y se asientan (como un sello) */
+html.js:not(.quieto) h2.acunable{clip-path:inset(-10% 100% -20% 0);transform:scale(1.035);transform-origin:0 70%;
+ transition:clip-path .9s var(--curva),transform 1s var(--curva)}
+html.js:not(.quieto) h2.acunable.acunado{clip-path:inset(-10% -2% -20% 0);transform:none}
+html.js:not(.quieto) .contacto h2.acunable{transform-origin:50% 70%}
+
+/* rosetas grabadas que giran despacio con el scroll */
+.con-grabado :is(#proyectos,#servicios,#sobre-mi,#stack)::after{rotate:var(--giro-roseta,0deg)}
+.con-grabado .contacto .ancho::before{rotate:var(--giro-roseta,0deg)}
+
+/* "Hablemos" crece al llegar (el JS escala el título) */
+.contacto h2{will-change:transform}
+html.js:not(.quieto) .contacto h2.acunable{transition:clip-path .9s var(--curva)}
+
+/* stack: cada ficha entra girando sobre su eje, como una moneda que cae y se asienta */
+html.js:not(.quieto) .tec .moneda{transition:transform .8s var(--curva) calc(var(--n,0) * 45ms),box-shadow .25s}
+html.js:not(.quieto) .tec-grupo:not(.dentro) .tec .moneda{transform:perspective(500px) rotateY(-110deg) scale(.9)}
+html.js:not(.quieto) .tec-grupo.dentro .tec .moneda{transform:perspective(500px) rotateY(0)}
+@media (hover:hover){html.js:not(.quieto) .tec-grupo.dentro .tec:hover .moneda{transform:perspective(500px) rotateY(0) translateY(-2px);transition-delay:0s}}

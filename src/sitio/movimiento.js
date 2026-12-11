@@ -52,12 +52,30 @@ function avance() {
   addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(poner); } }, { passive: true }); poner();
 }
 
-/* línea de la trayectoria que se llena al bajar; un solo manejador de scroll por cuadro */
+/* Todo lo que depende del scroll, en un solo manejador por cuadro (solo toca elementos en pantalla):
+   - la luz de metal del titular sigue al scroll al salir de la portada
+   - las rosetas grabadas de cada sección giran despacio
+   - "¿Tienes una idea? Hablemos." crece suavemente al llegar
+   - la línea de la trayectoria se llena y enciende sus puntos */
 function alBajar() {
   const linea = $('.linea'), pasos = linea ? $$('li', linea) : [];
+  const h1 = $('.inicio h1'), inicio = $('.inicio'), secciones = $$('main > .seccion'), hablemos = $('.contacto h2');
   let pend = false;
   const poner = () => {
     pend = false; const H = innerHeight;
+    /* titular: cuando termina su barrido inicial, la luz queda atada al scroll (de izquierda a derecha al bajar) */
+    if (h1 && h1.classList.contains('luz-scroll')) {
+      const k = Math.min(1, Math.max(0, scrollY / Math.max(1, inicio.offsetHeight * 0.7)));
+      h1.style.setProperty('--lp', (100 - k * 100).toFixed(1) + '%');
+    }
+    secciones.forEach(s => {
+      const r = s.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) return;
+      s.style.setProperty('--giro-roseta', (-r.top * 0.04).toFixed(2) + 'deg');
+    });
+    if (hablemos) {
+      const r = hablemos.getBoundingClientRect(), k = Math.min(1, Math.max(0, (H - r.top) / (H * 0.6)));
+      hablemos.style.transform = `scale(${(0.9 + 0.1 * (1 - Math.pow(1 - k, 3))).toFixed(4)})`;
+    }
     if (linea) {
       const r = linea.getBoundingClientRect(), k = Math.min(1, Math.max(0, (H * 0.62 - r.top) / r.height));
       linea.style.setProperty('--llena', k.toFixed(3));
@@ -66,6 +84,15 @@ function alBajar() {
   };
   addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(poner); } }, { passive: true });
   addEventListener('resize', poner); poner();
+}
+
+/* títulos de sección "acuñados": al entrar se destapan de izquierda a derecha y se asientan, como un sello al presionar */
+function acunarTitulos() {
+  const titulos = $$('main > .seccion h2');
+  titulos.forEach(t => t.classList.add('acunable'));
+  if (!('IntersectionObserver' in window)) { titulos.forEach(t => t.classList.add('acunado')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('acunado'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  titulos.forEach(t => io.observe(t));
 }
 
 /* en táctiles, tocar una tecnología la enciende (y apaga la anterior) */
@@ -84,6 +111,9 @@ export function iniciarMovimiento() {
   avance(); escalonar(); tocarTecs();
   if (!quieto) alBajar(); else $$('.linea li').forEach(li => li.classList.add('encendido'));
   if (quieto) return;
-  partirTitulares(); contar();
+  partirTitulares(); contar(); acunarTitulos();
+  /* el titular pasa de su barrido inicial a la luz que sigue al scroll */
+  const h1 = $('.inicio h1');
+  h1?.addEventListener('animationend', e => { if (e.animationName === 'barrido-titulo' && !h1.classList.contains('luz-scroll')) { h1.classList.add('luz-scroll'); dispatchEvent(new Event('scroll')); } });
   /* (sin botones magnéticos, tarjetas que se inclinan ni luz que persigue al cursor: adornos sin propósito) */
 }

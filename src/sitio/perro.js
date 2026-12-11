@@ -45,7 +45,14 @@ export async function iniciarPerro() {
   const pedestal = new THREE.Group();
   const piedra = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.68, 0.16, LITE ? 32 : 64), new THREE.MeshPhysicalMaterial({ color: 0x0d0c0b, roughness: 0.55, metalness: 0.1, clearcoat: 0.25, clearcoatRoughness: 0.4, envMapIntensity: 0.35 }));
   const aro = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.012, 8, LITE ? 48 : 96), metal); aro.rotation.x = Math.PI / 2; aro.position.y = 0.08;
-  pedestal.add(piedra, aro); pedestal.position.y = -0.98; S.add(pedestal);
+  /* sombra suave sobre el pedestal (un disco con degradado radial) */
+  const sombraTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(0,0,0,.75)'); r.addColorStop(0.55, 'rgba(0,0,0,.35)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+  const sombra = new THREE.Mesh(new THREE.CircleGeometry(0.5, 48), new THREE.MeshBasicMaterial({ map: sombraTex, transparent: true, depthWrite: false }));
+  sombra.rotation.x = -Math.PI / 2; sombra.position.y = 0.082;
+  pedestal.add(piedra, aro, sombra);
+  /* el pedestal justo debajo de la figura (antes flotaba con un hueco grande) */
+  const altoFigura = caja3.getSize(new THREE.Vector3()).y;
+  pedestal.position.y = -altoFigura / 2 - 0.16; S.add(pedestal);
 
   const aplicarPaleta = () => {
     metal.color.set(css('--metal') || '#deaa52'); oscuro.color.set(css('--metal-osc') || '#4a3216');
@@ -69,9 +76,15 @@ export async function iniciarPerro() {
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(caja);
   document.addEventListener('visibilitychange', () => { activo = !document.hidden; });
   const salida = x => 1 - Math.pow(1 - x, 3);
+  /* al pasar por la sección, el perro gira despacio "siguiéndote" con la mirada (scroll suavizado) */
+  let scrollK = 0.5, scrollS = 0.5;
+  const medirScroll = () => { const r = caja.getBoundingClientRect(); scrollK = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))); };
+  addEventListener('scroll', medirScroll, { passive: true }); medirScroll();
   const pose = (s, k) => {
     giro += (giroObj - giro) * 0.06;
-    const ty = (quieto ? -0.45 : -0.45 + mx * 0.5 + Math.sin(s * 0.45) * 0.2) + giro, tx = quieto ? 0.05 : my * 0.2 + 0.05;
+    scrollS += (scrollK - scrollS) * 0.08;
+    const porScroll = quieto ? 0 : (scrollS - 0.5) * 1.5;
+    const ty = (quieto ? -0.45 : -0.45 + mx * 0.35 + Math.sin(s * 0.45) * 0.12) + giro + porScroll, tx = quieto ? 0.05 : my * 0.2 + 0.05;
     rx += (tx - rx) * 0.06; ry += (ty - ry) * 0.06;
     /* al aparecer: sube girando desde el pedestal */
     escultura.rotation.set(rx, ry + (1 - salida(k)) * Math.PI * 1.5, 0);

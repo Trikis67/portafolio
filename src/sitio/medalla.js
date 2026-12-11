@@ -101,7 +101,32 @@ export async function iniciarMedalla() {
   });
   const caraGeo = new THREE.PlaneGeometry(1.95, 1.95, seg, seg);
   const frente = new THREE.Mesh(caraGeo, caraMat); frente.position.z = 0.061; medalla.add(frente);
-  const atras = new THREE.Mesh(caraGeo, caraMat); atras.position.z = -0.081; atras.rotation.y = Math.PI; medalla.add(atras);
+
+  /* reverso propio: roseta de billete grabada, leyenda alrededor y "TRIKIS 2026" al centro (se ve al girarla con el scroll) */
+  await ceder();
+  const reverso = lienzo(g => {
+    const c = N / 2; g.fillStyle = '#000'; g.fillRect(0, 0, N, N); g.strokeStyle = '#fff'; g.fillStyle = '#fff';
+    g.lineWidth = N / 420;
+    for (const signo of [1, -1]) for (let j = 0; j < 12; j++) {
+      const r0 = N * (0.13 + j * 0.016), fase = j * 0.5 * signo; g.beginPath();
+      for (let i = 0; i <= 360; i++) { const t = i / 360 * Math.PI * 2, r = r0 + N * 0.022 * Math.sin(14 * t + fase); g[i ? 'lineTo' : 'moveTo'](c + r * Math.cos(t), c + r * Math.sin(t)); }
+      g.stroke();
+    }
+    g.lineWidth = N / 160; for (const r of [0.355, 0.44]) { g.beginPath(); g.arc(c, c, N * r, 0, Math.PI * 2); g.stroke(); }
+    const leyenda = 'GABRIEL SOLÍS · TRIKIS · GUATEMALA · ', paso = Math.PI * 2 / leyenda.length;
+    g.font = `600 ${Math.round(N * 0.046)}px Fraunces, Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    [...leyenda].forEach((ch, i) => { const a = i * paso - Math.PI / 2; g.save(); g.translate(c + Math.cos(a) * N * 0.398, c + Math.sin(a) * N * 0.398); g.rotate(a + Math.PI / 2); g.fillText(ch, 0, 0); g.restore(); });
+    g.fillStyle = '#000'; g.beginPath(); g.arc(c, c, N * 0.12, 0, Math.PI * 2); g.fill(); g.fillStyle = '#fff';
+    g.font = `400 ${Math.round(N * 0.07)}px Fraunces, Georgia, serif`; g.fillText('TRIKIS', c, c - N * 0.018);
+    g.font = `600 ${Math.round(N * 0.038)}px Fraunces, Georgia, serif`; g.fillText('2026', c, c + N * 0.05);
+    g.filter = `blur(${N / 400}px)`; g.drawImage(g.canvas, 0, 0);
+  });
+  const rugoRev = lienzo(g => { g.drawImage(reverso, 0, 0); const im = g.getImageData(0, 0, N, N); for (let i = 0; i < N * N; i++) { const h = im.data[i * 4] / 255; im.data[i * 4] = 0; im.data[i * 4 + 1] = (0.42 - h * 0.26) * 255; im.data[i * 4 + 2] = 255; } g.putImageData(im, 0, 0); });
+  const reversoMat = new THREE.MeshPhysicalMaterial({
+    metalness: 1, roughness: 1, roughnessMap: tex(rugoRev), displacementMap: tex(reverso), displacementScale: 0.03, bumpMap: tex(reverso), bumpScale: 1.1,
+    alphaMap: tex(mascara), alphaTest: 0.5, clearcoat: LITE ? 0 : 0.3, clearcoatRoughness: 0.22,
+  });
+  const atras = new THREE.Mesh(caraGeo, reversoMat); atras.position.z = -0.081; atras.rotation.y = Math.PI; medalla.add(atras);
 
   /* destello del canto: vive en el borde de la medalla, en el ángulo por donde entra la luz del barrido */
   const destello = new THREE.Sprite(new THREE.SpriteMaterial({ map: destelloTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
@@ -118,7 +143,7 @@ export async function iniciarMedalla() {
   const aplicarPaleta = () => {
     const claro = css('--metal') || '#deaa52', oscuro = css('--metal-osc') || '#4a3216';
     pintarColor(rgb(claro), rgb(oscuro)); colorMapa.needsUpdate = true;
-    metal.color.set(claro);
+    metal.color.set(claro); reversoMat.color.set(claro);
     const luz = css('--luz') || '#ffe2b0', luz2 = css('--luz2') || '#ffb45a';
     clave.color.set(luz); contra.color.set(luz2); barrido.color.set(luz);
     destello.material.color.set(luz); polvo.material.color.set(luz2);
@@ -136,7 +161,7 @@ export async function iniciarMedalla() {
   medir(); addEventListener('resize', medir);
 
   /* ---------- movimiento ---------- */
-  let mx = 0, my = 0, giro = 0, giroObj = 0, prog = 0, visible = true, activo = !document.hidden, flash = 0;
+  let mx = 0, my = 0, giro = 0, giroObj = 0, prog = 0, progS = 0, visible = true, activo = !document.hidden, flash = 0;
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   addEventListener('scroll', () => { prog = Math.min(1, scrollY / Math.max(1, caja.parentElement.offsetHeight)); }, { passive: true });
   R.domElement.addEventListener('pointerdown', () => { giroObj += Math.PI * 2; flash = 1; caja.classList.add('toque'); setTimeout(() => caja.classList.remove('toque'), 600); });
@@ -156,7 +181,10 @@ export async function iniciarMedalla() {
     const s = t / 1000, dt = Math.min(0.05, (t - ultimo) / 1000 || 0.016); ultimo = t;
     const vaiven = quieto ? 0 : Math.sin(s * 0.5) * 0.18;
     giro += (giroObj - giro) * Math.min(1, dt * 3.2);
-    const tx = (quieto ? 0 : my * 0.28) + prog * 0.5, ty = (quieto ? -0.35 : mx * 0.45 - 0.35 + vaiven) + giro + prog * Math.PI * 0.8;
+    /* al bajar, la moneda gira suave hasta mostrar el reverso grabado (scroll suavizado) */
+    progS += (prog - progS) * 0.08;
+    const voltea = quieto ? 0 : (k => k * k * (3 - 2 * k))(Math.min(1, Math.max(0, (progS - 0.05) / 0.6))) * Math.PI;
+    const tx = (quieto ? 0 : my * 0.28) + progS * 0.35, ty = (quieto ? -0.35 : mx * 0.45 - 0.35 + vaiven) + giro + voltea;
     rx += (tx - rx) * 0.06; ry += (ty - ry) * 0.06;
     intro += dt;   /* avanza por cuadros dibujados: si un cuadro se atrasa, la caída no se salta */
     const ki = quieto ? 1 : Math.min(1, intro / 1.7), arriba = 1 - rebote(ki), vuelta = (1 - salida(ki)) * Math.PI * 3;
