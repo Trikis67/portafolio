@@ -45,19 +45,22 @@ export function iniciarVisor() {
     $('.vs-n', dlg).textContent = `${act + 1} / ${proys.length}`;
   };
   /* se abre "desde" la tarjeta tocada: el punto de origen de la animación es el centro de esa imagen */
+  /* cierre breve (160 ms) antes de quitarlo de verdad; si se vuelve a abrir a medio cierre, el cierre se cancela */
+  let cerrando = false, tCierre = 0;
   const abrir = i => {
-    origen = document.activeElement; pintar(i); H.classList.add('visor-on'); dlg.showModal();
+    if (cerrando) { clearTimeout(tCierre); cerrando = false; }
+    if (!dlg.open) origen = document.activeElement;
+    pintar(i); H.classList.add('visor-on');
+    if (!dlg.open) dlg.showModal();
     const r = $('.proy-media', proys[i]).getBoundingClientRect(), d = dlg.getBoundingClientRect();
     dlg.style.transformOrigin = `${r.left + r.width / 2 - d.left}px ${r.top + r.height / 2 - d.top}px`;
-    dlg.classList.remove('sale'); dlg.classList.add('entra'); $('.vs-x', dlg).focus();
+    dlg.classList.remove('sale', 'entra'); void dlg.offsetWidth; dlg.classList.add('entra'); $('.vs-x', dlg).focus();
   };
-  /* cierre breve (160 ms) antes de quitarlo de verdad */
-  let cerrando = false;
   const cerrar = () => {
     if (!dlg.open || cerrando) return;
     if (quieto) return dlg.close();
     cerrando = true; dlg.classList.remove('entra'); dlg.classList.add('sale');
-    setTimeout(() => { cerrando = false; dlg.classList.remove('sale'); H.classList.remove('visor-on'); dlg.close(); }, 160);
+    tCierre = setTimeout(() => { cerrando = false; dlg.classList.remove('sale'); H.classList.remove('visor-on'); dlg.close(); }, 160);
   };
   dlg.addEventListener('cancel', e => { e.preventDefault(); cerrar(); });   /* Esc */
   dlg.addEventListener('close', () => { H.classList.remove('visor-on'); media.replaceChildren(); origen?.focus?.({ preventScroll: true }); });
@@ -65,5 +68,5 @@ export function iniciarVisor() {
   $('.vs-x', dlg).addEventListener('click', cerrar);
   $$('.vs-b', dlg).forEach(b => b.addEventListener('click', () => pintar(act + +b.dataset.d)));
   dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') pintar(act - 1); else if (e.key === 'ArrowRight') pintar(act + 1); });
-  proys.forEach((p, i) => $('.proy-media', p).addEventListener('click', () => abrir(i)));
+  proys.forEach((p, i) => { $('.proy-media', p).addEventListener('click', () => abrir(i)); $('.proy-como', p)?.addEventListener('click', () => abrir(i)); });
 }

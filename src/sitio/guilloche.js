@@ -18,6 +18,25 @@ function roseta({ anillos = 18, ondas = 18, amp = 14, r0 = 120, r1 = 380, paso =
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><path d="${d}" fill="none" stroke="#000" stroke-width="${grosor}"/></svg>`;
 }
 
+/* La misma roseta, pero dibujada UNA vez en un canvas y guardada como imagen PNG.
+   Como máscara, un SVG de miles de líneas se vuelve a rasterizar al girar con el scroll (cuadros de hasta 78 ms en celular);
+   una imagen se mueve como capa de la tarjeta de video sin redibujarse. */
+function rosetaImagen({ anillos = 18, ondas = 18, amp = 14, r0 = 120, r1 = 380, paso = 0.55, puntos = 400, grosor = 0.8 } = {}, lado = 1400) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = lado;
+  const g = cv.getContext('2d'), k = lado / 800, c = 400;
+  g.strokeStyle = '#000'; g.lineWidth = grosor * k; g.beginPath();
+  for (const signo of [1, -1]) for (let j = 0; j < anillos; j++) {
+    const r = r0 + (r1 - r0) * j / (anillos - 1), fase = j * paso * signo;
+    for (let i = 0; i <= puntos; i++) {
+      const t = i / puntos * Math.PI * 2, rr = r + amp * Math.sin(ondas * t + fase) * (0.6 + 0.4 * Math.cos(3 * t));
+      g[i ? 'lineTo' : 'moveTo']((c + rr * Math.cos(t)) * k, (c + rr * Math.sin(t)) * k);
+    }
+    g.closePath();
+  }
+  g.stroke();
+  return new Promise(ok => cv.toBlob(b => ok(`url("${URL.createObjectURL(b)}")`), 'image/png'));
+}
+
 /* banda de billete: varias ondas senoidales desfasadas que se entrelazan a lo largo de una tira */
 function banda({ ancho = 1200, alto = 40, lineas = 9, ondas = 14, puntos = 600 } = {}) {
   let d = '';
@@ -52,8 +71,10 @@ export function iniciarGuilloche() {
   /* como enlace blob: (corto), no como texto dentro de la variable CSS */
   const url = s => `url("${URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' }))}")`;
   const H = document.documentElement.style;
-  H.setProperty('--roseta', url(roseta()));
-  H.setProperty('--roseta-fina', url(roseta({ anillos: 22, ondas: 26, amp: 9, r0: 70, r1: 390, paso: 0.4, puntos: 500, grosor: 0.6 })));
+  /* rosetas como imagen (más liviano de mover); en celulares, imágenes más chicas */
+  const lado = (window.TOUCH || window.LITE) ? 1000 : 1500;
+  rosetaImagen({}, lado).then(u => H.setProperty('--roseta', u));
+  rosetaImagen({ anillos: 22, ondas: 26, amp: 9, r0: 70, r1: 390, paso: 0.4, puntos: 500, grosor: 0.6 }, lado).then(u => H.setProperty('--roseta-fina', u));
   H.setProperty('--banda', url(banda()));
   transiciones();
   document.documentElement.classList.add('con-grabado');

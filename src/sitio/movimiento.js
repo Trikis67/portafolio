@@ -2,7 +2,8 @@
    - el titular de la portada sube palabra por palabra (el único momento coreografiado fuerte)
    - las cifras de la portada cuentan desde cero
    - la imagen de cada proyecto se destapa al entrar
-   - una línea de avance en la cabecera y una cinta con el stack que corre sola
+   - una línea de avance en la cabecera; las capturas de proyectos se desplazan un poco dentro de su marco al bajar
+   - la firma grabada del pie se destapa al llegar al final
    Regla de rendimiento: nada cambia variables CSS en :root por cuadro; solo transform/opacity en elementos sueltos. */
 import { $, $$, quieto } from './ui.js';
 
@@ -63,6 +64,8 @@ function avance() {
 function alBajar() {
   const linea = $('.linea'), pasos = linea ? $$('li', linea) : [];
   const h1 = $('.inicio h1'), inicio = $('.inicio'), secciones = $$('main > .seccion'), hablemos = $('.contacto h2');
+  /* capturas con profundidad: solo en equipos con fuerza (en modo ligero se quedan quietas) */
+  const capturas = document.documentElement.classList.contains('lite') ? [] : $$('.proy-media img');
   let pend = false;
   const poner = () => {
     pend = false; const H = innerHeight;
@@ -74,6 +77,12 @@ function alBajar() {
     secciones.forEach(s => {
       const r = s.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) return;
       const ro = s.querySelector(':scope > .roseta-fondo'); if (ro) ro.style.rotate = (-r.top * 0.04).toFixed(2) + 'deg';
+    });
+    capturas.forEach(img => {
+      const r = img.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) return;
+      /* de +3 % (entrando por abajo) a -3 % del alto del marco (saliendo por arriba) */
+      const k = (r.top + r.height / 2 - H / 2) / (H / 2 + r.height / 2);
+      img.style.translate = `0 ${(k * r.height * 0.03).toFixed(1)}px`;
     });
     if (hablemos) {
       const r = hablemos.getBoundingClientRect(), k = Math.min(1, Math.max(0, (H - r.top) / (H * 0.6)));
@@ -91,7 +100,8 @@ function alBajar() {
 
 /* títulos de sección "acuñados": al entrar se destapan de izquierda a derecha y se asientan, como un sello al presionar */
 function acunarTitulos() {
-  const titulos = $$('main > .seccion h2');
+  /* solo dos momentos acuñados (proyectos y contacto): si todos los títulos hacen lo mismo, ninguno destaca */
+  const titulos = $$('#t-proy, #t-con');
   titulos.forEach(t => t.classList.add('acunable'));
   if (!('IntersectionObserver' in window)) { titulos.forEach(t => t.classList.add('acunado')); return; }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('acunado'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
@@ -110,11 +120,20 @@ function escalonar() {
   $$('.stack span').forEach((e, i) => e.style.setProperty('--n', i));
 }
 
+/* firma del pie: se destapa una sola vez, cuando aparece en pantalla */
+function grabarFirma() {
+  const f = $('.pie-firma'); if (!f) return;
+  if (!('IntersectionObserver' in window)) return f.classList.add('grabada');
+  /* se observa el pie y no la firma: mientras la firma está recortada del todo, el navegador no la cuenta como visible */
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { f.classList.add('grabada'); io.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' });
+  io.observe(f.closest('.pie') || f);
+}
+
 export function iniciarMovimiento() {
   avance(); escalonar(); tocarTecs();
   if (!quieto) alBajar(); else $$('.linea li').forEach(li => li.classList.add('encendido'));
   if (quieto) return;
-  partirTitulares(); contar(); acunarTitulos();
+  partirTitulares(); contar(); acunarTitulos(); grabarFirma();
   /* el titular pasa de su barrido inicial a la luz que sigue al scroll */
   const h1 = $('.inicio h1');
   h1?.addEventListener('animationend', e => { if (e.animationName === 'barrido-titulo' && !h1.classList.contains('luz-scroll')) { h1.classList.add('luz-scroll'); dispatchEvent(new Event('scroll')); } });

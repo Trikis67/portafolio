@@ -64,6 +64,8 @@ function aparecer() {
   if (quieto || !('IntersectionObserver' in window)) { $$('.aparece').forEach(e => e.classList.add('dentro')); return; }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('dentro'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.aparece').forEach(e => io.observe(e));
+  /* al imprimir, nada se queda invisible esperando al observador */
+  addEventListener('beforeprint', () => $$('.aparece,.acunable').forEach(e => e.classList.add('dentro', 'acunado')));
 }
 
 /* cotizador: arma el mensaje y abre WhatsApp (no envía nada solo) */

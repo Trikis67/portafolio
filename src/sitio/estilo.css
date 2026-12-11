@@ -1,10 +1,15 @@
+/* Respaldo con las mismas medidas que las tipografías reales (medidas con canvas):
+   mientras Fraunces y Schibsted Grotesk cargan, Georgia y Arial ocupan exactamente el mismo ancho y alto,
+   así el titular no se corta en otras líneas ni salta la portada cuando llega la fuente (antes: CLS 0,29 en PC). */
+@font-face{font-family:"Fraunces Respaldo";src:local("Georgia");size-adjust:82.2%;ascent-override:119.2%;descent-override:31.6%;line-gap-override:0%}
+@font-face{font-family:"Schibsted Respaldo";src:local("Arial");size-adjust:102.6%;ascent-override:95.5%;descent-override:25.3%;line-gap-override:0%}
 /* ===== trikis.nl · estilo oscuro =====
    Un fondo casi negro cálido, un solo acento ámbar y tres tipografías:
    Fraunces (titulares), Inter Tight (texto) y JetBrains Mono (rótulos). */
 :root{
  --fondo:#0b0a09;--fondo2:#110f0d;--tarjeta:#161310;--tarjeta2:#1c1814;--linea:#2a241d;--linea2:#3a3228;
  --texto:#f1e9da;--suave:#b3a690;--tenue:#968a76;--ambar:#e6b05c;--ambar2:#f6d89c;--vivo:#6fbf6a;
- --t:'Fraunces',Georgia,serif;--s:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--m:var(--s);--mono:ui-monospace,'Cascadia Code',Consolas,monospace;--borde-control:#756a58;
+ --t:'Fraunces','Fraunces Respaldo',Georgia,serif;--s:'Schibsted Grotesk','Schibsted Respaldo',system-ui,-apple-system,'Segoe UI',sans-serif;--m:var(--s);--mono:ui-monospace,'Cascadia Code',Consolas,monospace;--borde-control:#756a58;
  --ancho:1240px;--lado:clamp(16px,5vw,64px);--radio:18px;--curva:cubic-bezier(.16,1,.3,1);
  --m1:#fdeec4;--m2:#e4b25e;--m3:#9c6620;--sobre:#1a1206;--metal:#deaa52;--metal-osc:#4a3216;--luz:#ffe2b0;--luz2:#ffb45a;
  color-scheme:dark}
@@ -262,10 +267,6 @@ html.js:not(.quieto) :is(.dentro .partido,.partido.dentro) .pal{transform:none}
 /* el titular ya está en el contenedor que aparece: que no se desvanezca encima de la animación de palabras */
 html.js:not(.quieto) .partido.aparece{opacity:1;transform:none}
 
-/* ---------- luz del cursor ---------- */
-.luz-cursor{position:fixed;left:0;top:0;z-index:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s;
- background:radial-gradient(circle,color-mix(in srgb,var(--ambar) 9%,transparent),transparent 62%)}
-.luz-cursor.on{opacity:1}
 main,.pie{position:relative;z-index:1}
 
 /* ---------- línea de avance ---------- */
@@ -279,14 +280,6 @@ main,.pie{position:relative;z-index:1}
 html.js:not(.quieto) .proy.aparece .proy-media{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--curva) .15s}
 html.js:not(.quieto) .proy.aparece.dentro .proy-media{clip-path:inset(0 0 0 0)}
 
-/* ---------- cinta del stack ---------- */
-.cinta{border-block:1px solid var(--linea);overflow:hidden;padding:18px 0;background:var(--fondo2);position:relative;z-index:1}
-.cinta-in{display:flex;width:max-content;animation:cinta 38s linear infinite}
-.cinta:hover .cinta-in{animation-play-state:paused}
-.cinta ul{display:flex;list-style:none;margin:0;padding:0}
-.cinta li{font:300 clamp(22px,2.6vw,34px) var(--t);color:var(--suave);padding:0 28px;white-space:nowrap;display:flex;align-items:center;gap:56px}
-.cinta li::after{content:"/";font-size:.5em;color:var(--ambar);margin-right:-28px}
-@keyframes cinta{to{transform:translateX(-50%)}}
 
 /* ---------- interruptor oro / plata ---------- */
 .interruptor{position:relative;flex:none;width:54px;height:28px;border-radius:99px;border:1px solid var(--linea2);cursor:pointer;padding:0;
@@ -295,7 +288,7 @@ html.js:not(.quieto) .proy.aparece.dentro .proy-media{clip-path:inset(0 0 0 0)}
  background:radial-gradient(circle at 35% 30%,#fff3cf,#deaa52 45%,#8a5a1c);box-shadow:0 0 12px color-mix(in srgb,var(--ambar) 60%,transparent)}
 .interruptor[aria-checked="true"] .int-bola{transform:translateX(26px);background:radial-gradient(circle at 35% 30%,#ffffff,#cfd8e6 45%,#59657a)}
 /* transiciones suaves al cambiar de paleta */
-body,.cab,.proy,.bloque,.cotizar,.cinta,.boton{transition-property:background-color,border-color,color,transform,box-shadow;transition-duration:.5s}
+body,.cab,.proy,.bloque,.cotizar,.boton{transition-property:background-color,border-color,color,transform,box-shadow;transition-duration:.5s}
 
 /* ==========================================================
    Detalles por sección
@@ -838,3 +831,91 @@ html.js:not(.quieto) .inicio .entrada.aparece{--sube:10px;animation:sube-ola .55
 html.js:not(.quieto) .inicio .acciones.aparece{--sube:8px;animation:sube-ola .5s var(--curva) .38s both}
 html.js:not(.quieto) .inicio .probar.aparece{--sube:6px;animation:sube-ola .45s var(--curva) .46s both}
 /* reducir movimiento: todo aparece junto, sin desplazamiento (el estado "quieto" ya lo hace en el HTML) */
+
+/* al abrir el visor se oculta la barra de scroll: reservar su espacio para que la página no se corra de lado */
+html{scrollbar-gutter:stable}
+/* las rosetas que giran con el scroll van en su propia capa (se mueven sin redibujarse) */
+.roseta-fondo{will-change:rotate}
+
+/* ==========================================================
+   Pulido con la skill impeccable (crítica de diseño)
+   Se conserva Casa de moneda; se quitan los gestos de plantilla y se ordena el ritmo.
+   ========================================================== */
+/* menos capas decorativas: sin grano de película sobre toda la página */
+body::after{display:none}
+/* ritmo: la banda grabada ya separa las secciones, el relleno vertical no tiene que repetirlo */
+.seccion{padding:clamp(64px,8vw,112px) 0}
+/* titular un poco más contenido en pantallas grandes (antes ocupaba un tercio de la pantalla) */
+h1{font-size:clamp(44px,6.4vw,88px)}
+
+/* proyectos: la cifra clave como dato grabado, sin la franja lateral */
+.proy-dato{border-left:0;padding-left:0;font:italic 400 18px/1.3 var(--t);color:var(--texto);font-variation-settings:"opsz" 36}
+/* "Ver en grande" pasa a una ficha pequeña arriba a la derecha: ya no tapa el texto de la captura */
+.ver{left:auto;bottom:auto;top:12px;right:12px;font-size:12px;padding:5px 10px}
+/* acceso visible a la ficha completa (antes solo se abría tocando la imagen) */
+.proy-como{margin-left:auto;background:none;border:0;padding:8px 2px;font:600 14px var(--s);color:var(--ambar);cursor:pointer;
+ text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ambar) 40%,transparent);text-underline-offset:4px;transition:text-decoration-color .2s,color .2s}
+.proy-como span{display:inline-block;transition:transform .25s var(--curva)}
+@media (hover:hover){.proy-como:hover{text-decoration-color:var(--ambar)}.proy-como:hover span{transform:translateX(3px)}}
+.proy-como:focus-visible{outline:2px solid var(--ambar);outline-offset:3px;border-radius:4px}
+.proy-a{align-items:center}
+/* etiquetas: el separador va al final de cada una, así nunca empieza una línea con "·" */
+.etiquetas{display:flex;flex-wrap:wrap;row-gap:4px}
+.etiquetas li+li::before{content:none}
+.etiquetas li:not(:last-child)::after{content:"·";margin:0 9px;color:var(--linea2)}
+
+/* servicios: íconos grabados sueltos, sin el cuadro teñido de plantilla */
+.s-n{width:auto;height:auto;border:0;border-radius:0;background:none;padding-top:2px}
+.s-n svg{width:30px;height:30px}
+.servicios p{text-wrap:pretty}
+
+/* cotizador: se distingue "elige uno" (círculo) de "marca varios" (casilla) */
+.cotizar fieldset span{display:inline-flex;align-items:center;gap:8px}
+.cotizar fieldset span::before{content:"";flex:none;width:11px;height:11px;border:1.5px solid currentColor;border-radius:50%;opacity:.7;transition:background-color .2s,box-shadow .2s}
+.cotizar fieldset input[type=checkbox]+span{border-radius:10px}
+.cotizar fieldset input[type=checkbox]+span::before{border-radius:3px}
+.cotizar fieldset input[type=radio]:checked+span::before{opacity:1;box-shadow:inset 0 0 0 2px var(--ambar);background:currentColor}
+.cotizar fieldset input[type=checkbox]:checked+span::before{opacity:1;background:currentColor;
+ -webkit-mask:linear-gradient(#000 0 0);box-shadow:none;clip-path:none}
+.campo input::placeholder{color:var(--tenue)}
+
+/* sobre mí: el texto acompaña mientras baja la columna del perro y la trayectoria (sin hueco negro) */
+@media (min-width:901px){.yo-txt{position:sticky;top:110px}}
+
+/* stack: el volteo de las monedas, más corto y con menos espera entre una y otra */
+html.js:not(.quieto) .tec .moneda{transition:transform .55s var(--curva) calc(var(--n,0) * 25ms),box-shadow .25s}
+
+/* visor: la X dentro de la hoja, ya no se monta sobre la cabecera */
+.vs-x{top:12px;right:12px}
+
+/* interruptor de paleta: sombra con caída en vez de halo brillante */
+.int-bola{box-shadow:0 2px 5px -1px rgba(0,0,0,.55)}
+.nota-leyenda{text-transform:none;letter-spacing:0;font-weight:400;color:var(--tenue)}
+.cotizar legend .nota-leyenda{display:inline;padding:0;border:0;border-radius:0;font-size:13px}.cotizar legend .nota-leyenda::before{content:none}
+
+/* ==========================================================
+   Textos nuevos y animaciones propias de la casa de moneda
+   ========================================================== */
+/* la línea de arriba del titular es una frase normal, no un rótulo en mayúsculas */
+.estado{text-transform:none;letter-spacing:0;font:500 14px var(--s);color:var(--suave)}
+/* el trato, en una línea bajo servicios y cotizador */
+.trato{margin:clamp(36px,5vw,56px) 0 0;padding-top:20px;border-top:1px solid var(--linea2);font:italic 400 clamp(18px,2vw,22px)/1.4 var(--t);color:var(--texto);max-width:46ch}
+
+/* 1. botones dorados: al pasar el ratón, una luz de metal cruza una sola vez (como el barrido de la medalla) */
+.boton:not(.borde){position:relative;overflow:hidden;isolation:isolate}
+.boton:not(.borde)::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-110%)}
+@media (hover:hover) and (pointer:fine){
+ html:not(.quieto) .boton:not(.borde):hover::after{transform:translateX(110%);transition:transform .75s var(--curva)}
+}
+
+/* 2. cotizador: la opción elegida se "sella" con un golpe corto, como un troquel */
+@keyframes sello{0%{transform:scale(.93)}60%{transform:scale(1.025)}100%{transform:none}}
+html:not(.quieto) .cotizar fieldset input:checked+span{animation:sello .32s var(--curva)}
+
+/* 3. firma del pie: las líneas grabadas se destapan de izquierda a derecha al llegar al final */
+html.js:not(.quieto) .pie-firma{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s var(--curva)}
+html.js:not(.quieto) .pie-firma.grabada{clip-path:inset(0 0 0 0)}
+
+/* 4. capturas de proyectos: se desplazan un poco dentro de su marco al bajar (profundidad sin mover la tarjeta) */
+html.js:not(.quieto):not(.lite) .proy-media img{scale:1.07;will-change:translate}
