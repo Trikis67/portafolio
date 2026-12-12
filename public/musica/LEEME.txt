@@ -1,0 +1,12 @@
+Pega aquí tus canciones con estos nombres exactos (todo en minúsculas):
+
+  cancion1.mp3
+  cancion2.mp3
+  cancion3.mp3
+
+Suenan con el easter egg: tocar el centro del casete (la ventana de las ruedas).
+Cada toque pasa a la siguiente; después de la tercera se apaga.
+Si falta alguna, suena la canción hecha con código.
+
+Ojo: las canciones con derechos de autor (por ejemplo, las de una banda) no se deben
+publicar en la página; úsalas solo si tienes permiso o si son tuyas o libres de derechos.

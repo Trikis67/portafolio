@@ -57,13 +57,13 @@ export async function iniciarMedalla() {
   });
   const tex = (c, srgb) => { const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
   const mascara = lienzo(g => { g.fillStyle = '#000'; g.fillRect(0, 0, N, N); g.fillStyle = '#fff'; g.beginPath(); g.arc(N / 2, N / 2, N * 0.47, 0, Math.PI * 2); g.fill(); });
-  /* destello en cruz y punto suave para el polvo (dibujados, sin imágenes) */
+  /* reflejo del canto: un brillo alargado y suave, como la luz que corre por el borde de una moneda
+     (antes era un destello en cruz, que se veía como efecto de foto de archivo); y punto suave para el polvo */
   const destelloTex = (() => {
     const c = document.createElement('canvas'), n = 128; c.width = c.height = n; const g = c.getContext('2d');
-    const rad = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); rad.addColorStop(0, 'rgba(255,255,255,1)'); rad.addColorStop(0.12, 'rgba(255,255,255,.55)'); rad.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = rad; g.fillRect(0, 0, n, n);
-    g.globalCompositeOperation = 'lighter';
-    for (const [w, h] of [[n, 3], [3, n]]) { const l = g.createLinearGradient(...(w > h ? [0, 0, n, 0] : [0, 0, 0, n])); l.addColorStop(0, 'rgba(255,255,255,0)'); l.addColorStop(0.5, 'rgba(255,255,255,.95)'); l.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = l; g.fillRect((n - w) / 2, (n - h) / 2, w, h); }
+    g.translate(n / 2, n / 2); g.scale(1, 0.16);
+    const rad = g.createRadialGradient(0, 0, 0, 0, 0, n / 2); rad.addColorStop(0, 'rgba(255,255,255,1)'); rad.addColorStop(0.35, 'rgba(255,255,255,.5)'); rad.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = rad; g.beginPath(); g.arc(0, 0, n / 2, 0, Math.PI * 2); g.fill();
     return new THREE.CanvasTexture(c);
   })();
   const puntoTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); const r = g.createRadialGradient(16, 16, 0, 16, 16, 16); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); })();
@@ -164,7 +164,23 @@ export async function iniciarMedalla() {
   let mx = 0, my = 0, giro = 0, giroObj = 0, prog = 0, progS = 0, visible = true, activo = !document.hidden, flash = 0;
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   addEventListener('scroll', () => { prog = Math.min(1, scrollY / Math.max(1, caja.parentElement.offsetHeight)); }, { passive: true });
-  R.domElement.addEventListener('pointerdown', () => { giroObj += Math.PI * 2; flash = 1; caja.classList.add('toque'); setTimeout(() => caja.classList.remove('toque'), 600); });
+  /* arrastrar: la moneda gira hacia donde la lleves (x, -x, y, -y) y al soltarla sigue con inercia.
+     Un toque sin arrastrar la hace dar la vuelta completa, como antes. En pantallas táctiles el
+     arrastre vertical sigue moviendo la página (solo se gira de lado), para no atrapar el scroll. */
+  let ax = 0, ay = 0, vx = 0, vy = 0, arrastra = false, px = 0, py = 0, movido = 0;
+  const lienzoM = R.domElement, tactil = matchMedia('(pointer:coarse)').matches;
+  lienzoM.style.touchAction = tactil ? 'pan-y' : 'none'; lienzoM.classList.add('arrastrable');
+  lienzoM.addEventListener('pointerdown', e => { arrastra = true; px = e.clientX; py = e.clientY; movido = 0; vx = vy = 0; lienzoM.setPointerCapture?.(e.pointerId); lienzoM.classList.add('agarrada'); });
+  lienzoM.addEventListener('pointermove', e => {
+    if (!arrastra) return;
+    const dx = e.clientX - px, dy = tactil ? 0 : e.clientY - py; px = e.clientX; py = e.clientY; movido += Math.abs(dx) + Math.abs(dy);
+    vy = dx * 0.011; vx = dy * 0.011; ay += vy; ax += vx;
+  });
+  const soltar = () => {
+    if (!arrastra) return; arrastra = false; lienzoM.classList.remove('agarrada');
+    if (movido < 6) { giroObj += Math.PI * 2; flash = 1; caja.classList.add('toque'); setTimeout(() => caja.classList.remove('toque'), 600); }
+  };
+  lienzoM.addEventListener('pointerup', soltar); lienzoM.addEventListener('pointercancel', soltar);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(caja);
   document.addEventListener('visibilitychange', () => { activo = !document.hidden; });
 
@@ -184,8 +200,11 @@ export async function iniciarMedalla() {
     /* al bajar, la moneda gira suave hasta mostrar el reverso grabado (scroll suavizado) */
     progS += (prog - progS) * 0.08;
     const voltea = quieto ? 0 : (k => k * k * (3 - 2 * k))(Math.min(1, Math.max(0, (progS - 0.05) / 0.6))) * Math.PI;
-    const tx = (quieto ? 0 : my * 0.28) + progS * 0.35, ty = (quieto ? -0.35 : mx * 0.45 - 0.35 + vaiven) + giro + voltea;
-    rx += (tx - rx) * 0.06; ry += (ty - ry) * 0.06;
+    /* inercia del arrastre: sigue girando y frena poco a poco */
+    if (!arrastra) { ax += vx; ay += vy; vx *= 0.93; vy *= 0.93; }
+    const tx = (quieto ? 0 : my * 0.28) + progS * 0.35 + ax, ty = (quieto ? -0.35 : mx * 0.45 - 0.35 + vaiven) + giro + voltea + ay;
+    const suave = arrastra ? 0.3 : 0.08;
+    rx += (tx - rx) * suave; ry += (ty - ry) * suave;
     intro += dt;   /* avanza por cuadros dibujados: si un cuadro se atrasa, la caída no se salta */
     const ki = quieto ? 1 : Math.min(1, intro / 1.7), arriba = 1 - rebote(ki), vuelta = (1 - salida(ki)) * Math.PI * 3;
     if (!aterrizo && ki >= 0.364) { aterrizo = true; flash = 1; caja.classList.add('aterriza'); setTimeout(() => caja.classList.remove('aterriza'), 900); }
@@ -203,7 +222,8 @@ export async function iniciarMedalla() {
     const ang = Math.PI * 0.75 - Math.min(1, k) * Math.PI * 0.5;
     v.set(Math.cos(ang) * 1.0, Math.sin(ang) * 1.0, 0.08); medalla.localToWorld(v); destello.position.copy(v);
     destello.material.opacity = Math.max(0, intens - 0.35) * 1.5 + flash * 0.9;
-    destello.material.rotation = s * 0.4; destello.scale.setScalar(0.32 + intens * 0.38 + flash * 0.4);
+    /* el reflejo va tangente al borde (perpendicular al radio) y se estira mientras pasa la luz */
+    destello.material.rotation = ang + Math.PI / 2; destello.scale.set(0.55 + intens * 0.5 + flash * 0.4, 0.55 + intens * 0.5 + flash * 0.4, 1);
     flash = Math.max(0, flash - dt * 1.8);
 
     /* polvo: gira despacio y titila */
