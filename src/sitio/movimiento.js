@@ -66,6 +66,9 @@ function alBajar() {
   const h1 = $('.inicio h1'), inicio = $('.inicio'), secciones = $$('main > .seccion'), hablemos = $('.contacto h2');
   /* capturas con profundidad: solo en equipos con fuerza (en modo ligero se quedan quietas) */
   const capturas = document.documentElement.classList.contains('lite') ? [] : $$('.proy-media img');
+  /* hojas de proyectos: capa de sombra que GSAP oscurece cuando la siguiente hoja la tapa (hojas.js) */
+  const hojas = $$('#proyectos .proy[data-papel]');
+  hojas.forEach(h => { const t = document.createElement('span'); t.className = 'proy-tapa'; t.setAttribute('aria-hidden', 'true'); h.append(t); });
   let pend = false;
   const poner = () => {
     pend = false; const H = innerHeight;
@@ -116,7 +119,6 @@ function tocarTecs() {
 
 /* índices para que las cosas entren una tras otra */
 function escalonar() {
-  $$('.pasos li').forEach((e, i) => e.style.setProperty('--n', i));
   $$('.stack span').forEach((e, i) => e.style.setProperty('--n', i));
 }
 

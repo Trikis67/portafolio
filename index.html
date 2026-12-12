@@ -28,20 +28,20 @@
  var lite=debil||ahorro;if(q.has('lite'))lite=true;if(q.has('full'))lite=false;window.FORZAR_FULL=q.has('full');
  window.TOUCH=touch;window.LITE=lite;H.classList.add('js');if(touch)H.classList.add('touch');if(lite)H.classList.add('lite');
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)H.classList.add('quieto');
- /* paleta elegida (antes de pintar, para que no parpadee) */
- var p=q.get('paleta');try{if(p)localStorage.setItem('paleta',p);else p=localStorage.getItem('paleta')}catch(x){}
- if(p==='plata')H.dataset.paleta=p})();
+ try{localStorage.removeItem('paleta')}catch(x){}
+ /* intro: solo la primera vez por visita, nunca con reducir movimiento */
+ try{if(!H.classList.contains('quieto')&&!sessionStorage.getItem('intro')){H.classList.add('con-intro');sessionStorage.setItem('intro','1')}}catch(x){}})();
 </script>
 <title>Gabriel Solís — Desarrollador web en Guatemala</title>
 <meta name="description" content="Gabriel Solís, desarrollador web en Guatemala: tiendas en línea con pedido por WhatsApp, herramientas con IA y apps de escritorio. Estudiante de Ingeniería en Ciencias y Sistemas en la USAC.">
 <meta name="author" content="Gabriel Solís">
 <meta name="copyright" content="© 2026 Luis Gabriel Solís García. Todos los derechos reservados.">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0b0a09">
+<meta name="theme-color" content="#0a0a0a">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://trikis.nl/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon-plata.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-plata-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_GT"><meta property="og:site_name" content="Gabriel Solís · trikis.nl">
 <meta property="og:title" content="Gabriel Solís — Desarrollador web en Guatemala">
@@ -65,6 +65,7 @@
 <script type="module" src="/src/sitio/main.js"></script>
 </head>
 <body>
+<div class="intro" aria-hidden="true"><div class="intro-piso"></div><div class="intro-onda"></div><div class="intro-gota"></div><p class="intro-nombre">Gabriel Solís</p><p class="intro-num"><b>0</b>%</p></div>
 <a class="saltar" href="#proyectos">Saltar a los proyectos</a>
 <!-- @include src/sitio/partes/cabecera.html -->
 <main id="contenido">
@@ -73,6 +74,7 @@
 <!-- @include src/sitio/partes/servicios.html -->
 <!-- @include src/sitio/partes/sobre-mi.html -->
 <!-- @include src/sitio/partes/stack.html -->
+<!-- @include src/sitio/partes/suena.html -->
 <!-- @include src/sitio/partes/contacto.html -->
 </main>
 <!-- @include src/sitio/partes/pie.html -->

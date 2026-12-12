@@ -15,7 +15,7 @@
 
    <form class="cotizar" id="cotizar" aria-labelledby="t-cot">
     <h3 id="t-cot">Cotiza en 30 segundos</h3>
-    <p class="cot-txt">Marca lo que necesitas y me llega por WhatsApp.</p>
+    <p class="cot-txt">Marca lo que necesitas y me llega por WhatsApp o por correo.</p>
     <fieldset><legend>¿Qué necesitas?</legend>
      <label><input type="radio" name="tipo" value="Landing page" checked><span>Landing page</span></label>
      <label><input type="radio" name="tipo" value="Tienda con WhatsApp"><span>Tienda</span></label>
@@ -34,8 +34,11 @@
      <label><input type="radio" name="plazo" value="Lo antes posible"><span>Urgente</span></label>
     </fieldset>
     <label class="campo"><span>Tu nombre</span><input name="nombre" autocomplete="name" placeholder="Opcional"></label>
-    <button class="boton lleno" type="submit">Enviar por WhatsApp</button>
-    <p class="cot-nota">Se abre WhatsApp con el mensaje listo; tú decides si lo envías.</p>
+    <div class="cot-envio">
+     <button class="boton" type="submit" value="whatsapp">Enviar por WhatsApp</button>
+     <button class="boton borde" type="submit" value="correo">Enviar por correo</button>
+    </div>
+    <p class="cot-nota">Se abre WhatsApp o tu correo con el mensaje listo; tú decides si lo envías.</p>
    </form>
   </div>
 

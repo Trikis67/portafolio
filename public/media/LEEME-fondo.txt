@@ -1,0 +1,6 @@
+FONDO DEL BANNER DE GORILLAZ
+Pon aquí tu imagen con este nombre exacto:  gorilala.jpeg
+(si cambias el archivo, cambia el nombre en src/sitio/partes/suena.html, línea 4)
+Tamaño recomendado: 2400 x 1000 px o más.
+Si no hay archivo, se ve el atardecer dibujado.
+Ojo: el arte de Gorillaz es de sus dueños; usarlo en tu sitio tiene riesgo aunque pongas créditos.
