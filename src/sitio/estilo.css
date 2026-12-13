@@ -1893,3 +1893,6 @@ html.con-intro .ciudad{opacity:1;transition:none}
 .suena .pt-disco{background:repeating-radial-gradient(circle,#0b100b 0 2px,#141d13 2px 4px)!important;box-shadow:0 0 0 2px #2b3b29,0 18px 40px -18px rgb(0 0 0 / .7)!important}
 .suena .pt-letrero text{fill:#b7d3a6!important}
 .suena .persona .pg{fill:#dfe3da}
+
+/* barra sin números en las secciones */
+.cab .menu-n{display:none!important}
