@@ -2075,3 +2075,33 @@ html.cursor-propio :is(input:not([type=radio]):not([type=checkbox]):not([type=ra
 .bc-et{position:absolute;top:14px;padding:4px 10px;border-radius:99px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:rgb(10 10 10 / .75);color:#f2f1ee;pointer-events:none}
 .bc-et1{left:14px}.bc-et2{right:14px}
 @media (max-width:700px){.bc-cab{grid-template-columns:1fr}.bc-tabs{grid-column:1;grid-row:auto}.bc-svg .bc-nota{font-size:22px}}
+/* precio orientativo del cotizador */
+.cot-total{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 12px;margin:4px 0 14px;padding:14px 16px;border:1px solid var(--linea2);border-radius:12px;background:rgb(255 255 255 / .02)}
+.cot-total span{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+.cot-total b{font-family:var(--t);font-weight:400;font-size:clamp(24px,2.4vw,32px);font-variant-numeric:tabular-nums;color:var(--texto)}
+.cot-total small{grid-column:1/-1;color:var(--tenue);font-size:12.5px}
+/* proyectos: pestañas de todos los proyectos, ideas en el cuaderno y lado "por construir" */
+.bc-tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px}
+.bc-tabs button.es-idea{border-style:dashed}
+.bc-raya{margin:0 6px 0 10px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.bc-vacio{position:absolute;inset:0;display:grid;align-content:center;justify-items:end;gap:6px;padding:0 8% 0 52%;text-align:right;
+ background:radial-gradient(circle,#2a2a28 1.2px,transparent 1.6px) 0 0/9px 9px,#121211}
+.bc-vacio[hidden]{display:none}
+.bc-vacio-k{margin:0;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.bc-vacio-t{margin:0;font-family:var(--t);font-size:clamp(24px,3vw,40px);line-height:1.05}
+.bc-vacio-l{margin:0 0 8px;color:var(--suave);max-width:30ch}
+.bc-vacio .boton{pointer-events:auto;position:relative;z-index:3}
+.bc-ver{white-space:nowrap}
+.ideas{margin-top:clamp(56px,8vw,110px)}
+.ideas-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(16px,2vw,28px)}
+.idea{display:flex;flex-direction:column;gap:6px}
+.idea-media{display:block;padding:0;border:1px dashed var(--linea2);border-radius:14px;overflow:hidden;background:none;aspect-ratio:16/10;transition:transform .25s var(--curva),border-color .2s}
+.idea-media .bc-svg{width:100%;height:100%}
+@media (hover:hover){.idea-media:hover{transform:translateY(-3px);border-color:var(--suave)}}
+.idea-media:active{transform:scale(.98)}
+.idea-k{margin:10px 0 0;font-size:13px;color:var(--tenue)}
+.idea-sello{display:inline-block;margin-right:6px;padding:2px 8px;border:1px dashed var(--suave);border-radius:99px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--suave)}
+.idea h4{margin:0;font-family:var(--t);font-weight:400;font-size:clamp(20px,1.8vw,24px);line-height:1.15}
+.idea-l{margin:0;color:var(--suave);font-size:15px}
+.idea-a{display:flex;gap:8px;margin-top:8px}
+@media (max-width:700px){.bc-vacio{padding:0 6% 0 46%}.bc-vacio-l{display:none}}
