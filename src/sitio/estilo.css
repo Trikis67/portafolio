@@ -1962,3 +1962,16 @@ html.quieto .sn-eq i{animation:none!important}
 @keyframes sn-marquesina{to{transform:translateX(-50%)}}
 html.quieto .sn-fila{animation:none}
 @media (prefers-reduced-motion:reduce){.sn-fila{animation:none}}
+
+/* transición del banner de música: ya no hay goteo negro pegado encima; el propio banner termina en gotas
+   (máscara) y deja ver el fondo de mercurio de la página. Sin bandas grabadas: la cortina de mercurio es la única transición */
+.suena::before,.suena::after{display:none!important}
+.suena{--gota-alto:clamp(46px,6vw,90px);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V62c18 0 22-10 26-26s8-30 18-30 12 16 14 30 8 22 22 22 18-8 22-20 10-24 20-24 12 10 16 22 10 30 26 30 20-12 24-28 8-36 18-36 12 22 16 38 10 30 24 30 18-10 22-22 8-20 18-20 14 12 18 26 8 24 22 24 18-14 22-30 8-34 18-34 12 18 16 34 10 26 24 26 20-8 24-20 10-26 20-26 12 14 16 28 10 22 24 22V100z'/%3E%3C/svg%3E") top/100% var(--gota-alto) no-repeat,
+  linear-gradient(#000,#000) center/100% calc(100% - 2 * var(--gota-alto) + 2px) no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0v38c14 0 20 8 24 22s10 34 22 34 14-20 16-36 8-26 20-26 16 10 20 22 8 16 18 16 14-12 18-26 6-28 16-28 12 14 14 30 10 40 24 40 16-22 20-40 8-26 20-26 14 8 18 20 8 22 22 22 18-14 22-30 10-30 20-30 12 18 16 34 8 30 20 30 16-16 20-32 10-28 22-28 14 10 18 24 8 18 22 18V0z'/%3E%3C/svg%3E") bottom/100% var(--gota-alto) no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V62c18 0 22-10 26-26s8-30 18-30 12 16 14 30 8 22 22 22 18-8 22-20 10-24 20-24 12 10 16 22 10 30 26 30 20-12 24-28 8-36 18-36 12 22 16 38 10 30 24 30 18-10 22-22 8-20 18-20 14 12 18 26 8 24 22 24 18-14 22-30 8-34 18-34 12 18 16 34 10 26 24 26 20-8 24-20 10-26 20-26 12 14 16 28 10 22 24 22V100z'/%3E%3C/svg%3E") top/100% var(--gota-alto) no-repeat,
+  linear-gradient(#000,#000) center/100% calc(100% - 2 * var(--gota-alto) + 2px) no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0v38c14 0 20 8 24 22s10 34 22 34 14-20 16-36 8-26 20-26 16 10 20 22 8 16 18 16 14-12 18-26 6-28 16-28 12 14 14 30 10 40 24 40 16-22 20-40 8-26 20-26 14 8 18 20 8 22 22 22 18-14 22-30 10-30 20-30 12 18 16 34 8 30 20 30 16-16 20-32 10-28 22-28 14 10 18 24 8 18 22 18V0z'/%3E%3C/svg%3E") bottom/100% var(--gota-alto) no-repeat}
+.suena-cielo::before{background:none!important}
+.banda{display:none!important}
