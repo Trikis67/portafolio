@@ -30,10 +30,10 @@ if (!document.documentElement.classList.contains('con-intro')) setTimeout(() => 
 
 /* La medalla 3D empieza a descargarse justo después del primer pintado (el texto ya se ve);
    mientras llega, en su lugar se ve el contorno de la moneda brillando. */
-/* el volcán de cromo (Sobre mí) se descarga cuando la sección está a una pantalla de distancia */
+/* las iniciales de metal que se derriten (Sobre mí) se descarga cuando la sección está a una pantalla de distancia */
 const esc = document.getElementById('escultura');
 if (esc && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); import('./volcan.js').then(m => m.iniciarVolcan()).catch(err => console.warn('Escultura 3D no disponible:', err)); }, { rootMargin: '100% 0px' });
+  const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); import('./iniciales.js').then(m => m.iniciarIniciales()).catch(err => console.warn('Escultura 3D no disponible:', err)); }, { rootMargin: '100% 0px' });
   io.observe(esc);
 }
 
