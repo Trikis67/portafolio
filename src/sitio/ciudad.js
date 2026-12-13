@@ -114,15 +114,20 @@ export async function iniciarCiudad() {
     ev.forEach(e => addEventListener(e, saltar, { passive: true, once: true }));
   }
   let k = 0;   /* avance del scroll suavizado */
+  /* ya sumergida la cámara, el fondo es suave y borroso: se dibuja a menos resolución y a 30 cuadros por segundo para no trabar la página */
+  let bajo = false, ultimoCuadro = 0;
   const cuadro = ahora => {
     if (!quieto) requestAnimationFrame(cuadro);
     if (document.hidden) return;
+    if (bajo && ahora - ultimoCuadro < 31) return;
+    ultimoCuadro = ahora;
     const t = (ahora - t0) / 1000, tt = ahora / 1000;
     U.uT.value = tt;
     const meta = scrollY / innerHeight; k += (meta - k) * 0.08;
     /* cámara: baja despacio hacia el charco; al hacer scroll mira hacia el cielo */
     const c = io(cl(t / LISTO));
-    const dz = io(cl((t - LISTO + 0.4) / 1.7)), av = k * 2.4;   /* inmersión en el charco y avance con el scroll */
+    const dz = io(cl((t - LISTO + 0.4) / 1.7)), av = k * 2.4;
+    if (!bajo && dz >= 0.999) { bajo = true; R.setPixelRatio(0.6); medir(); }   /* inmersión en el charco y avance con el scroll */
     const alt = movil() ? 16 : 13;
     C.position.set(0, mez(mez(6.2, 3.2, c), alt, dz), mez(mez(24, 19, c), 6.5, dz) - av * dz);
     C.lookAt(0, mez(mez(6, movil() ? 6 : 4.4, c), 0, dz), mez(0, -3.2, dz) - av * dz);
