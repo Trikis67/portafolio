@@ -1,68 +1,69 @@
-/* Cortina de mercurio: en el borde de arriba de cada sección, una ola de cromo líquido.
-   La ola se mueve con el scroll, los reflejos se deslizan y tiembla más cuando bajas rápido
-   (como mercurio que se asienta). Solo se dibujan las que se ven. */
+/* Transición entre secciones: en el borde de arriba de cada sección, una línea fina plateada que ondula
+   apenas con el scroll. Al llegar a la sección, un destello de luz la recorre de izquierda a derecha
+   (y vuelve a pasar de vez en cuando mientras se ve). Solo se dibujan las que se ven. */
 const NS = 'http://www.w3.org/2000/svg';
-const ANCHO = 1200, ALTO = 90, PASOS = 48;
+const ANCHO = 1200, ALTO = 40, PASOS = 60, LARGO = 1000, DESTELLO = 140, DURA = 1.6, CADA = 9;
 
 export function iniciarMercurio() {
   const secciones = [...document.querySelectorAll('main .seccion, body > .seccion, .seccion')];
   if (!secciones.length) return;
   const quieto = document.documentElement.classList.contains('quieto') || matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const olas = secciones.map((sec, i) => {
+  const lineas = secciones.map((sec, i) => {
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'mercurio');
     svg.setAttribute('viewBox', `0 0 ${ANCHO} ${ALTO}`);
     svg.setAttribute('preserveAspectRatio', 'none');
     svg.setAttribute('aria-hidden', 'true');
-    const id = 'hg' + i;
+    const id = 'lf' + i;
     svg.innerHTML =
       `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="${ANCHO}" y1="0" y2="0">` +
-      `<stop offset="0" stop-color="#3a3a38"/><stop offset=".18" stop-color="#e9e8e4"/><stop offset=".3" stop-color="#6e6d69"/>` +
-      `<stop offset=".5" stop-color="#f6f5f2"/><stop offset=".62" stop-color="#4a4a48"/><stop offset=".8" stop-color="#d4d3ce"/><stop offset="1" stop-color="#2e2e2d"/></linearGradient>` +
-      `<linearGradient id="${id}v" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>` +
-      `<path class="hg-cuerpo" fill="url(#${id})"/><path class="hg-luz" fill="url(#${id}v)"/><path class="hg-filo" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`;
+      `<stop offset="0" stop-color="#bcc1b6" stop-opacity="0"/><stop offset=".12" stop-color="#bcc1b6" stop-opacity=".45"/>` +
+      `<stop offset=".88" stop-color="#bcc1b6" stop-opacity=".45"/><stop offset="1" stop-color="#bcc1b6" stop-opacity="0"/></linearGradient></defs>` +
+      `<path class="lf-base" fill="none" stroke="url(#${id})" stroke-width="1" vector-effect="non-scaling-stroke"/>` +
+      `<path class="lf-brillo" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="${LARGO}" stroke-dasharray="${DESTELLO} ${LARGO * 2}" stroke-dashoffset="${DESTELLO}" style="opacity:0;filter:drop-shadow(0 0 3px rgb(255 255 255 / .8))"/>`;
     sec.prepend(svg);
-    return { svg, sec, grad: svg.querySelector('linearGradient'), cuerpo: svg.querySelector('.hg-cuerpo'), luz: svg.querySelector('.hg-luz'), filo: svg.querySelector('.hg-filo'), fase: i * 1.7, ver: false };
+    return { svg, base: svg.querySelector('.lf-base'), brillo: svg.querySelector('.lf-brillo'), fase: i * 1.7, ver: false, tBrillo: -99 };
   });
 
-  /* la forma: una ola de mercurio de grosor variable (arriba el filo, abajo un vientre que gotea) */
-  const forma = (o, t, temblor) => {
-    let arriba = '', abajo = '', filo = '';
-    const pts = [];
+  /* la forma: una onda suave que se mueve un poco con el scroll */
+  const forma = (o, t) => {
+    let d = '';
     for (let k = 0; k <= PASOS; k++) {
-      const x = (k / PASOS) * ANCHO, u = k / PASOS;
-      const y = 26 + Math.sin(u * 6.2 + t * 0.9 + o.fase) * (8 + temblor * 10) + Math.sin(u * 15 + t * 1.7) * (2 + temblor * 4);
-      const grosor = 10 + Math.max(0, Math.sin(u * 9.3 - t * 0.6 + o.fase)) * 16 + temblor * 6;
-      pts.push([x, y, grosor]);
+      const u = k / PASOS, x = u * ANCHO;
+      const y = ALTO / 2 + Math.sin(u * 5.4 + t * 0.8 + o.fase) * 6 + Math.sin(u * 13 + t * 1.3) * 1.5;
+      d += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
     }
-    pts.forEach(([x, y], k) => { arriba += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); });
-    filo = arriba;
-    for (let k = pts.length - 1; k >= 0; k--) { const [x, y, g] = pts[k]; abajo += 'L' + x.toFixed(1) + ' ' + (y + g).toFixed(1); }
-    o.cuerpo.setAttribute('d', arriba + abajo + 'Z');
-    let luz = '';
-    pts.forEach(([x, y, g], k) => { luz += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); });
-    for (let k = pts.length - 1; k >= 0; k--) { const [x, y, g] = pts[k]; luz += 'L' + x.toFixed(1) + ' ' + (y + g * 0.45).toFixed(1); }
-    o.luz.setAttribute('d', luz + 'Z');
-    o.filo.setAttribute('d', filo);
-    /* los reflejos se deslizan con el scroll */
-    const corre = ((scrollY * 0.6 + o.fase * 200) % ANCHO);
-    o.grad.setAttribute('x1', (-corre).toFixed(0)); o.grad.setAttribute('x2', (ANCHO * 1.6 - corre).toFixed(0));
+    o.base.setAttribute('d', d); o.brillo.setAttribute('d', d);
+  };
+  /* el destello: un tramo brillante que viaja por la línea */
+  const destello = (o, s) => {
+    const k = (s - o.tBrillo) / DURA;
+    if (k < 0 || k > 1) { o.brillo.style.opacity = 0; return; }
+    const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    o.brillo.style.opacity = Math.sin(k * Math.PI).toFixed(3);
+    o.brillo.setAttribute('stroke-dashoffset', (DESTELLO - e * (LARGO + DESTELLO)).toFixed(1));
   };
 
+  lineas.forEach(o => forma(o, 0));
+  if (quieto) return;
+  const t0 = performance.now(), ahora = () => (performance.now() - t0) / 1000;
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { const o = olas.find(q => q.svg === e.target); if (o) o.ver = e.isIntersecting; }), { rootMargin: '80px 0px' });
-    olas.forEach(o => io.observe(o.svg));
-  } else olas.forEach(o => { o.ver = true; });
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      const o = lineas.find(q => q.svg === e.target); if (!o) return;
+      if (e.isIntersecting && !o.ver) o.tBrillo = ahora() + 0.15;
+      o.ver = e.isIntersecting;
+    }), { rootMargin: '0px 0px -15% 0px' });
+    lineas.forEach(o => io.observe(o.svg));
+  } else lineas.forEach(o => { o.ver = true; });
 
-  if (quieto) { olas.forEach(o => forma(o, 0, 0)); return; }
-  let ultimoY = scrollY, temblor = 0, t0 = performance.now();
-  const paso = ahora => {
+  const paso = () => {
     requestAnimationFrame(paso);
-    const v = Math.abs(scrollY - ultimoY); ultimoY = scrollY;
-    temblor += (Math.min(1, v / 60) - temblor) * 0.08;
-    const t = (ahora - t0) / 1000 * 0.6 + scrollY * 0.004;
-    olas.forEach(o => { if (o.ver) forma(o, t, temblor); });
+    const s = ahora(), t = s * 0.5 + scrollY * 0.003;
+    lineas.forEach(o => {
+      if (!o.ver) return;
+      if (s - o.tBrillo > CADA) o.tBrillo = s;
+      forma(o, t); destello(o, s);
+    });
   };
-  olas.forEach(o => forma(o, 0, 0));
   requestAnimationFrame(paso);
 }
