@@ -5,7 +5,7 @@
    para que el fondo siempre sea lo más oscuro de la paleta. */
 import { armar } from './gota.js';
 
-const GOLPE = 1.2, LISTO = 2.8;   /* s: cuándo choca la gota y cuándo entra el contenido */
+const GOLPE = 1.2, LISTO = 1.9;   /* s: cuándo choca la gota y cuándo entra el contenido */
 
 export async function iniciarCiudad() {
   const H = document.documentElement, conIntro = H.classList.contains('con-intro');
@@ -150,7 +150,9 @@ export async function iniciarCiudad() {
     UL.uT.value = tt; UL.uMez.value = dz; ciudad.visible = reflejo.visible = dz < 0.999; suelo.material.opacity = 0.74 * (1 - dz);
     UC.uT.value = tt; UC.uGlow.value = Math.exp(-Math.pow((t - GOLPE - 0.1) * 2.5, 2)); UC.uOsc.value = Math.max(dz, 0);
     
-    if (!revelado && t > LISTO) { revelado = true; revelar(); }
+    if (!revelado && t > LISTO) { revelado = true; revelar();
+      /* la página aparece directo: el fondo salta a su estado final (detrás del contenido que entra) */
+      t0 = ahora - (LISTO + 1.4) * 1000; }
     R.render(S, C);
   };
   requestAnimationFrame(cuadro);
