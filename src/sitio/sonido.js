@@ -151,11 +151,10 @@ function programar() {
   while (sigCompas < ctx.currentTime + 0.5) { compasEn(sigCompas, compas++); sigCompas += 16 * sem; }
   reloj = setTimeout(programar, 120);
 }
-/* tus canciones: public/musica/cancion1.mp3 … cancion4.mp3.
-   Cada toque al casete pasa a la siguiente (y vuelve a la primera después de la cuarta).
-   Si dejas de ver el banner, la canción se detiene y no vuelve hasta que lo toquen otra vez.
-   Si un archivo no existe, suena la canción sintetizada de arriba. */
-const PISTAS = ['/musica/cancion1.mp3', '/musica/cancion2.mp3', '/musica/cancion3.mp3', '/musica/cancion4.mp3'];
+/* tu canción: public/musica/cancion.mp3. Al tocar el casete suena y al terminar vuelve a empezar.
+   Si dejas de ver el banner, se detiene y no vuelve hasta que lo toquen otra vez.
+   Si el archivo no existe, suena la canción sintetizada de arriba. */
+const PISTAS = ['/musica/cancion.mp3'];
 const VOLUMEN = 0.35;
 let pista = -1, reproductor = null;
 function pararTodo() {
