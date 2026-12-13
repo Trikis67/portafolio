@@ -97,11 +97,17 @@ function aparecer() {
 /* cotizador: arma el mensaje y abre WhatsApp (no envía nada solo) */
 function cotizador() {
   const f = $('#cotizar'); if (!f) return;
+  /* precio orientativo: suma el tipo y los extras (urgente +20 %) y se actualiza al marcar */
+  const totalEl = f.querySelector('.cot-total b');
+  const calcular = () => { let s = 0, r = 0; f.querySelectorAll('input:checked').forEach(i => { s += +(i.dataset.precio || 0); r += +(i.dataset.recargo || 0); }); return s * (1 + r); };
+  const fmt = n => 'Q' + (Math.round(n / 50) * 50).toLocaleString('en-US');
+  const pintar = () => { if (totalEl) totalEl.textContent = 'Desde ' + fmt(calcular()); };
+  f.addEventListener('change', pintar); pintar();
   f.addEventListener('submit', e => {
     e.preventDefault();
     const d = new FormData(f), extras = d.getAll('extra'), nombre = (d.get('nombre') || '').toString().trim();
     const msg = [`Hola Gabriel${nombre ? ', soy ' + nombre : ''}. Vi tu portafolio y quiero cotizar:`,
-      `• Proyecto: ${d.get('tipo')}`, `• Extras: ${extras.length ? extras.join(', ') : 'ninguno por ahora'}`, `• Para: ${d.get('plazo')}`].join('\n');
+      `• Proyecto: ${d.get('tipo')}`, `• Extras: ${extras.length ? extras.join(', ') : 'ninguno por ahora'}`, `• Para: ${d.get('plazo')}`, `• Precio orientativo de la página: desde ${fmt(calcular())}`].join('\n');
     /* dos caminos con el mismo mensaje: WhatsApp (principal) o correo */
     if (e.submitter?.value === 'correo') location.href = 'mailto:gabrielsolis8002@icloud.com?subject=' + encodeURIComponent('Cotización desde tu portafolio') + '&body=' + encodeURIComponent(msg);
     else window.open('https://wa.me/50234405335?text=' + encodeURIComponent(msg), '_blank', 'noopener');

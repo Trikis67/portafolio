@@ -17,22 +17,23 @@
     <h3 id="t-cot">Cotiza en 30 segundos</h3>
     <p class="cot-txt">Marca lo que necesitas y me llega por WhatsApp o por correo.</p>
     <fieldset><legend>¿Qué necesitas?</legend>
-     <label><input type="radio" name="tipo" value="Landing page" checked><span>Landing page</span></label>
-     <label><input type="radio" name="tipo" value="Tienda con WhatsApp"><span>Tienda</span></label>
-     <label><input type="radio" name="tipo" value="Sitio de negocio"><span>Sitio de negocio</span></label>
-     <label><input type="radio" name="tipo" value="Bot o herramienta con IA"><span>Bot o IA</span></label>
+     <label><input type="radio" name="tipo" value="Landing page" data-precio="1500" checked><span>Landing page</span></label>
+     <label><input type="radio" name="tipo" value="Tienda con WhatsApp" data-precio="3500"><span>Tienda</span></label>
+     <label><input type="radio" name="tipo" value="Sitio de negocio" data-precio="2500"><span>Sitio de negocio</span></label>
+     <label><input type="radio" name="tipo" value="Bot o herramienta con IA" data-precio="4000"><span>Bot o IA</span></label>
     </fieldset>
     <fieldset><legend>Extras <span class="nota-leyenda">(puedes marcar varios)</span></legend>
-     <label><input type="checkbox" name="extra" value="Panel de administración"><span>Panel admin</span></label>
-     <label><input type="checkbox" name="extra" value="Dominio propio"><span>Dominio propio</span></label>
-     <label><input type="checkbox" name="extra" value="Galería de fotos"><span>Galería</span></label>
-     <label><input type="checkbox" name="extra" value="Formulario de contacto"><span>Formulario</span></label>
+     <label><input type="checkbox" name="extra" value="Panel de administración" data-precio="1200"><span>Panel admin</span></label>
+     <label><input type="checkbox" name="extra" value="Dominio propio" data-precio="250"><span>Dominio propio</span></label>
+     <label><input type="checkbox" name="extra" value="Galería de fotos" data-precio="400"><span>Galería</span></label>
+     <label><input type="checkbox" name="extra" value="Formulario de contacto" data-precio="300"><span>Formulario</span></label>
     </fieldset>
     <fieldset><legend>¿Para cuándo?</legend>
      <label><input type="radio" name="plazo" value="Sin prisa" checked><span>Sin prisa</span></label>
      <label><input type="radio" name="plazo" value="En un mes"><span>En un mes</span></label>
-     <label><input type="radio" name="plazo" value="Lo antes posible"><span>Urgente</span></label>
+     <label><input type="radio" name="plazo" value="Lo antes posible" data-recargo=".2"><span>Urgente</span></label>
     </fieldset>
+    <div class="cot-total" aria-live="polite"><span>Precio orientativo</span><b>Desde Q1,500</b><small>Lo exacto te lo confirmo al ver lo que necesitas. El dominio se paga cada año.</small></div>
     <label class="campo"><span>Tu nombre</span><input name="nombre" autocomplete="name" placeholder="Opcional"></label>
     <div class="cot-envio">
      <button class="boton" type="submit" value="whatsapp">Enviar por WhatsApp</button>
