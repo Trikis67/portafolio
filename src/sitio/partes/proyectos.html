@@ -143,5 +143,32 @@
     <input class="bc-rango" type="range" min="0" max="100" value="50" aria-label="Comparar: a la izquierda el boceto, a la derecha el resultado">
    </div>
   </div>
+
+  <div class="lienzo" id="dibuja">
+   <div class="bc-cab">
+    <h3 class="bc-t">Dibuja tu proyecto</h3>
+    <p class="bc-l">¿Ya imaginas tu página? Dibújala aquí como te salga: cajas, botones, fotos, lo que sea. Me la mandas y te digo cómo quedaría.</p>
+   </div>
+   <div class="lz-barra" role="toolbar" aria-label="Herramientas de dibujo">
+    <button type="button" data-h="lapiz" aria-pressed="true">Lápiz</button>
+    <button type="button" data-h="caja" aria-pressed="false">Caja</button>
+    <button type="button" data-h="circulo" aria-pressed="false">Círculo</button>
+    <button type="button" data-h="linea" aria-pressed="false">Línea</button>
+    <button type="button" data-h="texto" aria-pressed="false">Texto</button>
+    <button type="button" data-h="borrar" aria-pressed="false">Borrador</button>
+    <span class="lz-sep" aria-hidden="true"></span>
+    <button type="button" data-a="deshacer">Deshacer</button>
+    <button type="button" data-a="limpiar">Empezar de nuevo</button>
+   </div>
+   <div class="lz-hoja">
+    <canvas class="lz-canvas" aria-label="Hoja para dibujar tu proyecto"></canvas>
+    <p class="lz-vacio" aria-hidden="true">Dibuja aquí ✎</p>
+   </div>
+   <div class="lz-envio">
+    <label class="campo"><span>¿Qué es? (opcional)</span><input class="lz-nombre" placeholder="Ej.: tienda de ropa, menú de mi restaurante" autocomplete="off"></label>
+    <button type="button" class="boton lz-ver">Ver cómo queda</button>
+   </div>
+   <p class="lz-nota" aria-live="polite">En el celular se abre WhatsApp con tu boceto adjunto. En computadora se descarga la imagen y se abre WhatsApp: solo arrástrala al chat.</p>
+  </div>
  </div>
 </section>

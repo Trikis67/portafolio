@@ -2105,3 +2105,17 @@ html.cursor-propio :is(input:not([type=radio]):not([type=checkbox]):not([type=ra
 .idea-l{margin:0;color:var(--suave);font-size:15px}
 .idea-a{display:flex;gap:8px;margin-top:8px}
 @media (max-width:700px){.bc-vacio{padding:0 6% 0 46%}.bc-vacio-l{display:none}}
+/* dibuja tu proyecto (lienzo.js) */
+.lienzo{margin-top:clamp(56px,8vw,110px)}
+.lz-barra{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+.lz-barra button{font:500 14px var(--s);color:var(--suave);background:none;border:1px solid var(--linea2);border-radius:99px;padding:8px 14px;transition:color .2s,background-color .2s,border-color .2s,transform .15s var(--curva)}
+.lz-barra button[aria-pressed=true]{color:#0a0a0a;background:var(--texto);border-color:var(--texto)}
+.lz-barra button:active{transform:scale(.97)}
+.lz-sep{width:1px;height:22px;background:var(--linea2);margin:0 6px}
+.lz-hoja{position:relative;border-radius:var(--radio);overflow:hidden;border:1px solid var(--linea2);background:#f3f0e8}
+.lz-canvas{display:block;width:100%;touch-action:none}
+.lz-vacio{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-family:'Covered By Your Grace',cursive;font-size:clamp(26px,3vw,40px);color:#8b867a;pointer-events:none;transition:opacity .3s}
+.lienzo.con-dibujo .lz-vacio{opacity:0}
+.lz-envio{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:16px}
+.lz-envio .campo{flex:1 1 280px}
+.lz-nota{margin:10px 0 0;font-size:13.5px;color:var(--tenue)}
