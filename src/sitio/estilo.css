@@ -1848,3 +1848,7 @@ html:not(.quieto) .suena.sonando[data-baile="robot"] .persona :is(.b1,.b2,.pi1,.
 .menu-n{font-size:10.5px}
 @media (max-width:1500px){.marca-txt small{display:none}.cab-disp,.cab-sep{display:none}}
 @media (max-width:1320px){.menu-n{display:none}}
+
+/* cortina de mercurio: ola de cromo líquido en el borde de arriba de cada sección */
+.mercurio{position:absolute;left:0;top:-34px;width:100%;height:clamp(54px,6vw,90px);pointer-events:none;z-index:1;
+ filter:drop-shadow(0 10px 14px rgb(0 0 0 / .65))}
