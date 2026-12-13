@@ -43,9 +43,9 @@ function cabecera() {
   /* hora en vivo de Guatemala, para que sepan si es buena hora para escribir */
   const hora = cab.querySelector('.cab-hora b');
   if (hora) {
-    const f = new Intl.DateTimeFormat('es-GT', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Guatemala' });
+    const f = new Intl.DateTimeFormat('es-GT', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'America/Guatemala' });
     const poner = () => { hora.textContent = f.format(new Date()); };
-    poner(); setInterval(poner, 30000);
+    poner(); setInterval(poner, 1000);
   }
   const links = $$('.menu a'), por = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
   if ('IntersectionObserver' in window) {
