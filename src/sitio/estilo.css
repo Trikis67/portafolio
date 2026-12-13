@@ -1981,3 +1981,11 @@ html.con-intro .avance-monedas,html.con-intro .mascota,html.con-intro .puntero,h
 html.con-intro.intro-fuera .avance-monedas,html.con-intro.intro-fuera .mascota{opacity:1;visibility:visible;transition:opacity .8s ease-out .6s,visibility 0s .6s}
 /* transición entre secciones: línea fina plateada (antes una ola gruesa de cromo) */
 .mercurio{top:-20px!important;height:40px!important;filter:none!important;overflow:visible}
+/* chorreo de mercurio que cuelga de la línea de cada sección y crece con el scroll */
+.chorreo{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none;z-index:1}
+.chorreo i{position:absolute;top:-2px;width:var(--w)}
+.ch-tallo{position:absolute;left:0;top:0;width:100%;height:100px;transform-origin:50% 0;transform:scaleY(0);border-radius:40% 40% 50% 50%/10% 10% 50% 50%;clip-path:polygon(0 0,100% 0,78% 100%,22% 100%);
+ background:linear-gradient(90deg,#5d6459,#eef0ea 45%,#8a9184);opacity:.75}
+.ch-bola{position:absolute;left:50%;top:0;width:calc(var(--w) * 2.3);aspect-ratio:1;margin:calc(var(--w) * -1.15) 0 0 calc(var(--w) * -1.15);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+ background:radial-gradient(circle at 35% 30%,#fff,#c9cdc4 30%,#5d6459 75%,#2b302a);opacity:.85}
+@media (max-width:700px){.chorreo i:nth-child(n+4){display:none}}
