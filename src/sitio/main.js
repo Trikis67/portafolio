@@ -14,8 +14,9 @@ import { iniciarSonido } from './sonido.js';
 import { iniciarCV } from './cv.js';
 import { iniciarFirma, iniciarBanner } from './firma.js';
 import { iniciarMercurio } from './mercurio.js';
+import { iniciarBoceto } from './boceto.js';
 
-iniciarSonido(); iniciarCV(); iniciarCorreo(copiar); iniciarPuntero(); iniciarCaso(); iniciarFirma(); iniciarBanner(); iniciarMercurio();
+iniciarSonido(); iniciarCV(); iniciarCorreo(copiar); iniciarPuntero(); iniciarCaso(); iniciarFirma(); iniciarBanner(); iniciarMercurio(); iniciarBoceto();
 document.querySelectorAll('.yo-lead, .yo-txt > p:not(.yo-lead)').forEach(p => revelar(p));
 import("./mascota.js").then(m => m.iniciarMascota()).catch(() => {});
 

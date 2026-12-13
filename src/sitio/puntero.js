@@ -34,26 +34,34 @@ export function iniciarPuntero() {
     if (!vivo) { vivo = true; px = x; py = y; requestAnimationFrame(mover); }
   }, { passive: true });
   document.addEventListener('pointerleave', () => { actual = null; p.classList.remove('ve'); });
-  /* gota de mercurio que sigue al cursor con un poco de retraso: se estira en la dirección en que te mueves
-     (más rápido, más larga), crece sobre lo que se puede tocar y se aplasta al hacer clic */
-  const g = document.createElement('div'); g.className = 'cursor-gota'; g.setAttribute('aria-hidden', 'true'); document.body.append(g);
-  let gx = -100, gy = -100, gvx = 0, gvy = 0, gVivo = false, sobre = false, aprieta = false;
-  const tocable = 'a,button,label,input,select,textarea,summary,[role=button],.proy-media,#escultura,#escena';
-  addEventListener('pointermove', e => { sobre = !!e.target.closest?.(tocable); if (!gVivo) { gVivo = true; if (gx < -50) { gx = x; gy = y; } requestAnimationFrame(gota); } }, { passive: true });
-  addEventListener('pointerdown', () => { aprieta = true; }); addEventListener('pointerup', () => { aprieta = false; });
-  document.addEventListener('pointerleave', () => g.classList.add('fuera')); document.addEventListener('pointerenter', () => g.classList.remove('fuera'));
+  /* el cursor es una gota de mercurio: la cabeza va justo donde está el mouse (sin retraso) y detrás le sigue
+     una cola que se estira con la velocidad. Sobre lo que se puede tocar la cabeza se vuelve un aro de cromo
+     y al hacer clic se aplasta. El cursor del sistema se esconde (salvo al escribir en un campo). */
+  const H = document.documentElement; H.classList.add('cursor-propio');
+  const cola = document.createElement('div'); cola.className = 'cursor-cola'; cola.setAttribute('aria-hidden', 'true');
+  const g = document.createElement('div'); g.className = 'cursor-gota'; g.setAttribute('aria-hidden', 'true');
+  document.body.append(cola, g);
+  let cx = -100, cy = -100, cvx = 0, cvy = 0, gVivo = false;
+  const tocable = 'a,button,label,select,summary,[role=button],.proy-media,#escultura,#escena,.bc-rango';
+  const despertar = () => { if (!gVivo) { gVivo = true; requestAnimationFrame(gota); } };
+  addEventListener('pointermove', e => {
+    if (cx < -50) { cx = e.clientX; cy = e.clientY; }
+    g.style.translate = e.clientX + 'px ' + e.clientY + 'px';
+    const t = e.target.closest?.(tocable); g.classList.toggle('sobre', !!t); cola.classList.toggle('sobre', !!t);
+    g.classList.toggle('escribe', !!e.target.closest?.('input:not([type=radio]):not([type=checkbox]):not([type=range]),textarea'));
+    despertar();
+  }, { passive: true });
+  addEventListener('pointerdown', () => g.classList.add('aprieta')); addEventListener('pointerup', () => g.classList.remove('aprieta'));
+  document.addEventListener('pointerleave', () => { g.classList.add('fuera'); cola.classList.add('fuera'); });
+  document.addEventListener('pointerenter', () => { g.classList.remove('fuera'); cola.classList.remove('fuera'); });
   const gota = () => {
-    /* resorte: acelera hacia el cursor y frena con rozamiento */
-    gvx = (gvx + (x - gx) * 0.16) * 0.62; gvy = (gvy + (y - gy) * 0.16) * 0.62; gx += gvx; gy += gvy;
-    const v = Math.min(Math.hypot(gvx, gvy) / 22, 0.9), ang = Math.atan2(gvy, gvx);
-    const base = sobre ? 2.1 : 1, k = aprieta ? 0.75 : 1;
-    g.style.transform = 'translate3d(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px,0) rotate(' + ang.toFixed(3) + 'rad) scale(' + (base * k * (1 + v)).toFixed(3) + ',' + (base * k * (1 - v * 0.45)).toFixed(3) + ')';
-    if (Math.abs(gvx) + Math.abs(gvy) + Math.abs(x - gx) + Math.abs(y - gy) > 0.2) requestAnimationFrame(gota); else gVivo = false;
+    /* la cola: resorte hacia la cabeza, se estira en la dirección del movimiento */
+    cvx = (cvx + (x - cx) * 0.2) * 0.6; cvy = (cvy + (y - cy) * 0.2) * 0.6; cx += cvx; cy += cvy;
+    const dx = x - cx, dy = y - cy, largo = Math.min(Math.hypot(dx, dy), 60), ang = Math.atan2(dy, dx);
+    cola.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0) rotate(' + ang.toFixed(3) + 'rad) scale(' + (1 + largo / 9).toFixed(3) + ',' + Math.max(0.45, 1 - largo / 80).toFixed(3) + ')';
+    cola.style.opacity = Math.min(1, largo / 6).toFixed(2);
+    if (Math.abs(cvx) + Math.abs(cvy) + Math.abs(dx) + Math.abs(dy) > 0.2) requestAnimationFrame(gota); else { gVivo = false; cola.style.opacity = 0; }
   };
-  addEventListener('pointerdown', () => { if (!gVivo) { gVivo = true; requestAnimationFrame(gota); } });
-  addEventListener('pointerup', () => { if (!gVivo) { gVivo = true; requestAnimationFrame(gota); } });
-  addEventListener('pointerover', e => { const t = !!e.target.closest?.(tocable); if (t !== sobre) { sobre = t; if (!gVivo) { gVivo = true; requestAnimationFrame(gota); } } }, { passive: true });
-  addEventListener('pointerdown', () => p.classList.add('pulsa')); addEventListener('pointerup', () => p.classList.remove('pulsa'));
   const mover = () => {
     px += (x - px) * 0.22; py += (y - py) * 0.22;
     p.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0)`;
