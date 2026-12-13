@@ -1881,3 +1881,15 @@ html.con-intro .ciudad{opacity:1;transition:none}
 .cab .cab-hora{font-family:var(--mono);letter-spacing:.06em;font-size:12.5px}
 .cab .cab-cv{background:transparent;border:1px solid var(--linea2);color:var(--texto);box-shadow:none}
 .cab .avance{display:none}
+
+/* banner de música estilo villano: verde oliva, negro y metal, con trama de cómic y la ciudad de fondo */
+.suena-cielo{background:
+  radial-gradient(circle,rgb(124 184 90 / .16) 1.2px,transparent 1.6px) 0 0/7px 7px,
+  radial-gradient(60% 80% at 66% 42%,rgb(79 115 64 / .55),transparent 70%),
+  linear-gradient(180deg,#060906 0%,#0f1a0e 38%,#1c2e19 62%,#0a120a 100%)!important}
+.suena-cielo::after{display:block!important;left:0!important;width:100%!important;height:46%!important;bottom:0!important;
+ background:linear-gradient(#0a0f0a,#040604)!important;
+ clip-path:polygon(0 100%,0 46%,4% 46%,4% 30%,9% 30%,9% 52%,13% 52%,13% 18%,18% 18%,18% 40%,23% 40%,23% 26%,27% 26%,27% 56%,32% 56%,32% 12%,37% 12%,37% 44%,42% 44%,42% 30%,47% 30%,47% 60%,52% 60%,52% 22%,56% 22%,56% 4%,58% 4%,58% 22%,61% 22%,61% 48%,66% 48%,66% 28%,71% 28%,71% 54%,76% 54%,76% 16%,81% 16%,81% 42%,86% 42%,86% 34%,91% 34%,91% 58%,95% 58%,95% 24%,100% 24%,100% 100%)!important}
+.suena .pt-disco{background:repeating-radial-gradient(circle,#0b100b 0 2px,#141d13 2px 4px)!important;box-shadow:0 0 0 2px #2b3b29,0 0 40px rgb(79 115 64 / .45)!important}
+.suena .pt-letrero text{fill:#b7d3a6!important}
+.suena .persona .pg{fill:#dfe3da}
