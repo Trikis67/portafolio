@@ -21,7 +21,7 @@ export async function iniciarIniciales() {
   panel(-6, 5, 4, 2, 9, 14); panel(7, -2, 3, 1.2, 10, 8); panel(0, 9, -2, 12, 1, 4);
   const pm = new T.PMREMGenerator(R); S.environment = pm.fromScene(estudio, 0.03).texture; S.environmentIntensity = 0.75; pm.dispose();
   const clave = new T.DirectionalLight(0xffffff, 1.6); clave.position.set(-3, 4, 5); S.add(clave);
-  const contra = new T.DirectionalLight(css('--vivo') || '#7cb85a', 4); contra.position.set(4, 2, -4); S.add(contra);
+  const contra = new T.DirectionalLight('#d9dde2', 2.5); contra.position.set(4, 2, -4); S.add(contra);
 
   /* ---------- las letras ---------- */
   const sector = (cx, cy, ri, ro, a0, a1, cw) => {
@@ -70,7 +70,7 @@ export async function iniciarIniciales() {
   });
   figura.scale.setScalar(0.43);
   /* el charco donde caen las gotas */
-  const charco = new T.Mesh(new T.CircleGeometry(1.2, LITE ? 64 : 128), new T.MeshStandardMaterial({ color: 0x050705, metalness: 1, roughness: 0.06, envMapIntensity: 0.18 }));
+  const charco = new T.Mesh(new T.CircleGeometry(1.2, LITE ? 64 : 128), new T.MeshStandardMaterial({ color: 0x070707, metalness: 1, roughness: 0.06, envMapIntensity: 0.18 }));
   charco.rotation.x = -Math.PI / 2; charco.position.y = -0.002;
   const aro = new T.Mesh(new T.TorusGeometry(1.2, 0.01, 8, 128), metal); aro.rotation.x = Math.PI / 2;
   const ondaMat = new T.MeshBasicMaterial({ color: 0xb9e0a8, transparent: true, opacity: 0, depthWrite: false });
