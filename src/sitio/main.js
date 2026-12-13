@@ -12,8 +12,9 @@ import { iniciarFondo, iniciarMonedasAvance } from './fondo.js';
 import { iniciarSonido } from './sonido.js';
 import { iniciarCV } from './cv.js';
 import { iniciarFirma, iniciarBanner } from './firma.js';
+import { iniciarMercurio } from './mercurio.js';
 
-iniciarSonido(); iniciarCV(); iniciarCorreo(copiar); iniciarPuntero(); iniciarCaso(); iniciarFirma(); iniciarBanner();
+iniciarSonido(); iniciarCV(); iniciarCorreo(copiar); iniciarPuntero(); iniciarCaso(); iniciarFirma(); iniciarBanner(); iniciarMercurio();
 document.querySelectorAll('.yo-lead, .yo-txt > p:not(.yo-lead)').forEach(p => revelar(p));
 import("./mascota.js").then(m => m.iniciarMascota()).catch(() => {});
 
