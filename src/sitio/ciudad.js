@@ -66,6 +66,36 @@ export async function iniciarCiudad() {
   /* el charco: espejo de metal translúcido; debajo se ve la ciudad reflejada */
   const suelo = new T.Mesh(new T.PlaneGeometry(90, 50), new T.MeshBasicMaterial({ color: 0x020302, transparent: true, opacity: 0.74 }));
   suelo.rotation.x = -Math.PI / 2; suelo.position.z = -2; S.add(suelo);
+  /* fondo de la página: al terminar la intro la cámara se sumerge en el charco y queda mirando una superficie
+     de mercurio oscuro (distinta de la ciudad). Ondas lentas, una que sale de la gota y otra donde pasa el cursor */
+  const UL = { uT: { value: 0 }, uMez: { value: 0 }, uCur: { value: new T.Vector2(0, -99) }, uCurT: { value: -99 } };
+  const liquido = new T.Mesh(new T.PlaneGeometry(320, 320), new T.ShaderMaterial({
+    uniforms: UL, transparent: true, depthWrite: false, toneMapped: false,
+    vertexShader: 'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
+    fragmentShader: `varying vec3 w;uniform float uT,uMez,uCurT;uniform vec2 uCur;
+      float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+      float alto(vec2 p){
+        float a=(n(p*.35+vec2(uT*.05,uT*.03))-.5)*.9+(n(p*.9-vec2(uT*.08,0.))-.5)*.25;
+        float d=length(p-vec2(0.,2.));a+=sin(d*3.2-uT*1.6)*.06*exp(-d*.12);
+        float dc=length(p-uCur),tc=uT-uCurT;a+=sin(dc*6.-tc*7.)*.12*exp(-dc*.9)*exp(-tc*1.2)*step(0.,tc);
+        return a;}
+      void main(){vec2 p=w.xz;float e=.04;float a=alto(p);
+        vec3 nn=normalize(vec3(-(alto(p+vec2(e,0.))-a)/e,1.,-(alto(p+vec2(0.,e))-a)/e));
+        vec3 v=normalize(cameraPosition-w);vec3 r=reflect(-v,nn);
+        vec3 c=mix(vec3(.012,.018,.012),vec3(.05,.075,.045),smoothstep(-.2,.9,r.y));
+        c+=vec3(.16,.24,.13)*pow(max(dot(r,normalize(vec3(-.4,.6,-.7))),0.),40.);
+        c+=vec3(.55,.6,.52)*pow(max(dot(r,normalize(vec3(.5,.7,-.5))),0.),220.)*.6;
+        c*=1.-smoothstep(10.,40.,length(cameraPosition-w))*.7;
+        c+=(h(gl_FragCoord.xy+uT)-.5)*.012;
+        gl_FragColor=vec4(c,uMez);}`,
+  }));
+  liquido.rotation.x = -Math.PI / 2; liquido.position.set(0, 0.002, -80); liquido.renderOrder = 1; S.add(liquido);
+  const rayo = new T.Raycaster(), ptr = new T.Vector2(), plano = new T.Plane(new T.Vector3(0, 1, 0), 0), golpePto = new T.Vector3();
+  let ultCur = 0;
+  addEventListener('pointermove', e => { const ahora = performance.now(); if (ahora - ultCur < 260) return; ultCur = ahora;
+    ptr.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); rayo.setFromCamera(ptr, C);
+    if (rayo.ray.intersectPlane(plano, golpePto)) { UL.uCur.value.set(golpePto.x, golpePto.z); UL.uCurT.value = UL.uT.value; } }, { passive: true });
   const anilloMat = new T.MeshStandardMaterial({ color: 0x9aa39a, metalness: 1, roughness: 0.25, transparent: true, opacity: 0.7 });
   const ondas = [...Array(6)].map(() => { const m = new T.Mesh(new T.TorusGeometry(1, 0.012, 8, 160), anilloMat); m.rotation.x = Math.PI / 2; m.visible = false; S.add(m); return m; });
   const gotitas = [...Array(LITE ? 10 : 18)].map(() => { const m = new T.Mesh(new T.SphereGeometry(1, 24, 16), gota.material); m.visible = false; m.userData = { vx: (Math.random() - 0.5) * 6, vy: 2.5 + Math.random() * 4.5, vz: (Math.random() - 0.5) * 4, r: 0.07 + Math.random() * 0.1 }; S.add(m); return m; });
@@ -83,11 +113,13 @@ export async function iniciarCiudad() {
     if (document.hidden) return;
     const t = (ahora - t0) / 1000, tt = ahora / 1000;
     U.uT.value = tt;
-    const meta = cl(scrollY / (innerHeight * 1.4)); k += (meta - k) * 0.08;
+    const meta = scrollY / innerHeight; k += (meta - k) * 0.08;
     /* cámara: baja despacio hacia el charco; al hacer scroll mira hacia el cielo */
     const c = io(cl(t / LISTO));
-    C.position.set(0, mez(6.2, 3.2, c) + k * 3, mez(24, 19, c));
-    C.lookAt(0, mez(6, movil() ? 6 : 4.4, c) + k * 8, 0);
+    const dz = io(cl((t - LISTO + 0.5) / 2.2)), av = k * 2.4;   /* inmersión en el charco y avance con el scroll */
+    const alt = movil() ? 16 : 13;
+    C.position.set(0, mez(mez(6.2, 3.2, c), alt, dz), mez(mez(24, 19, c), 6.5, dz) - av * dz);
+    C.lookAt(0, mez(mez(6, movil() ? 6 : 4.4, c), 0, dz), mez(0, -3.2, dz) - av * dz);
     /* la gota: cae en lágrima, choca y se queda aplastada en el suelo, viva */
     let y, sx = 1, sy = 1;
     if (t < GOLPE) { const q = t / GOLPE; y = 15 - (15 - 0.95) * q * q; U.uGotear.value = 0.9 * q; sy = 1 + 0.25 * q; sx = 1 - 0.1 * q; }
@@ -97,15 +129,16 @@ export async function iniciarCiudad() {
       U.uGotear.value *= 0.85; U.uSalpica.value = Math.max(0, 1 - q * 0.7); U.uFuerza.value = 0.7 + 0.5 * Math.exp(-q * 2);
       if (!golpe) { golpe = true; U.uPunto.value.set(0, 1, 0); if (conIntro) { window.SONIDO?.tocar('explota'); dispatchEvent(new Event('intro-choque')); } }
     }
-    grupo.position.set(0, y, 2); grupo.scale.set(1.05 * sx, 1.05 * sy, 1.05 * sx); gota.rotation.set(0, tt * 0.25, 0);
+    grupo.position.set(0, y - dz * 1.6, 2);   /* al sumergirse la cámara, la gota se funde con el mercurio */ grupo.scale.set(1.05 * sx * (1 + dz * 0.3), 1.05 * sy * (1 - dz * 0.7), 1.05 * sx * (1 + dz * 0.3)); grupo.visible = dz < 0.98; gota.rotation.set(0, tt * 0.25, 0);
     gotitas.forEach(m => { const d = t - GOLPE; m.visible = d > 0 && d < 1.2; if (!m.visible) return; const u = m.userData; m.position.set(u.vx * d, Math.max(0.03, 0.3 + u.vy * d - 9.8 * d * d), 2 + u.vz * d); m.scale.setScalar(u.r * (1 - d / 1.2)); });
     ondas.forEach((r, i) => { const d = t - (GOLPE + i * 0.2); r.visible = d > 0 && d < 2.2; if (!r.visible) return; r.position.set(0, 0.01, 2); const e = 1.6 + d * 5.5; r.scale.set(e, e, 1); r.material.opacity = 0.7 * (1 - d / 2.2); });
     /* después: el charco respira con ondas lentas que salen de la gota */
     const dm = t > GOLPE ? Math.exp(-(t - GOLPE) * 1.1) : 0;
     reflejo.scale.x = 1 + 0.05 * Math.sin(t * 17) * dm + 0.004 * Math.sin(tt * 1.3); reflejo.position.x = 0.35 * Math.sin(t * 13) * dm;
-    [mA, mB].forEach(m => { m.uniforms.uLit.value = cl((t - GOLPE) / 2.2) * 42; m.uniforms.uT.value = tt; });
-    UC.uT.value = tt; UC.uGlow.value = Math.exp(-Math.pow((t - GOLPE - 0.1) * 2.5, 2)); UC.uOsc.value = k;
-    caja.style.opacity = (1 - 0.5 * k).toFixed(3);
+    [mA, mB].forEach((m, i) => { m.uniforms.uLit.value = cl((t - GOLPE) / 2.2) * 42; m.uniforms.uT.value = tt; m.uniforms.uDim.value = (i ? 0.5 : 1) * (1 - dz); });
+    UL.uT.value = tt; UL.uMez.value = dz; ciudad.visible = reflejo.visible = dz < 0.999; suelo.material.opacity = 0.74 * (1 - dz);
+    UC.uT.value = tt; UC.uGlow.value = Math.exp(-Math.pow((t - GOLPE - 0.1) * 2.5, 2)); UC.uOsc.value = Math.max(dz, 0);
+    
     if (!revelado && t > LISTO) { revelado = true; revelar(); }
     R.render(S, C);
   };
