@@ -1,13 +1,13 @@
 /* Fondo de toda la página. La intro es un estudio de fotografía: fondo gris oscuro sin bordes con una luz
    suave arriba y un piso de espejo negro. La gota 3D de cromo (mismo material que la portada, sale de armar())
-   cae, choca con el espejo y la página aparece. Después la cámara queda mirando una superficie de mercurio
-   oscuro que hace ondas detrás del cursor. */
+   flota quieta al centro y la cámara se acerca despacio hasta atravesarla: del otro lado está la página, con
+   una superficie de mercurio oscuro de fondo que hace ondas detrás del cursor. */
 import { armar } from './gota.js';
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 
-const GOLPE = 1.2, LISTO = 1.9;   /* s: cuándo choca la gota y cuándo entra el contenido */
+const CAE = 1.7, ACERCA = 2.0, ENTRA = 4.7;   /* s: la gota cae mientras termina la carga, luego la cámara se acerca y la atraviesa */
 
-export async function iniciarCiudad() {
+export async function iniciarCiudad(espera) {
   const H = document.documentElement, conIntro = H.classList.contains('con-intro');
   const quieto = H.classList.contains('quieto') || matchMedia('(prefers-reduced-motion:reduce)').matches;
   if (!window.WebGLRenderingContext) { revelar(); return; }
@@ -75,59 +75,51 @@ export async function iniciarCiudad() {
   addEventListener('pointermove', e => { const ahora = performance.now(); if (ahora - ultCur < 70) return; ultCur = ahora;
     ptr.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); rayo.setFromCamera(ptr, C);
     if (rayo.ray.intersectPlane(plano, golpePto)) { UL.uCur.value[iCur].set(golpePto.x, golpePto.z, UL.uT.value); iCur = (iCur + 1) % NC; } }, { passive: true });
-  const anilloMat = new T.MeshStandardMaterial({ color: 0xa0a0a0, metalness: 1, roughness: 0.25, transparent: true, opacity: 0.7 });
-  const ondas = [...Array(6)].map(() => { const m = new T.Mesh(new T.TorusGeometry(1, 0.012, 8, 160), anilloMat); m.rotation.x = Math.PI / 2; m.visible = false; S.add(m); return m; });
-  const gotitas = [...Array(LITE ? 10 : 18)].map(() => { const m = new T.Mesh(new T.SphereGeometry(1, 24, 16), gota.material); m.visible = false; m.userData = { vx: (Math.random() - 0.5) * 6, vy: 2.5 + Math.random() * 4.5, vz: (Math.random() - 0.5) * 4, r: 0.07 + Math.random() * 0.1 }; S.add(m); return m; });
 
   const cl = v => Math.max(0, Math.min(1, v)), io = v => v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2, oe = v => 1 - Math.pow(1 - v, 3), mez = (a, b, k) => a + (b - a) * k;
   const movil = () => innerWidth / innerHeight < 1;
   const medir = () => { R.setSize(innerWidth, innerHeight, false); C.aspect = innerWidth / innerHeight; C.fov = movil() ? 62 : (C.aspect < 1.6 ? 46 : 38); C.updateProjectionMatrix(); UC.uRes.value.set(innerWidth, innerHeight); };
   medir(); addEventListener('resize', medir);
 
-  /* sin intro (o con movimiento reducido) la escena empieza ya asentada */
-  let t0 = performance.now() - (conIntro && !quieto ? 0 : (LISTO + 3) * 1000), avisado = !conIntro, revelado = !conIntro, golpe = false;
-  /* la intro nunca obliga a esperar: cualquier toque, tecla o rueda salta casi al final (la inmersión se sigue viendo) */
+  /* avisa al contador de carga: termina de contar mientras la gota cae */
+  if (conIntro && !quieto && espera) espera(CAE);
+  /* sin intro (o con movimiento reducido) la escena empieza ya del otro lado de la gota */
+  let t0 = performance.now() - (conIntro && !quieto ? 0 : (ENTRA + 3) * 1000), revelado = !conIntro, entro = false;
+  /* la intro nunca obliga a esperar: cualquier toque, tecla o rueda adelanta hasta justo antes de entrar */
   if (conIntro && !quieto) {
-    const saltar = () => { const t = (performance.now() - t0) / 1000; if (t < LISTO - 0.3) t0 = performance.now() - (LISTO - 0.3) * 1000; quitar(); };
+    const saltar = () => { const t = (performance.now() - t0) / 1000; if (t < ENTRA - 0.7) t0 = performance.now() - (ENTRA - 0.7) * 1000; quitar(); };
     const ev = ['pointerdown', 'keydown', 'wheel', 'touchstart'], quitar = () => ev.forEach(e => removeEventListener(e, saltar));
     ev.forEach(e => addEventListener(e, saltar, { passive: true, once: true }));
   }
   let k = 0;   /* avance del scroll suavizado */
-  /* ya sumergida la cámara se dibuja a menos resolución (el mercurio es suave) pero a todos los cuadros, para que no se vea trabado al bajar */
+  /* del otro lado se dibuja a menos resolución (el mercurio es suave) pero a todos los cuadros, para que no se vea trabado al bajar */
   let bajo = false;
+  const GY = 2.4, GZ = 2;   /* dónde flota la gota */
   const cuadro = ahora => {
     if (!quieto) requestAnimationFrame(cuadro);
     if (document.hidden) return;
     const t = (ahora - t0) / 1000, tt = ahora / 1000;
     U.uT.value = tt;
     const meta = scrollY / innerHeight; k += (meta - k) * 0.08;
-    /* cámara: baja despacio hacia el charco; al hacer scroll mira hacia el cielo */
-    const c = io(cl(t / LISTO));
-    const dz = io(cl((t - LISTO + 0.4) / 1.7)), av = k * 2.4;
-    if (!bajo && dz >= 0.999) { bajo = true; R.setPixelRatio(Math.min(devicePixelRatio || 1, 1) * 0.75); medir(); espejo.visible = false; }   /* inmersión en el charco y avance con el scroll */
-    const alt = movil() ? 16 : 13;
-    C.position.set(0, mez(mez(6.2, 3.2, c), alt, dz), mez(mez(24, 19, c), 6.5, dz) - av * dz);
-    C.lookAt(0, mez(mez(6, movil() ? 6 : 4.4, c), 0, dz), mez(0, -3.2, dz) - av * dz);
-    /* la gota: cae en lágrima, choca y se queda aplastada en el suelo, viva */
-    let y, sx = 1, sy = 1;
-    if (t < GOLPE) { const q = t / GOLPE; y = 15 - (15 - 0.95) * q * q; U.uGotear.value = 0.9 * q; sy = 1 + 0.25 * q; sx = 1 - 0.1 * q; }
-    else {
-      const q = t - GOLPE, e = oe(cl(q / 0.45)), reb = Math.exp(-q * 3.2) * Math.sin(q * 14);
-      sx = mez(1.4, 1.75, e) + reb * 0.25; sy = mez(0.55, 0.34, e) - reb * 0.12; y = 0.95 * sy * 0.82;
-      U.uGotear.value *= 0.85; U.uSalpica.value = Math.max(0, 1 - q * 0.7); U.uFuerza.value = 0.7 + 0.5 * Math.exp(-q * 2);
-      if (!golpe) { golpe = true; U.uPunto.value.set(0, 1, 0); if (conIntro) { window.SONIDO?.tocar('explota'); dispatchEvent(new Event('intro-choque')); } }
-    }
-    grupo.position.set(0, y - dz * 1.6, 2);   /* al sumergirse la cámara, la gota se funde con el mercurio */ grupo.scale.set(1.05 * sx * (1 + dz * 0.3), 1.05 * sy * (1 - dz * 0.7), 1.05 * sx * (1 + dz * 0.3)); grupo.visible = dz < 0.98; gota.rotation.set(0, tt * 0.25, 0);
-    gotitas.forEach(m => { const d = t - GOLPE; m.visible = d > 0 && d < 1.2; if (!m.visible) return; const u = m.userData; m.position.set(u.vx * d, Math.max(0.03, 0.3 + u.vy * d - 9.8 * d * d), 2 + u.vz * d); m.scale.setScalar(u.r * (1 - d / 1.2)); });
-    ondas.forEach((r, i) => { const d = t - (GOLPE + i * 0.2); r.visible = d > 0 && d < 2.2; if (!r.visible) return; r.position.set(0, 0.01, 2); const e = 1.6 + d * 5.5; r.scale.set(e, e, 1); r.material.opacity = 0.7 * (1 - d / 2.2); });
-    /* después: el charco respira con ondas lentas que salen de la gota */
-    const dm = t > GOLPE ? Math.exp(-(t - GOLPE) * 1.1) : 0;
+    /* acercamiento: suave al principio y cada vez más decidido hasta meterse en la gota */
+    const x = cl((t - ACERCA) / (ENTRA - ACERCA)), a = x * x * x * (x * (x * 6 - 15) + 10) * 0.25 + Math.pow(x, 3) * 0.75;
+    const dz = oe(cl((t - ENTRA) / 0.8)), av = k * 2.4, alt = movil() ? 16 : 13;
+    if (!bajo && dz >= 0.999) { bajo = true; R.setPixelRatio(Math.min(devicePixelRatio || 1, 1) * 0.75); medir(); espejo.visible = false; }
+    const nace = oe(cl(t / CAE)), rebote = t < CAE ? 0 : Math.exp(-(t - CAE) * 4) * Math.sin((t - CAE) * 12) * 0.12;
+    const lejos = movil() ? 19 : 14;   /* la cámara mira un poco hacia arriba mientras cae */
+    const px = 0, py = mez(3.3, GY, a), pz = mez(lejos, GZ + 0.05, a);
+    C.position.set(px, mez(py, alt, dz), mez(pz, 6.5, dz) - av * dz);
+    C.lookAt(0, mez(mez(GY + (1 - nace) * 3, GY, a), 0, dz), mez(GZ - 1, -3.2, dz) - av * dz);
+    /* la gota: cae desde arriba y frena en el aire, flota y gira despacio; al atravesarla desaparece */
+    grupo.visible = t < ENTRA;
+    grupo.position.set(0, mez(12, GY, nace) - rebote + Math.sin(tt * 1.1) * 0.08 * (1 - a), GZ);
+    grupo.scale.set(1.05 * (1 - rebote * 0.6), 1.05 * (1 + (1 - nace) * 0.25 + rebote), 1.05 * (1 - rebote * 0.6));
+    gota.rotation.set(0, tt * 0.3, 0);
+    U.uGotear.value = 0; U.uSalpica.value = 0; U.uFuerza.value = 0.7 + 0.5 * a;
+    if (!entro && t >= ENTRA) { entro = true; U.uPunto.value.set(0, 1, 0); if (conIntro) { window.SONIDO?.tocar('explota'); dispatchEvent(new Event('intro-choque')); } }
     UL.uT.value = tt; UL.uMez.value = dz; espejo.visible = dz < 0.999; suelo.material.uniforms.uA.value = 1 - dz;
-    UC.uT.value = tt; UC.uGlow.value = Math.exp(-Math.pow((t - GOLPE - 0.1) * 2.5, 2)); UC.uOsc.value = Math.max(dz, 0);
-    
-    if (!revelado && t > LISTO) { revelado = true; revelar();
-      /* la página aparece directo: el fondo salta a su estado final (detrás del contenido que entra) */
-      t0 = ahora - (LISTO + 1.4) * 1000; }
+    UC.uT.value = tt; UC.uGlow.value = nace * (1 - a); UC.uOsc.value = dz;
+    if (!revelado && t > ENTRA + 0.05) { revelado = true; revelar(); }
     R.render(S, C);
   };
   requestAnimationFrame(cuadro);

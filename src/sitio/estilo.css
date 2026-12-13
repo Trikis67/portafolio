@@ -1967,12 +1967,12 @@ html.quieto .sn-fila{animation:none}
    (máscara) y deja ver el fondo de mercurio de la página. Sin bandas grabadas: la cortina de mercurio es la única transición */
 .suena::before,.suena::after{display:none!important}
 .suena{--gota-alto:clamp(46px,6vw,90px);
- -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V62c18 0 22-10 26-26s8-30 18-30 12 16 14 30 8 22 22 22 18-8 22-20 10-24 20-24 12 10 16 22 10 30 26 30 20-12 24-28 8-36 18-36 12 22 16 38 10 30 24 30 18-10 22-22 8-20 18-20 14 12 18 26 8 24 22 24 18-14 22-30 8-34 18-34 12 18 16 34 10 26 24 26 20-8 24-20 10-26 20-26 12 14 16 28 10 22 24 22V100z'/%3E%3C/svg%3E") top/100% var(--gota-alto) no-repeat,
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 490 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V62c18 0 22-10 26-26s8-30 18-30 12 16 14 30 8 22 22 22 18-8 22-20 10-24 20-24 12 10 16 22 10 30 26 30 20-12 24-28 8-36 18-36 12 22 16 38 10 30 24 30 18-10 22-22 8-20 18-20 14 12 18 26 8 24 22 24 18-14 22-30 8-34 18-34 12 18 16 34 10 26 24 26 20-8 24-20 10-26 20-26 12 14 16 28 10 22 24 22V100z'/%3E%3C/svg%3E") top/100% var(--gota-alto) no-repeat,
   linear-gradient(#000,#000) center/100% calc(100% - 2 * var(--gota-alto) + 2px) no-repeat,
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0v38c14 0 20 8 24 22s10 34 22 34 14-20 16-36 8-26 20-26 16 10 20 22 8 16 18 16 14-12 18-26 6-28 16-28 12 14 14 30 10 40 24 40 16-22 20-40 8-26 20-26 14 8 18 20 8 22 22 22 18-14 22-30 10-30 20-30 12 18 16 34 8 30 20 30 16-16 20-32 10-28 22-28 14 10 18 24 8 18 22 18V0z'/%3E%3C/svg%3E") bottom/100% var(--gota-alto) no-repeat;
- mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V62c18 0 22-10 26-26s8-30 18-30 12 16 14 30 8 22 22 22 18-8 22-20 10-24 20-24 12 10 16 22 10 30 26 30 20-12 24-28 8-36 18-36 12 22 16 38 10 30 24 30 18-10 22-22 8-20 18-20 14 12 18 26 8 24 22 24 18-14 22-30 8-34 18-34 12 18 16 34 10 26 24 26 20-8 24-20 10-26 20-26 12 14 16 28 10 22 24 22V100z'/%3E%3C/svg%3E") top/100% var(--gota-alto) no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 432 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0v38c14 0 20 8 24 22s10 34 22 34 14-20 16-36 8-26 20-26 16 10 20 22 8 16 18 16 14-12 18-26 6-28 16-28 12 14 14 30 10 40 24 40 16-22 20-40 8-26 20-26 14 8 18 20 8 22 22 22 18-14 22-30 10-30 20-30 12 18 16 34 8 30 20 30 16-16 20-32 10-28 22-28 14 10 18 24 8 18 22 18V0z'/%3E%3C/svg%3E") bottom/100% var(--gota-alto) no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 490 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V62c18 0 22-10 26-26s8-30 18-30 12 16 14 30 8 22 22 22 18-8 22-20 10-24 20-24 12 10 16 22 10 30 26 30 20-12 24-28 8-36 18-36 12 22 16 38 10 30 24 30 18-10 22-22 8-20 18-20 14 12 18 26 8 24 22 24 18-14 22-30 8-34 18-34 12 18 16 34 10 26 24 26 20-8 24-20 10-26 20-26 12 14 16 28 10 22 24 22V100z'/%3E%3C/svg%3E") top/100% var(--gota-alto) no-repeat,
   linear-gradient(#000,#000) center/100% calc(100% - 2 * var(--gota-alto) + 2px) no-repeat,
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0v38c14 0 20 8 24 22s10 34 22 34 14-20 16-36 8-26 20-26 16 10 20 22 8 16 18 16 14-12 18-26 6-28 16-28 12 14 14 30 10 40 24 40 16-22 20-40 8-26 20-26 14 8 18 20 8 22 22 22 18-14 22-30 10-30 20-30 12 18 16 34 8 30 20 30 16-16 20-32 10-28 22-28 14 10 18 24 8 18 22 18V0z'/%3E%3C/svg%3E") bottom/100% var(--gota-alto) no-repeat}
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 432 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0v38c14 0 20 8 24 22s10 34 22 34 14-20 16-36 8-26 20-26 16 10 20 22 8 16 18 16 14-12 18-26 6-28 16-28 12 14 14 30 10 40 24 40 16-22 20-40 8-26 20-26 14 8 18 20 8 22 22 22 18-14 22-30 10-30 20-30 12 18 16 34 8 30 20 30 16-16 20-32 10-28 22-28 14 10 18 24 8 18 22 18V0z'/%3E%3C/svg%3E") bottom/100% var(--gota-alto) no-repeat}
 .suena-cielo::before{background:none!important}
 .banda{display:none!important}
 
@@ -1998,3 +1998,33 @@ html.con-intro.intro-fuera #contenido,html.con-intro.intro-fuera .cab{transition
 
 /* paleta negra de nuevo: el verde queda solo en el banner de música */
 .cab .menu a.activa{text-decoration-color:var(--texto)!important}
+
+/* carga de la primera visita: contador grande 0-100 y línea fina (intro.js) */
+.carga{display:none}
+html.con-intro .carga{position:fixed;inset:0;z-index:60;display:grid;align-content:end;padding:0 var(--lado) clamp(28px,6vh,64px);background:#0a0a0a;color:var(--texto);
+ pointer-events:none}
+html.con-intro .carga.clara{background:transparent;transition:background .8s ease-out}
+html.con-intro .carga.fuera{opacity:0;transition:opacity .5s ease-out}
+.carga-num{margin:0;font-family:var(--t);font-weight:300;font-size:clamp(110px,22vw,320px);line-height:.8;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.carga-num span{font-family:var(--mono);font-size:clamp(14px,1.4vw,18px);letter-spacing:0;color:var(--tenue);margin-left:.6em;vertical-align:top}
+.carga-linea{display:block;height:1px;margin:clamp(18px,3vh,30px) 0 14px;background:#262626}
+.carga-linea i{display:block;height:100%;background:#e8e8e4;transform-origin:left;transform:scaleX(0)}
+.carga-pie{display:flex;justify-content:space-between;margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+/* transición cómic entre secciones: trama de puntos con corte de tinta en diagonal y cartela de narrador (mercurio.js) */
+.mercurio,.chorreo{display:none!important}
+.corte{position:absolute;left:0;right:0;top:0;height:clamp(56px,7vw,96px);pointer-events:none;z-index:1}
+.corte-trama{position:absolute;inset:0;background:radial-gradient(circle,#4a4a47 1.3px,transparent 1.7px) 0 0/8px 8px;
+ clip-path:polygon(0 0,100% 0,100% 40%,0 100%);transform-origin:top;transform:scaleY(0);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.corte-izq .corte-trama{clip-path:polygon(0 0,100% 0,100% 100%,0 40%)}
+.corte-tinta{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.corte-tinta{clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.16,1,.3,1) .15s}
+.corte-tinta path{fill:none;stroke:#e8e8e4;stroke-width:2.5}
+.corte-izq .corte-tinta{transform:scaleX(-1)}
+.cartela{position:absolute;left:var(--lado);top:clamp(14px,2vw,26px);margin:0;padding:6px 14px 4px;background:#ecebe7;color:#0a0a0a;
+ border:3px solid #0a0a0a;box-shadow:5px 5px 0 #000;font-family:'Covered By Your Grace',cursive;font-size:clamp(18px,1.7vw,24px);line-height:1.2;
+ rotate:-2deg;opacity:0;translate:0 -14px;transition:opacity .4s ease-out .35s,translate .7s cubic-bezier(.16,1,.3,1) .35s}
+.corte-izq .cartela{left:auto;right:calc(var(--lado) + 120px);rotate:1.5deg}
+.corte.visto .corte-trama{transform:scaleY(1)}
+.corte.visto .corte-tinta{clip-path:inset(0 0 0 0)}
+.corte.visto .cartela{opacity:1;translate:0 0}
+@media (max-width:700px){.corte-izq .cartela{right:var(--lado)}.cartela{font-size:17px}}
