@@ -5,7 +5,7 @@
    para que el fondo siempre sea lo más oscuro de la paleta. */
 import { armar } from './gota.js';
 
-const GOLPE = 1.5, LISTO = 3.4;   /* s: cuándo choca la gota y cuándo entra el contenido */
+const GOLPE = 1.2, LISTO = 2.8;   /* s: cuándo choca la gota y cuándo entra el contenido */
 
 export async function iniciarCiudad() {
   const H = document.documentElement, conIntro = H.classList.contains('con-intro');
@@ -35,7 +35,7 @@ export async function iniciarCiudad() {
         vec2 q=vec2(p.x*asp,p.y)*2.;float w=fbm(q+vec2(uT*.025,0.));float cl=fbm(q*1.4+vec2(w*1.6-uT*.04,w));
         c+=vec3(.05,.085,.04)*pow(cl,2.)*smoothstep(1.,.3,p.y);
         vec2 d=(p-vec2(.5,.36))*vec2(asp,1.);c+=vec3(.1,.17,.08)*exp(-dot(d,d)*5.)*uGlow;
-        c*=1.-.6*length((p-.5)*vec2(1.1,1.));c*=1.-uOsc*.55;c+=(h(p*uRes+uT)-.5)*.018;
+        c+=vec3(.045,.075,.04)*exp(-pow((p.y-.42)*5.,2.));c*=1.-.6*length((p-.5)*vec2(1.1,1.));c*=1.-uOsc*.55;c+=(h(p*uRes+uT)-.5)*.018;
         gl_FragColor=vec4(c,1.);}`,
   }));
   cielo.frustumCulled = false; cielo.renderOrder = -10; S.add(cielo);
@@ -50,9 +50,9 @@ export async function iniciarCiudad() {
         if(abs(nn.y)<.5){float u=abs(nn.z)>.5?w.x:w.z;vec2 g=vec2(u*3.4,w.y*3.8);vec2 ce=floor(g),f=fract(g);
           float win=step(.24,f.x)*step(f.x,.76)*step(.3,f.y)*step(f.y,.74);float r=h(ce+floor(w.z*.7)*7.3);
           float d=length(w.xz-vec2(0.,2.));float on=step(.6,r)*smoothstep(uLit,uLit-4.,d+r*5.);
-          float fl=.9+.1*sin(uT*(2.+r*6.)+r*40.);
-          c+=win*(vec3(.018,.026,.016)+on*mix(vec3(.24,.36,.2),vec3(.55,.6,.5),step(.93,r))*(.45+.5*r)*fl);
-          c+=vec3(.012,.02,.012)*smoothstep(.3,1.,abs(nn.x));}
+          float fl=.9+.1*sin(uT*(2.+r*6.)+r*40.);float pre=step(.9,r)*(1.-on);
+          c+=win*pre*vec3(.07,.1,.06)*fl;c+=win*(vec3(.018,.026,.016)+on*mix(vec3(.24,.36,.2),vec3(.55,.6,.5),step(.93,r))*(.45+.5*r)*fl);
+          c+=vec3(.012,.02,.012)*smoothstep(.3,1.,abs(nn.x));c+=vec3(.03,.045,.028)*smoothstep(.0,.5,nn.x)*smoothstep(0.,6.,w.y);}
         else c+=vec3(.02,.03,.02);
         c=mix(c,vec3(.02,.035,.02),smoothstep(2.,16.,-w.z)*.6);
         gl_FragColor=vec4(c*uDim,1.);}`,
@@ -107,6 +107,12 @@ export async function iniciarCiudad() {
 
   /* sin intro (o con movimiento reducido) la escena empieza ya asentada */
   let t0 = performance.now() - (conIntro && !quieto ? 0 : (LISTO + 3) * 1000), avisado = !conIntro, revelado = !conIntro, golpe = false;
+  /* la intro nunca obliga a esperar: cualquier toque, tecla o rueda salta casi al final (la inmersión se sigue viendo) */
+  if (conIntro && !quieto) {
+    const saltar = () => { const t = (performance.now() - t0) / 1000; if (t < LISTO - 0.3) t0 = performance.now() - (LISTO - 0.3) * 1000; quitar(); };
+    const ev = ['pointerdown', 'keydown', 'wheel', 'touchstart'], quitar = () => ev.forEach(e => removeEventListener(e, saltar));
+    ev.forEach(e => addEventListener(e, saltar, { passive: true, once: true }));
+  }
   let k = 0;   /* avance del scroll suavizado */
   const cuadro = ahora => {
     if (!quieto) requestAnimationFrame(cuadro);
@@ -116,7 +122,7 @@ export async function iniciarCiudad() {
     const meta = scrollY / innerHeight; k += (meta - k) * 0.08;
     /* cámara: baja despacio hacia el charco; al hacer scroll mira hacia el cielo */
     const c = io(cl(t / LISTO));
-    const dz = io(cl((t - LISTO + 0.5) / 2.2)), av = k * 2.4;   /* inmersión en el charco y avance con el scroll */
+    const dz = io(cl((t - LISTO + 0.4) / 1.7)), av = k * 2.4;   /* inmersión en el charco y avance con el scroll */
     const alt = movil() ? 16 : 13;
     C.position.set(0, mez(mez(6.2, 3.2, c), alt, dz), mez(mez(24, 19, c), 6.5, dz) - av * dz);
     C.lookAt(0, mez(mez(6, movil() ? 6 : 4.4, c), 0, dz), mez(0, -3.2, dz) - av * dz);

@@ -8,6 +8,6 @@ export function iniciarIntro() {
   document.querySelector('.intro')?.remove();
   if (!H.classList.contains('con-intro')) return false;
   iniciarCiudad().catch(() => revelar());
-  setTimeout(revelar, 6000);   /* por si el 3D no llega: la página nunca se queda escondida */
+  setTimeout(revelar, 5000);   /* por si el 3D no llega: la página nunca se queda escondida */
   return true;
 }
