@@ -2,7 +2,7 @@
    - Cada sección tiene su ambiente de fondo, muy bajo, que cambia con un fundido al bajar.
    - Los clics suenan distinto según la sección (madera, papel, tecla, máquina de escribir, campana).
    - Todo pasa por una reverberación corta para que suene en un espacio y no "pegado".
-   - Easter egg: tocar la ventana del casete pone una canción propia en bucle; tocar otra vez la quita.
+   - Banner de música: la canción suena sola mientras el banner está a la vista y se apaga al salir.
    Suena solo después del primer toque del visitante (regla del navegador) y se apaga con el
    altavoz de la cabecera (se recuerda). Con "reducir movimiento" empieza apagado. */
 const H = document.documentElement;
@@ -151,7 +151,7 @@ function programar() {
   while (sigCompas < ctx.currentTime + 0.5) { compasEn(sigCompas, compas++); sigCompas += 16 * sem; }
   reloj = setTimeout(programar, 120);
 }
-/* tu canción: public/musica/cancion.mp3. Al tocar el casete suena y al terminar vuelve a empezar.
+/* tu canción: public/musica/cancion.mp3. Suena al llegar al banner y al terminar vuelve a empezar.
    Si dejas de ver el banner, se detiene y no vuelve hasta que lo toquen otra vez.
    Si el archivo no existe, suena la canción sintetizada de arriba. */
 const PISTAS = ['/musica/cancion.mp3'];
@@ -169,7 +169,10 @@ function ponerPista(n) {
   let fallo = false;
   a.addEventListener('error', () => { if (fallo || reproductor !== a) return; fallo = true; reproductor = null; sintetizada(); }, { once: true });
   a.addEventListener('ended', () => { if (reproductor === a) ponerPista(pista + 1); });
-  a.play().catch(() => { if (!fallo && reproductor === a) { fallo = true; reproductor = null; sintetizada(); } });
+  a.play().catch(err => { if (fallo || reproductor !== a) return; fallo = true; reproductor = null;
+    /* el navegador bloquea el audio hasta que la persona toque algo: se espera ese primer toque */
+    if (err && err.name === 'NotAllowedError') { sonando = false; esperarToque(); return; }
+    sintetizada(); });
   ponerAmbiente();
   dispatchEvent(new CustomEvent('cancion', { detail: true }));
 }
@@ -184,6 +187,14 @@ export function pararCancion(suave) {
     requestAnimationFrame(bajar);
   } else { pararTodo(); sonando = false; ponerAmbiente(); }
   dispatchEvent(new CustomEvent('cancion', { detail: false }));
+}
+/* la canción suena sola mientras el banner de música está a la vista */
+let bannerVisto = false, esperando = false;
+function empezar() { if (!activo || !bannerVisto || sonando || document.hidden) return; if (!audio()) return; ctx.resume?.(); ponerPista(0); }
+function esperarToque() {
+  if (esperando) return; esperando = true;
+  const ya = () => { esperando = false; ['pointerdown', 'keydown', 'touchstart'].forEach(t => removeEventListener(t, ya, true)); empezar(); };
+  ['pointerdown', 'keydown', 'touchstart'].forEach(t => addEventListener(t, ya, true));
 }
 export function alternarCancion() {
   if (!audio()) return false;
@@ -204,7 +215,7 @@ export function iniciarSonido() {
   pintar();
   b?.addEventListener('click', () => {
     activo = !activo; try { localStorage.setItem('sonido', activo ? '1' : '0'); } catch { }
-    pintar(); audio(); if (!activo) pararCancion(); ponerAmbiente(); if (activo) tocar('clic');
+    pintar(); audio(); if (!activo) pararCancion(); ponerAmbiente(); if (activo) { tocar('clic'); empezar(); }
   });
 
   /* sección actual: cambia el ambiente y el tipo de clic */
@@ -215,18 +226,16 @@ export function iniciarSonido() {
   document.addEventListener('visibilitychange', ponerAmbiente);
   /* al dejar de ver el banner de música, la canción se detiene y no vuelve sola */
   const banner = document.querySelector('.suena');
-  if (banner && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) pararCancion(true); }), { threshold: 0 }).observe(banner);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pararCancion(); });
+  if (banner && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => {
+    bannerVisto = e.intersectionRatio >= 0.45;
+    if (bannerVisto) empezar(); else if (!e.isIntersecting || e.intersectionRatio < 0.2) pararCancion(true);
+  }), { threshold: [0, 0.2, 0.45] }).observe(banner);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pararCancion(); else empezar(); });
 
   /* un solo escuchador para toda la página */
   document.addEventListener('click', e => {
     const el = e.target.closest?.('a, button, label'); if (!el || el === b) return;
-    if (el.closest('.casete')) {
-      /* el centro (la ventana de las ruedas) es el easter egg; el resto solo rebobina */
-      if (e.target.closest('.casete')) { if (activo) { tocar('rebobinar'); alternarCancion(); } return; }
-      return tocar('rebobinar');
-    }
-
+    
     tocar('clic');
   }, { capture: true });
 

@@ -9,8 +9,6 @@ const REGLAS = [
   ['#escena', 'Arrástrala'],
   ['.con-correo a', 'Copiar correo'],
   
-  ['.suena.sonando .casete', 'Siguiente canción'],
-  ['.casete', 'Reproducir'],
   ['a[href="/Gabriel-Solis-CV.pdf"]:not([download])', 'Abrir CV'],
   ['a[href^="https://github.com"]', 'GitHub ↗'],
   ['a[href^="https://wa.me"]', 'WhatsApp ↗'],
