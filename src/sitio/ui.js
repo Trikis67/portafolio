@@ -113,31 +113,18 @@ export function iniciarUI() {
   $$('[data-copiar]').forEach(botonCopiar);
 }
 
-/* banner "Ahora suena": un casete. Las ruedas giran con el scroll, se inclina hacia el mouse
-   y al tocarlo se rebobina (el sonido lo pone sonido.js). Solo se calcula mientras se ve. */
+/* banner "Ahora suena": la funda del disco se inclina hacia el mouse (solo con mouse de verdad).
+   El vinilo sale y gira con CSS mientras suena la canción (clase .sonando del banner). */
 {
-  const s = document.querySelector('.suena'), cs = s?.querySelector('.casete');
-  if (cs) {
-    const ruedas = [...cs.querySelectorAll('.gr-rueda')], cuerpo = cs.querySelector('.gr-cuerpo');
-    cs.addEventListener('click', () => { cs.classList.remove('rebobina'); void cs.offsetWidth; cs.classList.add('rebobina'); });
-    cs.addEventListener('animationend', e => { if (e.target === ruedas[1]) cs.classList.remove('rebobina'); });
-    if ('IntersectionObserver' in window && !document.documentElement.classList.contains('quieto')) {
-      let vis = false, pend = false;
-      const mover = () => { pend = false; const g = (innerHeight - s.getBoundingClientRect().top) * 0.9;
-        ruedas[0].style.rotate = g.toFixed(1) + 'deg'; ruedas[1].style.rotate = (g * 1.6).toFixed(1) + 'deg'; };
-      new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) mover(); }).observe(s);
-      addEventListener('scroll', () => { if (vis && !pend) { pend = true; requestAnimationFrame(mover); } }, { passive: true });
-      /* inclinación hacia el mouse, solo con mouse de verdad */
-      if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-        let rx = 0, ry = 0, tx = 0, ty = 0, raf = 0;
-        const paso = () => { rx += (tx - rx) * 0.12; ry += (ty - ry) * 0.12;
-          cuerpo.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-          raf = Math.abs(tx - rx) + Math.abs(ty - ry) > 0.02 ? requestAnimationFrame(paso) : 0; };
-        s.addEventListener('pointermove', e => { const r = cs.getBoundingClientRect();
-          ty = ((e.clientX - r.left) / r.width - 0.5) * 16; tx = -((e.clientY - r.top) / r.height - 0.5) * 12; if (!raf) raf = requestAnimationFrame(paso); });
-        s.addEventListener('pointerleave', () => { tx = ty = 0; if (!raf) raf = requestAnimationFrame(paso); });
-      }
-    }
+  const s = document.querySelector('.suena'), cs = s?.querySelector('.casete'), cuerpo = cs?.querySelector('.dc-cuerpo');
+  if (cuerpo && !document.documentElement.classList.contains('quieto') && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    let rx = 0, ry = 0, tx = 0, ty = 0, raf = 0;
+    const paso = () => { rx += (tx - rx) * 0.12; ry += (ty - ry) * 0.12;
+      cuerpo.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      raf = Math.abs(tx - rx) + Math.abs(ty - ry) > 0.02 ? requestAnimationFrame(paso) : 0; };
+    s.addEventListener('pointermove', e => { const r = cs.getBoundingClientRect();
+      ty = ((e.clientX - r.left) / r.width - 0.5) * 14; tx = -((e.clientY - r.top) / r.height - 0.5) * 10; if (!raf) raf = requestAnimationFrame(paso); });
+    s.addEventListener('pointerleave', () => { tx = ty = 0; if (!raf) raf = requestAnimationFrame(paso); });
   }
 }
 

@@ -1896,3 +1896,69 @@ html.con-intro .ciudad{opacity:1;transition:none}
 
 /* barra sin números en las secciones */
 .cab .menu-n{display:none!important}
+
+
+/* reproductor: funda del disco con la portada del álbum y el vinilo asomando a la derecha */
+.casete.disco{position:relative;flex:none;width:clamp(220px,23vw,330px);aspect-ratio:1;zoom:1;rotate:-4deg;filter:none;perspective:none;
+ margin-right:clamp(50px,7vw,120px);padding:0;border:0;background:none;cursor:pointer;transition:rotate .5s cubic-bezier(.23,1,.32,1),scale .2s cubic-bezier(.23,1,.32,1)}
+.dc-cuerpo{position:absolute;inset:0;transform-style:preserve-3d}
+.dc-funda{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;border-radius:3px;border:1px solid #000;
+ box-shadow:inset 0 0 0 1px rgb(255 255 255 / .08),0 34px 50px -22px rgb(0 0 0 / .85)}
+.dc-vinilo{position:absolute;inset:3%;z-index:1;border-radius:50%;
+ background:radial-gradient(circle,transparent 0 31%,rgb(255 255 255 / .05) 31.5% 32%,transparent 32.5%),repeating-radial-gradient(circle,#0a0c0a 0 1.4px,#171b17 1.4px 2.8px);
+ box-shadow:inset 0 0 0 2px #000,0 14px 30px -10px rgb(0 0 0 / .7);translate:24% 0;transition:translate .7s cubic-bezier(.23,1,.32,1)}
+.dc-etiqueta{position:absolute;inset:33%;border-radius:50%;background:url('/media/album.jpg') center/cover;box-shadow:0 0 0 2px #000}
+.dc-etiqueta::after{content:"";position:absolute;left:50%;top:50%;width:7%;height:7%;translate:-50% -50%;border-radius:50%;background:#060906}
+.dc-sombra{position:absolute;left:8%;right:-10%;bottom:-12%;height:18%;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0 / .55),transparent);z-index:-1}
+.suena.sonando .dc-vinilo{translate:52% 0}
+.suena.sonando .dc-etiqueta{animation:dc-gira 1.9s linear infinite}
+@keyframes dc-gira{to{rotate:360deg}}
+.casete.disco:active{scale:.97}
+@media (hover:hover) and (pointer:fine){.casete.disco:hover{rotate:-1deg}.casete.disco:hover .dc-vinilo{translate:34% 0}.suena.sonando .casete.disco:hover .dc-vinilo{translate:52% 0}}
+html.quieto .dc-etiqueta{animation:none!important}
+@media (prefers-reduced-motion:reduce){.dc-etiqueta{animation:none!important}.dc-vinilo{transition:none}}
+@media (max-width:700px){.casete.disco{width:200px;zoom:1;margin-right:70px}}
+
+/* banner de música: el disco ya no se toca, suena solo al llegar */
+.casete.disco{cursor:default}
+.casete.disco:active{scale:1}
+.suena .pt-marco{display:none}
+/* viñeta: lo que suena y lo que me inspira */
+.sn-panel{position:relative;z-index:2;flex:none;width:clamp(260px,26vw,380px);padding:22px 24px 24px;rotate:2deg;
+ background:rgb(10 15 10 / .88);border:3px solid #000;box-shadow:8px 8px 0 #000,inset 0 0 0 1px var(--linea2);color:var(--texto)}
+.sn-eti{margin:0;font-family:'Covered By Your Grace',cursive;font-size:clamp(22px,2vw,28px);line-height:1;color:#e8c766;rotate:-2deg}
+.sn-eti2{margin-top:22px}
+.sn-tema{margin:8px 0 0;font-family:Fraunces,serif;font-size:clamp(28px,2.6vw,38px);line-height:1;letter-spacing:-.01em}
+.sn-artista{margin:6px 0 0;font-size:14px;color:var(--suave)}
+.sn-eq{display:flex;align-items:flex-end;gap:4px;height:26px;margin-top:14px}
+.sn-eq i{width:5px;height:20%;background:var(--vivo);border-radius:1px;transition:height .4s cubic-bezier(.23,1,.32,1)}
+.suena.sonando .sn-eq i{animation:sn-eq .9s ease-in-out infinite alternate}
+.suena.sonando .sn-eq i:nth-child(2){animation-duration:.7s;animation-delay:-.3s}
+.suena.sonando .sn-eq i:nth-child(3){animation-duration:1.1s;animation-delay:-.6s}
+.suena.sonando .sn-eq i:nth-child(4){animation-duration:.8s;animation-delay:-.2s}
+.suena.sonando .sn-eq i:nth-child(5){animation-duration:1s;animation-delay:-.5s}
+.suena.sonando .sn-eq i:nth-child(6){animation-duration:.75s;animation-delay:-.1s}
+.suena.sonando .sn-eq i:nth-child(7){animation-duration:.95s;animation-delay:-.4s}
+.suena.sonando .sn-eq i:nth-child(8){animation-duration:.85s;animation-delay:-.7s}
+@keyframes sn-eq{from{height:15%}to{height:100%}}
+html.quieto .sn-eq i{animation:none!important}
+@media (prefers-reduced-motion:reduce){.sn-eq i{animation:none!important}}
+.sn-lista{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.sn-lista li{display:grid;gap:2px;padding-left:14px;border-left:2px solid var(--doom2)}
+.sn-lista b{font-weight:600;font-size:15px}
+.sn-lista span{font-size:13.5px;color:var(--suave);line-height:1.4}
+@media (max-width:700px){.suena{flex-direction:column;gap:56px}.sn-panel{width:min(100%,340px);rotate:1deg}}
+
+/* fondo del banner: el nombre de la canción y del artista en letras gigantes de contorno, en dos filas que avanzan en sentidos opuestos mientras suena */
+.suena-cielo::after{display:none!important}
+.sn-letras{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,1vw,14px);overflow:hidden;rotate:-4deg;scale:1.1}
+.sn-fila{margin:0;display:flex;width:max-content;white-space:nowrap;font-family:Impact,Haettenschweiler,'Arial Narrow Bold','Arial Black',sans-serif;
+ font-size:clamp(90px,13vw,220px);line-height:.9;letter-spacing:.01em;color:transparent;-webkit-text-stroke:2px #2b3b29;
+ animation:sn-marquesina 40s linear infinite;animation-play-state:paused}
+.sn-fila span{padding-right:.3em}
+.sn-fila2{-webkit-text-stroke-color:#1e2b1d;animation-direction:reverse;translate:-12% 0}
+.suena.sonando .sn-fila{animation-play-state:running;-webkit-text-stroke-color:#4f7340}
+.suena.sonando .sn-fila2{-webkit-text-stroke-color:#34492e}
+@keyframes sn-marquesina{to{transform:translateX(-50%)}}
+html.quieto .sn-fila{animation:none}
+@media (prefers-reduced-motion:reduce){.sn-fila{animation:none}}
