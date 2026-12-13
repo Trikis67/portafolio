@@ -1836,3 +1836,15 @@ html:not(.quieto) .suena.sonando[data-baile="robot"] .persona :is(.b1,.b2,.pi1,.
 @keyframes pb-arriba2{from{rotate:0deg}to{rotate:-120deg}}
 @keyframes pb-robot{0%{rotate:-6deg;translate:-3% 0}25%{rotate:0deg;translate:0 -3%}50%{rotate:6deg;translate:3% 0}75%{rotate:0deg;translate:0 0}}
 @keyframes pb-robot-brazo{0%{rotate:-25deg}50%{rotate:25deg}}
+
+/* cabecera: números entre corchetes en monoespaciada y hora con segundos */
+.cab .menu a{display:inline-flex;align-items:baseline;gap:6px;font:500 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.menu-n{color:var(--tenue);font-size:11px;transition:color .2s}
+.cab .menu a.activa .menu-n,.cab .menu a:hover .menu-n{color:var(--texto)}
+.cab-hora b{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.04em;min-width:8ch}
+@media (max-width:1180px){.menu-n{display:none}}
+.cab,.cab *{white-space:nowrap}
+.cab .menu a{padding:8px 11px;font-size:12px;letter-spacing:.05em;gap:5px}
+.menu-n{font-size:10.5px}
+@media (max-width:1500px){.marca-txt small{display:none}.cab-disp,.cab-sep{display:none}}
+@media (max-width:1320px){.menu-n{display:none}}
