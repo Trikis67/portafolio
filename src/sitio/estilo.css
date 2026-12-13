@@ -2028,3 +2028,9 @@ html.con-intro .carga.fuera{opacity:0;transition:opacity .5s ease-out}
 .corte.visto .corte-tinta{clip-path:inset(0 0 0 0)}
 .corte.visto .cartela{opacity:1;translate:0 0}
 @media (max-width:700px){.corte-izq .cartela{right:var(--lado)}.cartela{font-size:17px}}
+/* cursor: gota de mercurio que sigue al mouse (puntero.js); el cursor normal se queda */
+.cursor-gota{position:fixed;left:0;top:0;z-index:9999;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 35% 30%,#fff 0,#d9d9d6 22%,#8c8c88 55%,#2a2a28 100%);box-shadow:0 2px 6px rgb(0 0 0 / .45);
+ opacity:.9;transition:opacity .25s ease-out;will-change:transform}
+.cursor-gota.fuera,html.con-intro .cursor-gota{opacity:0}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-gota{display:none}}
