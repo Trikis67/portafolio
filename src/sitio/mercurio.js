@@ -18,8 +18,8 @@ export function iniciarMercurio() {
     const id = 'lf' + i;
     svg.innerHTML =
       `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="${ANCHO}" y1="0" y2="0">` +
-      `<stop offset="0" stop-color="#bcc1b6" stop-opacity="0"/><stop offset=".12" stop-color="#bcc1b6" stop-opacity=".45"/>` +
-      `<stop offset=".88" stop-color="#bcc1b6" stop-opacity=".45"/><stop offset="1" stop-color="#bcc1b6" stop-opacity="0"/></linearGradient></defs>` +
+      `<stop offset="0" stop-color="#c4c4c0" stop-opacity="0"/><stop offset=".12" stop-color="#c4c4c0" stop-opacity=".45"/>` +
+      `<stop offset=".88" stop-color="#c4c4c0" stop-opacity=".45"/><stop offset="1" stop-color="#c4c4c0" stop-opacity="0"/></linearGradient></defs>` +
       `<path class="lf-base" fill="none" stroke="url(#${id})" stroke-width="1" vector-effect="non-scaling-stroke"/>` +
       `<path class="lf-brillo" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="${LARGO}" stroke-dasharray="${DESTELLO} ${LARGO * 2}" stroke-dashoffset="${DESTELLO}" style="opacity:0;filter:drop-shadow(0 0 3px rgb(255 255 255 / .8))"/>`;
     sec.prepend(svg);

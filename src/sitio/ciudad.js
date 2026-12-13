@@ -36,7 +36,7 @@ export async function iniciarCiudad() {
         c+=vec3(.05,.085,.04)*pow(cl,2.)*smoothstep(1.,.3,p.y);
         vec2 d=(p-vec2(.5,.36))*vec2(asp,1.);c+=vec3(.1,.17,.08)*exp(-dot(d,d)*5.)*uGlow;
         c+=vec3(.045,.075,.04)*exp(-pow((p.y-.42)*5.,2.));c*=1.-.6*length((p-.5)*vec2(1.1,1.));c*=1.-uOsc*.55;c+=(h(p*uRes+uT)-.5)*.018;
-        gl_FragColor=vec4(c,1.);}`,
+        c=vec3(dot(c,vec3(.3,.59,.11)));gl_FragColor=vec4(c,1.);}`,
   }));
   cielo.frustumCulled = false; cielo.renderOrder = -10; S.add(cielo);
 
@@ -55,7 +55,7 @@ export async function iniciarCiudad() {
           c+=vec3(.012,.02,.012)*smoothstep(.3,1.,abs(nn.x));c+=vec3(.03,.045,.028)*smoothstep(.0,.5,nn.x)*smoothstep(0.,6.,w.y);}
         else c+=vec3(.02,.03,.02);
         c=mix(c,vec3(.02,.035,.02),smoothstep(2.,16.,-w.z)*.6);
-        gl_FragColor=vec4(c*uDim,1.);}`,
+        c=vec3(dot(c,vec3(.3,.59,.11)));gl_FragColor=vec4(c*uDim,1.);}`,
   });
   let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   const ciudad = new T.Group(), reflejo = new T.Group(); S.add(ciudad, reflejo);
@@ -88,7 +88,7 @@ export async function iniciarCiudad() {
         c+=vec3(.55,.6,.52)*pow(max(dot(r,normalize(vec3(.5,.7,-.5))),0.),220.)*.6;
         c*=1.-smoothstep(10.,40.,length(cameraPosition-w))*.7;
         c+=(h(gl_FragCoord.xy+uT)-.5)*.012;
-        gl_FragColor=vec4(c,uMez);}`,
+        c=vec3(dot(c,vec3(.3,.59,.11)));gl_FragColor=vec4(c,uMez);}`,
   }));
   liquido.rotation.x = -Math.PI / 2; liquido.position.set(0, 0.002, -80); liquido.renderOrder = 1; S.add(liquido);
   const rayo = new T.Raycaster(), ptr = new T.Vector2(), plano = new T.Plane(new T.Vector3(0, 1, 0), 0), golpePto = new T.Vector3();
