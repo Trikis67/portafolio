@@ -1,5 +1,5 @@
 /* Escena de cromo compartida: la usan la portada y la gota que cae en la intro (mismo material, mismo shader). */
-async function armar(caja, LITE, detalle) {
+export async function armar(caja, LITE, detalle) {
   const [THREE, { RoomEnvironment }] = await Promise.all([import('three'), import('three/examples/jsm/environments/RoomEnvironment.js')]);
 
   const R = new THREE.WebGLRenderer({ antialias: !LITE, alpha: true, powerPreference: 'high-performance' });

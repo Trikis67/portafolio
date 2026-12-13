@@ -8,7 +8,8 @@ import { iniciarVisor } from './visor.js';
 import { iniciarTerminal } from './terminal.js';
 import { iniciarMovimiento } from './movimiento.js';
 import { iniciarGuilloche } from './guilloche.js';
-import { iniciarFondo, iniciarMonedasAvance } from './fondo.js';
+import { iniciarMonedasAvance } from './fondo.js';
+import { iniciarCiudad } from './ciudad.js';
 import { iniciarSonido } from './sonido.js';
 import { iniciarCV } from './cv.js';
 import { iniciarFirma, iniciarBanner } from './firma.js';
@@ -25,7 +26,7 @@ iniciarVisor();
 iniciarTerminal();
 iniciarMonedasAvance();
 /* el fondo 3D arranca cuando el navegador queda libre, para no competir con la entrada de la portada */
-setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(iniciarFondo, { timeout: 1500 }) : iniciarFondo()), 400);
+if (!document.documentElement.classList.contains('con-intro')) setTimeout(() => iniciarCiudad().catch(e => console.warn('Ciudad 3D no disponible:', e)), 300);
 
 /* La medalla 3D empieza a descargarse justo después del primer pintado (el texto ya se ve);
    mientras llega, en su lugar se ve el contorno de la moneda brillando. */
@@ -45,9 +46,6 @@ if (iniciarIntro()) addEventListener('intro-choque', () => setTimeout(arrancar, 
 else Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(() =>
   setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(arrancar, { timeout: 600 }) : arrancar()), 700));
 
-/* hojas de proyectos y scroll suave: solo en computadora con mouse y con movimiento (en celular el scroll nativo es mejor) */
-if (!document.documentElement.classList.contains('quieto') && matchMedia('(pointer:fine) and (min-width:900px)').matches)
-  import('./hojas.js').then(m => m.iniciarHojas()).catch(e => console.warn('Hojas no disponibles:', e));
 
 /* Firma para quien abra la consola (F12) */
 console.log('%cTrikis%c · Luis Gabriel Solís García · trikis.nl\n© 2026 Todos los derechos reservados. Diseño, código y 3D propios: no se permite copiarlos sin permiso escrito.\n¿Buscas a alguien para tu proyecto? gabrielsolis8002@icloud.com',

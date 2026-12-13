@@ -2,7 +2,7 @@
    haciendo algo distinto (saludar, programar, tomar café, escuchar música), dice algo corto y se va.
    Es una copia del dibujo del banner con accesorios. Una vez por sección y por visita;
    tocarlo lo esconde; con "reducir movimiento" no aparece. */
-const T = '#0a0a0a', P = '#ecebe7';
+const T = '#060906', P = '#ecebe7';
 const ESCENAS = {
   inicio: ['saluda', '¡Hola! Soy Gabriel.'],
   proyectos: ['programa', 'Estos los hice yo. Ábrelos.'],

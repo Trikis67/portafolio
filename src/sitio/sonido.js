@@ -156,7 +156,7 @@ function programar() {
    Si dejas de ver el banner, la canción se detiene y no vuelve hasta que lo toquen otra vez.
    Si un archivo no existe, suena la canción sintetizada de arriba. */
 const PISTAS = ['/musica/cancion1.mp3', '/musica/cancion2.mp3', '/musica/cancion3.mp3', '/musica/cancion4.mp3'];
-const VOLUMEN = 0.5;
+const VOLUMEN = 0.35;
 let pista = -1, reproductor = null;
 function pararTodo() {
   clearTimeout(reloj);
@@ -174,9 +174,16 @@ function ponerPista(n) {
   ponerAmbiente();
   dispatchEvent(new CustomEvent('cancion', { detail: true }));
 }
-export function pararCancion() {
+/* suave: la canción baja de volumen en ~1,8 s mientras sube el ambiente de fondo, y luego se detiene */
+export function pararCancion(suave) {
   if (!sonando) return;
-  pararTodo(); sonando = false; ponerAmbiente();
+  const a = reproductor;
+  if (suave && a) {
+    reproductor = null; clearTimeout(reloj); sonando = false; ponerAmbiente();
+    const v0 = a.volume, t0 = performance.now();
+    const bajar = () => { const k = Math.min(1, (performance.now() - t0) / 1800); a.volume = Math.max(0, v0 * (1 - k) * (1 - k)); if (k < 1) requestAnimationFrame(bajar); else { a.pause(); a.src = ''; } };
+    requestAnimationFrame(bajar);
+  } else { pararTodo(); sonando = false; ponerAmbiente(); }
   dispatchEvent(new CustomEvent('cancion', { detail: false }));
 }
 export function alternarCancion() {
@@ -209,7 +216,7 @@ export function iniciarSonido() {
   document.addEventListener('visibilitychange', ponerAmbiente);
   /* al dejar de ver el banner de música, la canción se detiene y no vuelve sola */
   const banner = document.querySelector('.suena');
-  if (banner && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) pararCancion(); }), { threshold: 0 }).observe(banner);
+  if (banner && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) pararCancion(true); }), { threshold: 0 }).observe(banner);
   document.addEventListener('visibilitychange', () => { if (document.hidden) pararCancion(); });
 
   /* un solo escuchador para toda la página */
